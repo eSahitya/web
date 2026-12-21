@@ -126,7 +126,7 @@ if(!$isXslt){
 		<a href="/">eSahitya</a>
 		<form class="header-search" action="/ebooks" method="get" role="search">
 			<input type="search" name="query" placeholder="Search ebooks" aria-label="Search ebooks"/>
-			<button type="submit">Search</button>
+			<button type="submit" aria-label="Search" title="Search"></button>
 		</form>
 		<? /* This link is hidden to regular users, and also disallowed by `robots.txt`. If a rude bot crawls this URL, `fail2ban` bans the IP for 24 hours. See `./config/fail2ban/filter.d/se.conf`. */ ?>
 		<a href="/honeypot" hidden="hidden" class="honeypot" rel="nofollow">Following this link will ban your IP for 24 hours</a>

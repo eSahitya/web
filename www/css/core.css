@@ -261,6 +261,7 @@ a:visited{
 
 a:hover{
 	color: var(--link-highlight);
+	text-decoration: none;
 }
 
 a:focus{
@@ -5138,14 +5139,31 @@ body > header form.header-search input[type="search"]{
 	border-radius: 3px;
 }
 
+body > header form.header-search{
+	position: relative;
+}
+
+body > header form.header-search input[type="search"]{
+	padding-right: 2.4rem;
+}
+
 body > header form.header-search button{
-	flex: 0 0 auto;
+	all: unset;
 	box-sizing: border-box;
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 2.1rem;
 	height: 2.1rem;
-	min-height: 0;
-	margin: 0;
-	padding: 0 .9rem;
-	line-height: 1;
+	cursor: pointer;
+	background-color: #c4cbd3;
+	-webkit-mask: no-repeat center / 1.1rem url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E");
+	mask: no-repeat center / 1.1rem url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E");
+}
+
+body > header form.header-search button:hover,
+body > header form.header-search button:focus-visible{
+	background-color: var(--button);
 }
 
 body > header nav ul{
@@ -5199,4 +5217,23 @@ body > header nav li{
 	body > header nav ul li:nth-child(n)::after{
 		content: none;
 	}
+}
+
+/* Links change colour on hover instead of being underlined. */
+a:hover,
+a:focus-visible{
+	text-decoration: none;
+}
+
+body > header a:hover{
+	color: #8fd9c0;
+}
+
+body > header form.header-search input[type="search"]::placeholder{
+	color: rgba(255, 255, 255, .6);
+	opacity: 1;
+}
+
+body > header form.header-search input[type="search"]{
+	color: #fff;
 }
