@@ -5640,16 +5640,6 @@ article.ebook .book-info section#description p{
 }
 
 /* Book page: the main "Read online" call to action sits right under the cover. */
-article.ebook .book-cover{
-	text-align: center;
-}
-
-article.ebook .book-cover a.read-online{
-	display: inline-block;
-	margin: 1.6rem 0 0;
-	text-transform: none; /* Keep the capitals in "Read Online". */
-}
-
 article.ebook .book-cover > a:first-child{
 	display: block;
 	border-radius: .35rem;
@@ -5665,7 +5655,7 @@ article.ebook .book-cover > a:first-child:hover img{
 	box-shadow: 0 .75rem 1.75rem rgba(0, 0, 0, .5);
 }
 
-article.ebook .book-cover:has(> a:first-child:hover) a.read-online{
+article.ebook .book-summary:has(.book-cover > a:first-child:hover) a.read-online{
 	background: color-mix(in srgb, var(--chrome) 80%, #fff);
 	border-color: rgba(255, 255, 255, .3);
 }
