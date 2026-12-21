@@ -124,12 +124,17 @@ if(!$isXslt){
 			</div>
 		<? } ?>
 		<a href="/">eSahitya</a>
+		<form class="header-search" action="/ebooks" method="get" role="search">
+			<input type="search" name="query" placeholder="Search ebooks" aria-label="Search ebooks"/>
+			<button type="submit">Search</button>
+			<a href="/ebooks">Advanced Search</a>
+		</form>
 		<? /* This link is hidden to regular users, and also disallowed by `robots.txt`. If a rude bot crawls this URL, `fail2ban` bans the IP for 24 hours. See `./config/fail2ban/filter.d/se.conf`. */ ?>
 		<a href="/honeypot" hidden="hidden" class="honeypot" rel="nofollow">Following this link will ban your IP for 24 hours</a>
 		<nav>
 			<ul>
 				<li>
-					<a<? if($highlight == 'ebooks'){ ?> aria-current="page"<? } ?> href="/ebooks">Ebooks</a>
+					<a<? if($highlight == 'about'){ ?> aria-current="page"<? } ?> href="/about">About</a>
 				</li>
 				<li>
 					<a<? if($highlight == 'contribute'){ ?> aria-current="page"<? } ?> href="/contribute">Get Involved</a>

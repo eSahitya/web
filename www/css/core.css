@@ -5068,3 +5068,55 @@ main p.please-wait + svg{
 		background-color: #f9c4ea;
 	}
 }
+
+/* Search bar in the site header. */
+body > header{
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-left: 2rem;
+	padding-right: 2rem;
+	box-sizing: border-box;
+}
+
+body > header form.header-search{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: .25rem .5rem;
+	flex: 1 1 18rem;
+	max-width: 26rem;
+	margin: 0;
+}
+
+body > header form.header-search input[type="search"]{
+	flex: 1 1 8rem;
+	min-width: 0;
+	padding: .4rem .6rem;
+	border: 1px solid rgba(255, 255, 255, .4);
+	border-radius: 3px;
+}
+
+body > header form.header-search button{
+	flex: 0 0 auto;
+	margin: 0;
+	padding: .4rem .8rem;
+}
+
+body > header form.header-search a{
+	flex: 1 1 100%;
+	font-size: .8rem;
+	text-align: right;
+	color: #fff;
+}
+
+body > header nav ul{
+	display: flex;
+	flex-wrap: nowrap;
+	gap: .5rem;
+	margin: 0;
+}
+
+body > header nav li{
+	white-space: nowrap;
+}
