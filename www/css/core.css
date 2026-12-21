@@ -5527,6 +5527,7 @@ main.home .ebook-row-track{
 /* Give the book page a wider column than the default 60rem, so the cover can sit closer to the left edge. */
 main:has(> article.ebook){
 	max-width: 76rem;
+	margin-bottom: 5rem; /* Same as the space between the header and the cover. */
 }
 
 /* The default article column is only 40rem. Widen the whole book page to one shared width so the cover and the sections below line up on the left. */
