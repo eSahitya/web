@@ -126,17 +126,17 @@ if(!$isXslt){
 		<a href="/">eSahitya</a>
 		<form class="header-search" action="/ebooks" method="get" role="search">
 			<input type="search" name="query" placeholder="Search ebooks" aria-label="Search ebooks"/>
-			<button type="submit" aria-label="Search" title="Search"></button>
+			<button type="submit" aria-label="Search" title="Search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
 		</form>
 		<? /* This link is hidden to regular users, and also disallowed by `robots.txt`. If a rude bot crawls this URL, `fail2ban` bans the IP for 24 hours. See `./config/fail2ban/filter.d/se.conf`. */ ?>
 		<a href="/honeypot" hidden="hidden" class="honeypot" rel="nofollow">Following this link will ban your IP for 24 hours</a>
 		<nav>
 			<ul>
 				<li>
-					<a<? if($highlight == 'advanced-search'){ ?> aria-current="page"<? } ?> href="/ebooks">Advanced Search</a>
+					<a<? if($highlight == 'about'){ ?> aria-current="page"<? } ?> href="/about">About</a>
 				</li>
 				<li>
-					<a<? if($highlight == 'about'){ ?> aria-current="page"<? } ?> href="/about">About</a>
+					<a<? if($highlight == 'advanced-search'){ ?> aria-current="page"<? } ?> href="/ebooks">Advanced Search</a>
 				</li>
 			</ul>
 		</nav>
