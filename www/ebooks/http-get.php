@@ -128,7 +128,7 @@ catch(Exceptions\EbookNotFoundException){
 				</ul>
 			</aside>
 			<section id="description">
-				<h2>Description<a class="heading-permalink" href="#description" aria-label="Permalink"></a></h2>
+				<h2>Description</h2>
 				<?= Template::DonationDrive() ?>
 
 				<?= Template::DonationAlert() ?>
@@ -213,10 +213,10 @@ catch(Exceptions\EbookNotFoundException){
 
 		<? if(sizeof($transcriptionSources) > 0 || sizeof($scanSources) > 0 || sizeof($otherSources) > 0){ ?>
 			<section id="sources">
-				<h2>Sources<a class="heading-permalink" href="#sources" aria-label="Permalink"></a></h2>
+				<h2>Sources</h2>
 				<? if(sizeof($transcriptionSources) > 0){ ?>
 					<section id="transcriptions">
-						<h3>Transcriptions<a class="heading-permalink" href="#transcriptions" aria-label="Permalink"></a></h3>
+						<h3>Transcriptions</h3>
 						<ul>
 							<? foreach($transcriptionSources as $source){ ?>
 								<li>
@@ -242,7 +242,7 @@ catch(Exceptions\EbookNotFoundException){
 				<? } ?>
 				<? if(sizeof($scanSources) > 0){ ?>
 					<section id="page-scans">
-						<h3>Page scans<a class="heading-permalink" href="#page-scans" aria-label="Permalink"></a></h3>
+						<h3>Page scans</h3>
 						<ul>
 							<? foreach($scanSources as $source){ ?>
 								<li>
@@ -264,7 +264,7 @@ catch(Exceptions\EbookNotFoundException){
 				<? } ?>
 				<? if(sizeof($otherSources) > 0){ ?>
 					<section id="other-sources">
-						<h3>Other sources<a class="heading-permalink" href="#other-sources" aria-label="Permalink"></a></h3>
+						<h3>Other sources</h3>
 						<ul>
 							<? foreach($otherSources as $source){ ?>
 								<li>
@@ -280,7 +280,7 @@ catch(Exceptions\EbookNotFoundException){
 		<? } ?>
 
 		<section id="improve-this-ebook">
-			<h2>Improve this ebook<a class="heading-permalink" href="#improve-this-ebook" aria-label="Permalink"></a></h2>
+			<h2>Improve this ebook</h2>
 			<p>Anyone can contribute to make eSahitya better for everyone!</p>
 			<p>To report typos, or other corrections, see <a href="/contribute">how to get involved</a>.</p>
 		</section>
@@ -291,7 +291,7 @@ catch(Exceptions\EbookNotFoundException){
 
 		<? if(sizeof($carousel) > 0){ ?>
 			<aside id="more-ebooks">
-				<h2>More free<? if($carouselTag !== null){ ?> <?= mb_strtolower($carouselTag->Name, 'utf-8') ?><? } ?> ebooks<a class="heading-permalink" href="#more-ebooks" aria-label="Permalink"></a></h2>
+				<h2>More free<? if($carouselTag !== null){ ?> <?= mb_strtolower($carouselTag->Name, 'utf-8') ?><? } ?> ebooks</h2>
 				<?= Template::EbookCarousel(ebooks: $carousel, isMultiSize: true) ?>
 			</aside>
 		<? } ?>
