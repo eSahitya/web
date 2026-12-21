@@ -5484,3 +5484,10 @@ main.home .ebook-row-track{
 		transform: none;
 	}
 }
+
+/* Plain text selection: a soft tint of the site's green, the text keeps its own colour, and no text-shadow smears behind the highlighted characters. */
+::selection{
+	background: color-mix(in srgb, var(--button) 40%, transparent);
+	color: inherit;
+	text-shadow: none;
+}
