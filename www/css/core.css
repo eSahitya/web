@@ -5519,3 +5519,109 @@ main.home .ebook-row-track{
 	color: inherit;
 	text-shadow: none;
 }
+
+/* Book page: cover on the left; title, author, details, and blurb on the right. */
+article.ebook .book-summary{
+	display: grid;
+	grid-template-columns: minmax(11rem, 17rem) minmax(0, 1fr);
+	gap: 3rem;
+	align-items: start;
+	margin-top: 2.5rem;
+	margin-bottom: 1rem;
+}
+
+article.ebook .book-cover picture{
+	display: block;
+}
+
+article.ebook .book-cover img{
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: .35rem;
+	box-shadow: 0 .6rem 1.5rem rgba(0, 0, 0, .35);
+}
+
+article.ebook .book-info{
+	text-align: left;
+}
+
+article.ebook .book-info hgroup{
+	margin: 0;
+}
+
+article.ebook .book-info h1{
+	font-size: 2.4rem;
+	line-height: 1.15;
+	text-align: left;
+	hyphens: none;
+}
+
+article.ebook .book-info hgroup > p{
+	margin: .5rem 0 0;
+	font-size: 1.25rem;
+	line-height: 1.3;
+	letter-spacing: 0;
+	text-transform: none;
+	text-align: left;
+}
+
+article.ebook .book-info hgroup > p a{
+	text-decoration: none;
+}
+
+article.ebook .book-info hgroup > p a:hover{
+	text-decoration: underline;
+}
+
+article.ebook .book-info aside#reading-ease{
+	margin-top: 1.5rem;
+	padding: 0;
+	border: 0;
+	text-align: left;
+	font-size: .95rem;
+	color: var(--sub-text);
+}
+
+article.ebook .book-info aside#reading-ease p{
+	margin: 0 0 .35rem;
+	text-align: left;
+}
+
+article.ebook .book-info aside#reading-ease ul.tags{
+	justify-content: flex-start;
+	margin-top: .75rem;
+}
+
+article.ebook .book-info section#description{
+	margin-top: 1.5rem;
+	text-align: left;
+	font-size: 1.05rem;
+	line-height: 1.6;
+}
+
+article.ebook .book-info section#description p{
+	text-align: left;
+}
+
+@media(max-width: 700px){
+	article.ebook .book-summary{
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+	}
+
+	article.ebook .book-cover{
+		width: 12rem;
+		max-width: 60%;
+		margin: 0 auto;
+	}
+
+	article.ebook .book-info h1{
+		font-size: 1.8rem;
+		text-align: center;
+	}
+
+	article.ebook .book-info hgroup > p{
+		text-align: center;
+	}
+}

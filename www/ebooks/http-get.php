@@ -64,75 +64,73 @@ catch(Exceptions\EbookNotFoundException){
 		<? if($ebook->WikipediaUrl){ ?>
 			<meta property="schema:sameAs" content="<?= Formatter::EscapeHtml($ebook->WikipediaUrl) ?>"/>
 		<? } ?>
-		<header>
-			<hgroup>
-				<h1 property="schema:name"><?= Formatter::EscapeHtml($ebook->Title) ?></h1>
-				<? foreach($ebook->Authors as $author){ ?>
-					<?
-						/* We include the `resource` attr here because we can have multiple authors, and in that case their href URLs will link to their combined corpus.
+		<div class="book-summary">
+			<div class="book-cover">
+				<picture>
+					<? if($ebook->CoverImage2xAvifUrl !== null){ ?><source srcset="<?= $ebook->CoverImage2xAvifUrl ?> 2x, <?= $ebook->CoverImageAvifUrl ?> 1x" type="image/avif"/><? } ?>
+					<? if($ebook->CoverImage2xUrl !== null){ ?><source srcset="<?= $ebook->CoverImage2xUrl ?> 2x, <?= $ebook->CoverImageUrl ?> 1x" type="image/jpeg"/><? } ?>
+					<img src="<?= $ebook->CoverImage2xUrl ?? $ebook->CoverImageUrl ?>" alt="Cover of <?= Formatter::EscapeHtml($ebook->Title) ?>" height="335" width="224"/>
+				</picture>
+			</div>
+			<div class="book-info">
+				<hgroup>
+					<h1 property="schema:name"><?= Formatter::EscapeHtml($ebook->Title) ?></h1>
+					<? foreach($ebook->Authors as $author){ ?>
+						<?
+							/* We include the `resource` attr here because we can have multiple authors, and in that case their href URLs will link to their combined corpus.
 
-						For example, William Wordsworth & Samuel Coleridge will both link to `/ebooks/william-wordsworth_samuel-taylor-coleridge`.
+							For example, William Wordsworth & Samuel Coleridge will both link to `/ebooks/william-wordsworth_samuel-taylor-coleridge`.
 
-						But, each author is an individual, so we have to differentiate them in RDFa with `resource`.
-					*/ ?>
-					<? if($author->Name != 'Anonymous'){ ?>
-						<p>
-							<a property="schema:author" typeof="schema:Person" href="<?= Formatter::EscapeHtml($ebook->AuthorsUrl) ?>" resource="<?= '/ebooks/' . $author->UrlName ?>">
-								<span property="schema:name"><?= Formatter::EscapeHtml($author->Name) ?></span>
-								<meta property="schema:url" content="<?= SITE_URL . Formatter::EscapeHtml($ebook->AuthorsUrl) ?>"/>
-								<? if($author->NacoafUrl){ ?>
-									<meta property="schema:sameAs" content="<?= Formatter::EscapeHtml($author->NacoafUrl) ?>"/>
-								<? } ?>
-								<? if($author->WikipediaUrl){ ?>
-									<meta property="schema:sameAs" content="<?= Formatter::EscapeHtml($author->WikipediaUrl) ?>"/>
-								<? } ?>
-							</a>
-						</p>
+							But, each author is an individual, so we have to differentiate them in RDFa with `resource`.
+						*/ ?>
+						<? if($author->Name != 'Anonymous'){ ?>
+							<p>
+								<a property="schema:author" typeof="schema:Person" href="<?= Formatter::EscapeHtml($ebook->AuthorsUrl) ?>" resource="<?= '/ebooks/' . $author->UrlName ?>">
+									<span property="schema:name"><?= Formatter::EscapeHtml($author->Name) ?></span>
+									<meta property="schema:url" content="<?= SITE_URL . Formatter::EscapeHtml($ebook->AuthorsUrl) ?>"/>
+									<? if($author->NacoafUrl){ ?>
+										<meta property="schema:sameAs" content="<?= Formatter::EscapeHtml($author->NacoafUrl) ?>"/>
+									<? } ?>
+									<? if($author->WikipediaUrl){ ?>
+										<meta property="schema:sameAs" content="<?= Formatter::EscapeHtml($author->WikipediaUrl) ?>"/>
+									<? } ?>
+								</a>
+							</p>
+						<? } ?>
+					<? } ?>
+				</hgroup>
+			<aside id="reading-ease">
+				<? if($ebook->WordCount !== null){ ?>
+					<meta property="schema:wordCount" content="<?= Formatter::EscapeHtml((string)$ebook->WordCount) ?>"/>
+					<p><?= number_format($ebook->WordCount) ?> words (<?= $ebook->ReadingTime ?>) with a reading ease of <?= $ebook->ReadingEase ?> (<?= $ebook->ReadingEaseDescription ?>)</p>
+				<? } ?>
+				<? if($ebook->ContributorsHtml != ''){ ?>
+					<p><?= $ebook->ContributorsHtml ?></p>
+				<? } ?>
+				<? if(sizeof($ebook->CollectionMemberships) > 0){ ?>
+					<? foreach($ebook->GetCollectionsHtml() as $line){ ?>
+						<p><?= $line ?></p>
 					<? } ?>
 				<? } ?>
-			</hgroup>
-			<picture>
-				<? if($ebook->HeroImage2xAvifUrl !== null){ ?>
-					<source srcset="<?= $ebook->HeroImage2xAvifUrl ?> 2x, <?= $ebook->HeroImageAvifUrl ?> 1x" type="image/avif"/>
-				<? } ?>
-				<? if($ebook->HeroImage2xUrl !== null){ ?>
-					<source srcset="<?= $ebook->HeroImage2xUrl ?> 2x, <?= $ebook->HeroImageUrl ?> 1x" type="image/jpeg"/>
-				<? } ?>
-				<img src="<?= $ebook->HeroImage2xUrl ?>" alt="" height="439" width="1318" />
-			</picture>
-		</header>
+				<ul class="tags">
+					<? foreach($ebook->Tags as $tag){ ?>
+						<li>
+							<a href="<?= $tag->Url ?>"><?= Formatter::EscapeHtml($tag->Name) ?></a>
+						</li>
+					<? } ?>
+				</ul>
+			</aside>
+			<section id="description">
+				<h2>Description<a class="heading-permalink" href="#description" aria-label="Permalink"></a></h2>
+				<?= Template::DonationDrive() ?>
 
-		<aside id="reading-ease">
-			<? if($ebook->WordCount !== null){ ?>
-				<meta property="schema:wordCount" content="<?= Formatter::EscapeHtml((string)$ebook->WordCount) ?>"/>
-				<p><?= number_format($ebook->WordCount) ?> words (<?= $ebook->ReadingTime ?>) with a reading ease of <?= $ebook->ReadingEase ?> (<?= $ebook->ReadingEaseDescription ?>)</p>
-			<? } ?>
-			<? if($ebook->ContributorsHtml != ''){ ?>
-				<p><?= $ebook->ContributorsHtml ?></p>
-			<? } ?>
-			<? if(sizeof($ebook->CollectionMemberships) > 0){ ?>
-				<? foreach($ebook->GetCollectionsHtml() as $line){ ?>
-					<p><?= $line ?></p>
-				<? } ?>
-			<? } ?>
-			<ul class="tags">
-				<? foreach($ebook->Tags as $tag){ ?>
-					<li>
-						<a href="<?= $tag->Url ?>"><?= Formatter::EscapeHtml($tag->Name) ?></a>
-					</li>
-				<? } ?>
-			</ul>
-		</aside>
-
-		<section id="description">
-			<h2>Description<a class="heading-permalink" href="#description" aria-label="Permalink"></a></h2>
-			<?= Template::DonationDrive() ?>
-
-			<?= Template::DonationAlert() ?>
-			<div property="schema:description">
-				<?= $ebook->Description ?>
+				<?= Template::DonationAlert() ?>
+				<div property="schema:description">
+					<?= $ebook->Description ?>
+				</div>
+			</section>
 			</div>
-		</section>
+		</div>
 
 		<? if($ebook->HasDownloads){ ?>
 			<section id="read-free" property="schema:workExample" typeof="schema:Book" resource="<?= Formatter::EscapeHtml($ebook->Url) ?>/downloads">
@@ -173,7 +171,6 @@ catch(Exceptions\EbookNotFoundException){
 				<p class="us-pd-warning">This ebook is thought to be free of copyright restrictions in the United States. It may still be under copyright in other countries. If you’re not located in the United States, you must check your local laws to verify that this ebook is free of copyright restrictions in the country you’re located in before accessing, downloading, or using it.</p>
 
 				<div class="downloads-container">
-					<?= Template::RealisticEbook(ebook: $ebook) ?>
 					<div>
 						<section id="download">
 							<h3>Download for ereaders<a class="heading-permalink" href="#download" aria-label="Permalink"></a></h3>
