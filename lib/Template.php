@@ -17,6 +17,7 @@ use function Safe\preg_replace;
  * @method static string DonationDrive(bool $autoHide = true, bool $showCounterDonateButton = true)
  * @method static string EbookCarousel(array<Ebook> $ebooks, bool $isMultiSize = false)
  * @method static string EbookGrid(array<Ebook> $ebooks, ?Collection $collection = null, Enums\ViewType $view = Enums\ViewType::Grid)
+ * @method static string EbookRow(string $title, string $id, array<Ebook> $ebooks, ?string $seeAllUrl = null)
  * @method static string EbookMetadata(Ebook $ebook, bool $showPlaceholderMetadata = false)
  * @method static string EbookPlaceholderForm(Ebook $ebook, bool $isEditForm = false, bool $showProjectForm = true)
  * @method static string EmailAdminCorporateSponsorshipExpired(Subscription $subscription)

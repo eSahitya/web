@@ -1,13 +1,16 @@
 <?
-$ebooks = Ebook::GetAllByFilter(null, [], Enums\EbookSortType::Newest, 1, EBOOKS_PER_PAGE, Enums\EbookReleaseStatusFilter::All)->Results;
+$newEbooks = Ebook::GetAllByFilter(null, [], Enums\EbookSortType::Newest, 1, 20, Enums\EbookReleaseStatusFilter::Released)->Results;
+$popularEbooks = Ebook::GetAllByFilter(null, [], Enums\EbookSortType::Popularity, 1, 20, Enums\EbookReleaseStatusFilter::Released)->Results;
 ?><?= Template::Header(description: 'A free library of Hindi public-domain ebooks.', canonicalUrl: SITE_URL) ?>
-<main class="ebooks">
-	<h1>Recently added</h1>
-	<? if(sizeof($ebooks) == 0){ ?>
+<main class="ebooks home">
+	<h1 class="visually-hidden">eSahitya</h1>
+	<? if(sizeof($newEbooks) == 0){ ?>
 		<p class="no-results">There are no ebooks yet.</p>
 	<? }else{ ?>
-		<?= Template::EbookGrid(ebooks: $ebooks, view: Enums\ViewType::Grid) ?>
+		<?= Template::EbookRow(title: 'New', id: 'new', ebooks: $newEbooks, seeAllUrl: '/ebooks?sort=newest') ?>
+		<?= Template::EbookRow(title: 'Popular', id: 'popular', ebooks: $popularEbooks, seeAllUrl: '/ebooks?sort=popularity') ?>
 		<p class="center"><a href="/ebooks">Browse all ebooks</a></p>
 	<? } ?>
 </main>
+<script src="/scripts/ebook-rows.js" defer="defer"></script>
 <?= Template::Footer() ?>

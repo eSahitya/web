@@ -1,0 +1,12 @@
+name: Check
+on: [push, pull_request]
+jobs:
+  php-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - name: Lint PHP files
+        run: find lib templates www scripts -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
