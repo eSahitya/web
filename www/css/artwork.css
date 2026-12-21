@@ -58,7 +58,7 @@ ol.artwork-list > li.in-use a::before,
 ol.artwork-list > li.unverified a::before,
 ol.artwork-list > li.declined a::before{
 	/* Ribbon */
-	font-family: "League Spartan", sans-serif;
+	font-family: "Calibri", "Carlito", "Noto Sans Devanagari", "Segoe UI", system-ui, -apple-system, sans-serif;
 	position: absolute;
 	left: -.5rem;
 	top: .5rem;

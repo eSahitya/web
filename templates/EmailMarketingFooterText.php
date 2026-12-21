@@ -4,7 +4,7 @@
  */
 ?>* * *
 
-[Get involved](<?= SITE_URL ?>/contribute) • [Ebook feeds](<?= SITE_URL ?>/feeds)
+[Get involved](<?= SITE_URL ?>/about#get-involved) • [Ebook feeds](<?= SITE_URL ?>/feeds)
 
 eSahitya
 

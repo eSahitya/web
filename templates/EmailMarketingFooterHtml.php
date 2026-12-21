@@ -5,7 +5,7 @@
 ?>
 		<div class="footer">
 			<p>
-				<a href="<?= SITE_URL ?>/contribute">Get involved</a> • <a href="<?= SITE_URL ?>/feeds">Ebook feeds</a>
+				<a href="<?= SITE_URL ?>/about#get-involved">Get involved</a> • <a href="<?= SITE_URL ?>/feeds">Ebook feeds</a>
 			</p>
 			<address>eSahitya</address>
 			<p>

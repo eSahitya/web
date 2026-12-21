@@ -6,9 +6,6 @@
 			<li>
 				<a href="/about">About</a>
 			</li>
-			<li>
-				<a href="/contribute">Get Involved</a>
-			</li>
 		</ul>
 		<ul class="nav-links">
 			<li>

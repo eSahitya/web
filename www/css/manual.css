@@ -320,7 +320,7 @@ code.full .utf{
 
 .step-by-step-guide > ol li::marker{
 	font-weight: bold;
-	font-family: "League Spartan", sans-serif;
+	font-family: "Calibri", "Carlito", "Noto Sans Devanagari", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 .step-by-step-guide > ol {
@@ -340,7 +340,7 @@ code.full .utf{
 	margin-left: -4.5rem;
 
 	font-size: 1.2rem;
-	font-family: "League Spartan", sans-serif;
+	font-family: "Calibri", "Carlito", "Noto Sans Devanagari", "Segoe UI", system-ui, -apple-system, sans-serif;
 	line-height: 1.2;
 	letter-spacing: 1px;
 	text-transform: uppercase;
@@ -369,7 +369,7 @@ code.full .utf{
 .step-by-step-guide summary{
 	/* reproduce H2 styling: */
 	font-size: 1.4rem;
-	font-family: "League Spartan", Arial, sans-serif;
+	font-family: "Calibri", "Carlito", "Noto Sans Devanagari", "Segoe UI", system-ui, -apple-system, sans-serif;
 	margin-top: 4rem;
 	line-height: 1.2;
 	letter-spacing: 1px;
@@ -595,7 +595,7 @@ figure.corrected code{
 	width: 10rem;
 	margin-left: -10.5rem;
 	text-align: right;
-	font-family: "League Spartan", sans-serif;
+	font-family: "Calibri", "Carlito", "Noto Sans Devanagari", "Segoe UI", system-ui, -apple-system, sans-serif;
 	font-weight: normal;
 }
 
@@ -610,7 +610,7 @@ figure.corrected code{
 }
 
 .manual section > aside.number{
-	font-family: "League Spartan", sans-serif;
+	font-family: "Calibri", "Carlito", "Noto Sans Devanagari", "Segoe UI", system-ui, -apple-system, sans-serif;
 	line-height: 1.2;
 }
 
@@ -680,7 +680,7 @@ figure.corrected code{
 
 .manual aside.tip::after{
 	content: "Tip";
-	font-family: "League Spartan";
+	font-family: "Calibri", "Carlito", "Noto Sans Devanagari", "Segoe UI", system-ui, -apple-system, sans-serif;
 	text-transform: uppercase;
 	font-size: .75rem;
 	position: absolute;
@@ -784,7 +784,7 @@ main.manual > nav li{
 
 main.manual > nav > p,
 main.manual > nav > ol > li > p > a{
-	font-family: "League Spartan";
+	font-family: "Calibri", "Carlito", "Noto Sans Devanagari", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 main.manual > nav > ol > li > p > a{
@@ -851,7 +851,7 @@ main.manual *:target{
 		background: none;
 		padding-left: 2rem;
 		padding-top: 2rem;
-		font-family: "League Spartan";
+		font-family: "Calibri", "Carlito", "Noto Sans Devanagari", "Segoe UI", system-ui, -apple-system, sans-serif;
 	}
 
 	main.manual > nav ol{
