@@ -4,8 +4,8 @@ $popularEbooks = Ebook::GetAllByFilter(null, [], Enums\EbookSortType::Popularity
 ?><?= Template::Header(description: 'A free library of Hindi public-domain ebooks.', canonicalUrl: SITE_URL) ?>
 <main class="ebooks home">
 	<section class="home-hero">
-		<h1>Hindi literature, free for everyone</h1>
-		<p>eSahitya is an open library of Hindi literature in the public domain. Every book is carefully formatted so it reads well on any device or ereader, and is free to read online, download and share.</p>
+		<h1>Public domain Indian literature, free for everyone</h1>
+		<p>Well-formatted ebooks in Indian languages, free to read, download and share.</p>
 	</section>
 	<? if(sizeof($newEbooks) == 0){ ?>
 		<p class="no-results">There are no ebooks yet.</p>

@@ -5303,7 +5303,9 @@ main.home .home-hero{
 main.home .home-hero h1{
 	font-size: 2.25rem;
 	line-height: 1.2;
-	margin: 0 0 1rem;
+	max-width: 48rem;
+	margin: 0 auto 1rem;
+	text-wrap: balance;
 	text-align: center;
 	border: 0;
 	padding: 0;
@@ -5313,6 +5315,7 @@ main.home .home-hero p{
 	max-width: 38rem;
 	margin: 0 auto;
 	text-wrap: balance;
+	hyphens: none;
 	font-size: 1.1rem;
 	line-height: 1.5;
 	text-align: center;
