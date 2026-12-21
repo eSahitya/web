@@ -63,6 +63,6 @@ catch(Exceptions\CollectionNotFoundException){
 		</section>
 	<? } ?>
 
-	<p class="feeds-alert">We also have <a href="/bulk-downloads">bulk ebook downloads</a> and a <a href="/collections">list of collections</a> available, as well as <a href="/feeds">ebook catalog feeds</a> for use directly in your ereader app or RSS reader.</p>
+	<p class="feeds-alert">We also have a <a href="/collections">list of collections</a> available, as well as <a href="/feeds">ebook catalog feeds</a> for use directly in your ereader app or RSS reader.</p>
 </main>
 <?= Template::Footer() ?>

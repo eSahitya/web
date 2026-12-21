@@ -29,15 +29,6 @@ print("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
 		<loc><?= SITE_URL ?>/about/accessibility</loc>
 	</url>
 	<url>
-		<loc><?= SITE_URL ?>/bulk-downloads/authors</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/bulk-downloads/collections</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/bulk-downloads/months</loc>
-	</url>
-	<url>
 		<loc><?= SITE_URL ?>/collections</loc>
 	</url>
 	<? foreach($collections as $collection){ ?>

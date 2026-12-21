@@ -21,7 +21,6 @@ parameters:
 		- %rootDir%/../../../scripts/delete-orphan-users
 		- %rootDir%/../../../scripts/delete-session-login-codes
 		- %rootDir%/../../../scripts/delete-session-uploads
-		- %rootDir%/../../../scripts/generate-bulk-downloads
 		- %rootDir%/../../../scripts/generate-feeds
 		- %rootDir%/../../../scripts/ingest-fa-payments
 		- %rootDir%/../../../scripts/pending-payments-watchdog

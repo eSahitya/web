@@ -11,7 +11,7 @@ EscapeSedReplacement(){
 
 usage(){
 PrintHelp \
- "[command]$(basename "${BASH_SOURCE[0]}")[/] [[flag]-g[/],[flag]--group[/] [parameter]<GROUP>[/]] [[flag]--no-build[/]] [[flag]--no-bulk-downloads[/]] [[flag]--no-epubcheck[/]] [[flag]--no-feeds[/]] [[flag]--no-images[/]] [[flag]--no-recompose[/]] [[flag]-v[/],[flag]--verbose[/]] [[flag]--web-root[/] [path][parameter]<WEB_ROOT>[/]] [path][parameter]<SE_EBOOK_REPO_DIRECTORY>[/] [[path][parameter]<SE_EBOOK_REPO_DIRECTORY>[/] [parameter]...[/]]" \
+ "[command]$(basename "${BASH_SOURCE[0]}")[/] [[flag]-g[/],[flag]--group[/] [parameter]<GROUP>[/]] [[flag]--no-build[/]] [[flag]--no-epubcheck[/]] [[flag]--no-feeds[/]] [[flag]--no-images[/]] [[flag]--no-recompose[/]] [[flag]-v[/],[flag]--verbose[/]] [[flag]--web-root[/] [path][parameter]<WEB_ROOT>[/]] [path][parameter]<SE_EBOOK_REPO_DIRECTORY>[/] [[path][parameter]<SE_EBOOK_REPO_DIRECTORY>[/] [parameter]...[/]]" \
  "$(cat << EOF
 Deploy Standard Ebook source repositories in [path][parameter]<SE_EBOOK_REPO_DIRECTORY>[/] to the website running on the local machine.
 EOF
@@ -31,11 +31,6 @@ EOF
 [flag]--no-build[/]
 
 	Don't run [command]se[/] [subcommand]build[/] or [command]se[/] [subcommand]recompose-epub[/] to create distributable ebook files or web-readable versions.
-
-
-[flag]--no-bulk-downloads[/]
-
-	Don't generate bulk download zip files.
 
 
 [flag]--no-epubcheck[/]
@@ -78,7 +73,6 @@ webRoot="/standardebooks.org/web/www"
 epubcheck=true
 recompose=true
 feeds=true
-bulkDownloads=true
 workDir=""
 imgWorkDir=""
 
@@ -138,10 +132,6 @@ while [ $# -gt 0 ]; do
 			feeds=false
 			shift 1
 			;;
-		--no-bulk-downloads)
-			bulkDownloads=false
-			shift 1
-			;;
 		--) # Explicit end of all options.
 			shift 1
 			break
@@ -180,10 +170,6 @@ fi
 
 if ! [ -f "${scriptsDir}"/generate-feeds ]; then
 	ExitWithError "[path]${scriptsDir}/generate-feeds[/] isn't an executable file."
-fi
-
-if ! [ -f "${scriptsDir}"/generate-bulk-downloads ]; then
-	ExitWithError "[path]${scriptsDir}/generate-bulk-downloads[/] isn't an executable file."
 fi
 
 if ! [ -f "${scriptsDir}/../.venv/bin/activate" ]; then
@@ -526,7 +512,7 @@ do
 done
 
 queuedTasks=false
-if [[ "${PUEUE_GROUP:-}" == "ebook-deploy" ]] && { ${feeds} || ${bulkDownloads}; }; then
+if [[ "${PUEUE_GROUP:-}" == "ebook-deploy" ]] && ${feeds}; then
 	# Ask Pueue for at most one queued job ID and check that the group exists.
 	queueStatus=$(pueue --color never status --group ebook-deploy "columns=id status=queued first 1") || ExitWithError "Couldn't read the ebook deployment queue."
 	if [[ "${queueStatus}" != 'Group "ebook-deploy" '* ]]; then
@@ -552,28 +538,6 @@ if ${feeds}; then
 	else
 		if ${verbose}; then
 			echo "Tasks queued after this one, not building feeds."
-		fi
-	fi
-fi
-
-if ${bulkDownloads}; then
-	# Build bulk downloads after the last deployment in the queue.
-	if ! ${queuedTasks}; then
-		if ${verbose}; then
-			printf "Building bulk downloads ..."
-		fi
-
-		output=$("${scriptsDir}/generate-bulk-downloads" --web-root "${webRoot}")
-		if ${verbose}; then
-			echo "${output}"
-		fi
-
-		if ${verbose}; then
-			echo " done."
-		fi
-	else
-		if ${verbose}; then
-			echo "Tasks queued after this one, not building bulk downloads."
 		fi
 	fi
 fi

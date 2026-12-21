@@ -12,9 +12,6 @@
 				<a href="https://github.com/eSahitya">GitHub</a>
 			</li>
 			<li>
-				<a href="/bulk-downloads">Bulk downloads</a>
-			</li>
-			<li>
 				<a href="/feeds">Ebook Feeds</a>
 			</li>
 			<li>
