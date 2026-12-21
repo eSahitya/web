@@ -66,11 +66,16 @@ catch(Exceptions\EbookNotFoundException){
 		<? } ?>
 		<div class="book-summary">
 			<div class="book-cover">
-				<picture>
-					<? if($ebook->CoverImage2xAvifUrl !== null){ ?><source srcset="<?= $ebook->CoverImage2xAvifUrl ?> 2x, <?= $ebook->CoverImageAvifUrl ?> 1x" type="image/avif"/><? } ?>
-					<? if($ebook->CoverImage2xUrl !== null){ ?><source srcset="<?= $ebook->CoverImage2xUrl ?> 2x, <?= $ebook->CoverImageUrl ?> 1x" type="image/jpeg"/><? } ?>
-					<img src="<?= $ebook->CoverImage2xUrl ?? $ebook->CoverImageUrl ?>" alt="Cover of <?= Formatter::EscapeHtml($ebook->Title) ?>" height="335" width="224"/>
-				</picture>
+				<a href="<?= $ebook->TextUrl ?>" tabindex="-1" aria-hidden="true">
+					<picture>
+						<? if($ebook->CoverImage2xAvifUrl !== null){ ?><source srcset="<?= $ebook->CoverImage2xAvifUrl ?> 2x, <?= $ebook->CoverImageAvifUrl ?> 1x" type="image/avif"/><? } ?>
+						<? if($ebook->CoverImage2xUrl !== null){ ?><source srcset="<?= $ebook->CoverImage2xUrl ?> 2x, <?= $ebook->CoverImageUrl ?> 1x" type="image/jpeg"/><? } ?>
+						<img src="<?= $ebook->CoverImage2xUrl ?? $ebook->CoverImageUrl ?>" alt="Cover of <?= Formatter::EscapeHtml($ebook->Title) ?>" height="335" width="224"/>
+					</picture>
+				</a>
+				<? if($ebook->HasDownloads){ ?>
+					<a class="button read-online" href="<?= $ebook->TextUrl ?>">Read online</a>
+				<? } ?>
 			</div>
 			<div class="book-info">
 				<hgroup>
@@ -167,11 +172,10 @@ catch(Exceptions\EbookNotFoundException){
 					</div>
 				</div>
 				<?= $ebook->GenerateContributorsRdfa() ?>
-				<h2>Read free<a class="heading-permalink" href="#read-free" aria-label="Permalink"></a></h2>
+				<h2>Download<a class="heading-permalink" href="#read-free" aria-label="Permalink"></a></h2>
 				<div class="downloads-container">
 					<div>
 						<section id="download">
-							<h3>Download for ereaders<a class="heading-permalink" href="#download" aria-label="Permalink"></a></h3>
 							<ul>
 								<? /* Leave the @download attribute empty to have the browser use the target filename in the save-as dialog */ ?>
 								<? if($ebook->EpubUrl !== null){ ?>
@@ -214,24 +218,6 @@ catch(Exceptions\EbookNotFoundException){
 							<aside>
 								<p>Read about <a href="/help/how-to-use-our-ebooks#which-file-to-download">which file to download</a> and <a href="/help/how-to-use-our-ebooks#transferring-to-your-ereader">how to transfer them to your ereader</a>.</p>
 							</aside>
-						</section>
-
-						<section id="read-online">
-							<h3>Read online<a class="heading-permalink" href="#read-online" aria-label="Permalink"></a></h3>
-							<ul>
-								<li>
-									<p>
-										<a href="<?= $ebook->TextUrl ?>" class="list">Start from the table of contents</a>
-									</p>
-								</li>
-								<li property="schema:encoding" typeof="schema:mediaObject">
-									<meta property="schema:description" content="XHTML"/>
-									<meta property="schema:encodingFormat" content="application/xhtml+xml"/>
-									<p<? if($ebook->TextSinglePageByteCount >= EBOOK_SINGLE_PAGE_SIZE_WARNING){ ?> class="has-size"<? } ?>>
-										<a property="schema:contentUrl" href="<?= $ebook->TextSinglePageUrl ?>" class="page">Read on one page</a><? if($ebook->TextSinglePageByteCount >= EBOOK_SINGLE_PAGE_SIZE_WARNING){ ?><span><?= $ebook->TextSinglePageSizeFormatted ?></span><? } ?>
-									</p>
-								</li>
-							</ul>
 						</section>
 					</div>
 				</div>

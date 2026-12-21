@@ -5635,3 +5635,16 @@ article.ebook .book-info section#description p{
 		text-align: center;
 	}
 }
+
+/* Book page: the main "Read online" call to action sits right under the cover. */
+article.ebook .book-cover a.read-online{
+	display: block;
+	margin: 1.25rem 0 0;
+	text-align: center;
+	box-sizing: border-box;
+	width: 100%;
+}
+
+article.ebook .book-cover > a:first-child{
+	display: block;
+}

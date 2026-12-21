@@ -436,6 +436,11 @@ do
 			sed --in-place 's/\.xhtml//g' "${filename}"
 		done < <(find "${workDir}"/src/epub \( -type d -name .git -prune \) -o -type f -name "*.xhtml" -print0)
 
+		# Offer the single-page version from the table of contents, where it's less distracting than on the ebook page.
+		if [ -f "${workDir}/src/epub/toc.xhtml" ]; then
+			SINGLE_PAGE_URL="${bookUrl}/text/single-page" perl -0pi -e 's|(</ol>\s*)(</nav>)|$1<p class="single-page-link"><a href="$ENV{SINGLE_PAGE_URL}">Read on one page</a></p>\n\t\t$2|' "${workDir}/src/epub/toc.xhtml"
+		fi
+
 		# Remove `-epub-*` CSS properties from CSS files as they're invalid in a web context.
 		sed --in-place --regexp-extended "s|\s*\-epub\-[^;]+?;||g" "${workDir}"/src/epub/css/*.css
 
