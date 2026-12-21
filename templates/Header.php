@@ -140,9 +140,6 @@ if(!$isXslt){
 				<li>
 					<a<? if($highlight == 'contribute'){ ?> aria-current="page"<? } ?> href="/contribute">Get Involved</a>
 				</li>
-				<li>
-					<a<? if($highlight == 'donate'){ ?> aria-current="page"<? } ?> href="/donate">Donate</a>
-				</li>
 			</ul>
 		</nav>
 	</header>

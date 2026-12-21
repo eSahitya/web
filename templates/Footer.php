@@ -1,14 +1,4 @@
 	<footer>
-		<p class="sponsor-header">
-			<a href="/about#corporate-sponsors">Sponsored by</a>
-		</p>
-		<ul>
-			<li>
-				<a href="https://elevenreader.io/standard-ebooks">
-					<img src="/images/masthead/sponsors/elevenreader.svg" alt="ElevenReader: Turn ebooks into audio" />
-				</a>
-			</li>
-		</ul>
 		<ul class="social-media">
 			<li>
 				<p>
@@ -45,9 +35,6 @@
 			</li>
 			<li>
 				<a href="/contribute">Get Involved</a>
-			</li>
-			<li>
-				<a href="/donate">Donate</a>
 			</li>
 		</ul>
 		<ul class="nav-links">

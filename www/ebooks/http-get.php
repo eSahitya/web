@@ -359,7 +359,6 @@ catch(Exceptions\EbookNotFoundException){
 			<? if($ebook->GitHubUrl !== null){ ?>
 				<p>If you’re comfortable with technology and want to contribute directly, check out <a href="<?= Formatter::EscapeHtml($ebook->GitHubUrl) ?>">this ebook’s GitHub repository</a> and our <a href="/contribute">contributors section</a>.</p>
 			<? } ?>
-			<p>You can also <a href="/donate">donate to Standard Ebooks</a> to help fund continuing improvement of this and other ebooks.</p>
 		</section>
 
 		<? if(Session::$User?->Benefits->CanEditEbooks){ ?>

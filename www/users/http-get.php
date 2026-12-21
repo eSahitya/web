@@ -184,9 +184,6 @@ catch(Exceptions\PermissionsInvalidException){
 
 			<ul role="menu">
 				<li><a href="<?= $user->EditUrl ?>">Edit user</a></li>
-				<? if(!$hasActivePatron){ ?>
-					<li><a href="<?= $user->Url ?>/patrons/new">Make Patron</a></li>
-				<? } ?>
 				<? if(Session::$User->Benefits->CanEditUsers){ ?>
 					<li><a href="<?= $user->Url ?>/api-keys/new">Add API key</a></li>
 				<? } ?>

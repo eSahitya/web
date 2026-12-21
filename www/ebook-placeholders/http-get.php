@@ -94,14 +94,6 @@ catch(Exceptions\EbookNotFoundException){
 					<h2>Get this ebook made</h2>
 					<ul>
 						<li>
-							<p><a href="/donate#sponsor-an-ebook">Sponsor this ebook</a> and we’ll get working on it immediately, so that you and everyone can read it for free forever. You can also choose to have your name inscribed in the ebook’s colophon.</p>
-						</li>
-						<? if(!$ebook->EbookPlaceholder->IsWanted){ ?>
-							<li>
-								<p><a href="/donations/new?join-patrons-circle">Join the Patrons Circle</a> to request that we add this book to our <a href="/contribute/wanted-ebooks">Wanted Ebooks list</a>. Books on this list have a high priority of getting produced, as our volunteers often select from this list when deciding what to work on next. Our Patrons may add one book to the Wanted Ebooks list per quarter.</p>
-							</li>
-						<? } ?>
-						<li>
 							<? if($ebook->EbookPlaceholder->Difficulty == Enums\EbookPlaceholderDifficulty::Beginner){ ?>
 								<p><a href="/contribute#technical-contributors">Produce this ebook yourself</a> and your work will allow others to read it for free forever. <em>This book is a good choice to start with if you’ve never created an ebook for us before</em>—we’ll help you through the process!</p>
 							<? }else{ ?>
@@ -112,7 +104,6 @@ catch(Exceptions\EbookNotFoundException){
 				<? } ?>
 			<? }elseif($ebook->EbookPlaceholder->YearPublished !== null){ ?>
 				<p>This book was published in <?= $ebook->EbookPlaceholder->YearPublished ?>, and will therefore enter the U.S. public domain <? if($ebook->EbookPlaceholder->YearPublished >= 1978){ ?><b><?= $ebook->EbookPlaceholder->TimeTillIsPublicDomain ?>.</b><? }else{ ?>in <?= $ebook->EbookPlaceholder->TimeTillIsPublicDomain ?> on <b>January 1, <?= $ebook->EbookPlaceholder->YearPublished + 96 ?>.</b><? } ?></p>
-				<p><a href="/about/standard-ebooks-and-the-public-domain">Read more about Standard Ebooks and the U.S. Public Domain.</a></p>
 			<? }else{ ?>
 				<p>This book is not yet in the U.S. public domain. We can’t offer it until it is.</p>
 			<? } ?>

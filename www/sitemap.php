@@ -29,15 +29,6 @@ print("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
 		<loc><?= SITE_URL ?>/about/accessibility</loc>
 	</url>
 	<url>
-		<loc><?= SITE_URL ?>/about/our-goals</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/about/standard-ebooks-and-the-public-domain</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/about/what-makes-standard-ebooks-different</loc>
-	</url>
-	<url>
 		<loc><?= SITE_URL ?>/bulk-downloads/authors</loc>
 	</url>
 	<url>
@@ -109,9 +100,6 @@ print("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
 		<loc><?= SITE_URL ?>/contribute/how-tos/things-to-look-out-for-when-proofreading</loc>
 	</url>
 	<url>
-		<loc><?= SITE_URL ?>/donate</loc>
-	</url>
-	<url>
 		<loc><?= SITE_URL ?>/ebooks</loc>
 	</url>
 	<? foreach($ebooks as $ebook){ ?>
@@ -138,12 +126,6 @@ print("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
 	</url>
 	<url>
 		<loc><?= SITE_URL ?>/help/how-to-use-our-ebooks</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/help/make-a-tax-deductible-donation</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/managing-your-recurring-fractured-atlas-donation</loc>
 	</url>
 	<url>
 		<loc><?= SITE_URL ?>/vocab/1.0</loc>

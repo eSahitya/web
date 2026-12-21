@@ -137,47 +137,6 @@ catch(Exceptions\FileInvalidException | Exceptions\EbookNotFoundException){
 			<img class="ebook" src="<?= $ebook->CoverImage2xUrl ?>" alt="The cover for the Standard Ebooks edition of <?= Formatter::EscapeHtml(strip_tags($ebook->TitleWithCreditsHtml)) ?>" property="schema:image" height="335" width="224"/>
 		</picture>
 		<div>
-			<?= Template::DonationDrive() ?>
-
-			<p class="stinger">Before you go...</p>
-			<p>Will you <a href="/donate">make a donation</a> to help us further our mission of creating beautiful, free ebooks?</p>
-			<p>It takes a team of highly-skilled volunteers hours to create and proof each of our ebooks. We couldn’t do it without the financial support of literature lovers like you. Any amount helps further our mission!</p>
-			<p class="button-row center">
-				<a href="/donate" class="button">Make a donation towards free literature</a>
-			</p>
-			<p class="stinger">Join the Patrons Circle</p>
-			<p><a href="/donations/new?join-patrons-circle">Joining our Patrons Circle</a> gives you access to some awesome book-lover benefits:</p>
-			<ul>
-				<li>
-					<p>Your name <a href="/about#patrons-circle">listed on our masthead</a>. (You can also remain anonymous if you prefer.)</p>
-				</li>
-				<li>
-					<p>Access to our various <a href="/feeds">ebook feeds</a>:</p>
-					<ul>
-						<li>
-							<p>Browse and download from the entire Standard Ebooks catalog directly in your ereading app using our <a href="/feeds/opds">OPDS feed</a>.</p>
-						</li>
-						<li>
-							<p>Get notified of new ebooks in your news client with our <a href="/feeds/atom">RSS/Atom feed</a>.</p>
-						</li>
-						<li>
-							<p>Parse and process the feeds to use our ebooks in your personal software projects.</p>
-						</li>
-					</ul>
-				</li>
-				<li>
-					<p>Access to <a href="/bulk-downloads">bulk ebook downloads</a> to easily download whole collections of ebooks at once.</p>
-				</li>
-				<li>
-					<p>The ability to submit a book for inclusion on our <a href="/contribute/wanted-ebooks">Wanted Ebooks list</a>, once per quarter. (Submissions must conform to our <a href="/contribute/collections-policy">collections policy</a> and are subject to approval.)</p>
-				</li>
-				<li>
-					<p>The right to periodically vote on a selection from our <a href="/contribute/wanted-ebooks">Wanted Ebooks list</a> to choose an ebook for immediate production. The resulting ebook will be a permanent addition to our <a href="/ebooks">online catalog of free digital literature</a>.</p>
-				</li>
-			</ul>
-			<p class="button-row center">
-				<a href="/donate#patrons-circle" class="button">Join the S.E. Patrons Circle</a>
-			</p>
 		</div>
 	</div>
 </main>

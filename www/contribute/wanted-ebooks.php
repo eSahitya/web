@@ -18,11 +18,6 @@ $collections = Collection::GetAllByMissingEntries();
 		<p>If something in this list interests you, please <a href="https://groups.google.com/g/standardebooks">contact us at our mailing list</a> for help before you start work.</p>
 		<p>If you want to suggest a different book to produce, please carefully review <a href="/contribute/collections-policy">the kinds of work we do and don’t accept</a>.</p>
 		<p>You can also see <a href="/projects">a list of all of our currently active ebook projects</a>.</p>
-		<section id="add-a-book-to-this-list">
-			<h2>Add a book to this list<a class="heading-permalink" href="#add-a-book-to-this-list" aria-label="Permalink"></a></h2>
-			<p><a href="/donate#patrons-circle">Patrons Circle members</a> may submit ebooks for inclusion on this list.</p>
-			<p>Patrons Circle members <a href="/polls">periodically vote on a selection from this list</a> to pick one ebook for immediate production. You can <a href="/donations/new?join-patrons-circle">join the Patrons Circle</a> to have a voice in the future of the Standard Ebooks catalog.</p>
-		</section>
 		<section id="omnibuses">
 			<h2>Omnibuses<a class="heading-permalink" href="#omnibuses" aria-label="Permalink"></a></h2>
 			<p>In addition to the books on this page, our volunteers have also compiled <a href="/contribute/spreadsheets">various spreadsheets</a> to plan future omnibuses. Creating or contributing to an omnibus is a task for someone who has already produced at least one ebook for S.E., though volunteers of any skill level can help us <a href="/contribute/spreadsheets#help-wanted">complete missing research</a> in these spreadsheets.</p>

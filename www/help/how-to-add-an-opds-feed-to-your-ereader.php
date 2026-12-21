@@ -1,6 +1,6 @@
 <?
 $opdsUrl = 'https://' . SITE_DOMAIN . '/feeds/opds';
-$login = 'your <a href="/donate#patrons-circle">Patrons Circle</a> email address';
+$login = 'your email address';
 
 if(Session::$User?->Benefits->CanAccessFeeds){
 	$login = '<kbd>' . Formatter::EscapeHtml(Session::$User->Email) . '</kbd>';
