@@ -231,7 +231,7 @@ class Patron{
 				$em->ToName = $this->User->Name;
 				$em->From = EDITOR_IN_CHIEF_EMAIL_ADDRESS;
 				$em->FromName = EDITOR_IN_CHIEF_NAME;
-				$em->Subject = 'Thank you for supporting Standard Ebooks!';
+				$em->Subject = 'Thank you for supporting eSahitya!';
 				$em->BodyHtml = Template::EmailPatronsCircleWelcome(isAnonymous: $this->IsAnonymous, isReturning: $isReturning);
 				$em->BodyText = Template::EmailPatronsCircleWelcomeText(isAnonymous: $this->IsAnonymous, isReturning: $isReturning);
 				$em->Send();

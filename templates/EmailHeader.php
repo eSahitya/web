@@ -18,7 +18,7 @@ $hasAdminTable ??= false;
 			font-family: "League Spartan";
 			font-style: normal;
 			font-weight: bold;
-			src: url("https://standardebooks.org/fonts/league-spartan-bold.woff2") format("woff2");
+			src: url("<?= SITE_URL ?>/fonts/league-spartan-bold.woff2") format("woff2");
 		}
 
 		body{
@@ -44,7 +44,7 @@ $hasAdminTable ??= false;
 
 		<? if($hasLetterhead){ ?>
 			div.body.letterhead{
-				background-image: url("https://standardebooks.org/images/logo-email.png");
+				background-image: url("<?= SITE_URL ?>/images/logo-email.png");
 				background-position: top 2em center;
 				background-repeat: no-repeat;
 				background-size: 210px 49px;
@@ -241,7 +241,7 @@ $hasAdminTable ??= false;
 
 			<? if($hasLetterhead){ ?>
 				div.body.letterhead{
-					background-image: url("https://standardebooks.org/images/logo-email-dark.png");
+					background-image: url("<?= SITE_URL ?>/images/logo-email-dark.png");
 				}
 			<? } ?>
 

@@ -1,5 +1,5 @@
 [Unit]
-Description=Standard Ebooks deployment queue
+Description=eSahitya deployment queue
 After=mariadb.service manticore.service
 Wants=mariadb.service manticore.service
 RequiresMountsFor=/mnt/ebooks /mnt/bulk_downloads

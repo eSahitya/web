@@ -102,7 +102,7 @@ abstract class OpdsFeed extends AtomFeed{
 			'links' => [
 				$this->GenerateOpds2Link(SITE_URL . $this->Url, ['self'], 'application/opds+json'),
 				$this->GenerateOpds2Link(SITE_URL . '/feeds/opds', ['start'], 'application/opds+json'),
-				$this->GenerateOpds2Link(SITE_URL . '/feeds/opds/all{?query,per-page,page}', ['search'], 'application/opds+json', 'Search Standard Ebooks', null, true),
+				$this->GenerateOpds2Link(SITE_URL . '/feeds/opds/all{?query,per-page,page}', ['search'], 'application/opds+json', 'Search eSahitya', null, true),
 				$this->GenerateOpds2Link(SITE_URL . '/feeds/opds/all', ['http://opds-spec.org/crawlable'], 'application/opds+json'),
 			],
 		];
@@ -186,7 +186,7 @@ abstract class OpdsFeed extends AtomFeed{
 				'title' => $ebook->Title,
 				'author' => [],
 				'language' => $ebook->Language,
-				'publisher' => 'Standard Ebooks',
+				'publisher' => 'eSahitya',
 				'description' => $ebook->Abstract,
 				'belongsTo' => [
 					'subjects' => [],
@@ -197,7 +197,7 @@ abstract class OpdsFeed extends AtomFeed{
 				$this->GenerateOpds2Link(SITE_URL . $ebook->Url . '/downloads/cover-thumbnail.jpg', ['http://opds-spec.org/image/thumbnail'], 'image/jpeg'),
 			],
 			'links' => [
-				$this->GenerateOpds2Link(SITE_URL . $ebook->Url, ['alternate'], 'text/html', 'This ebook’s page at Standard Ebooks'),
+				$this->GenerateOpds2Link(SITE_URL . $ebook->Url, ['alternate'], 'text/html', 'This ebook’s page at eSahitya'),
 			],
 		];
 

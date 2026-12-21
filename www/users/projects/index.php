@@ -42,7 +42,7 @@ catch(Exceptions\PermissionsInvalidException){
 	title: 'Projects Overseeing - ' . $user->DisplayName,
 	canonicalUrl: $user->Url,
 	css: ['/css/project.css'],
-	description: 'Ebook projects that ' . $user->DisplayName . ' currently has underway at Standard Ebooks.'
+	description: 'Ebook projects that ' . $user->DisplayName . ' currently has underway at eSahitya.'
 ) ?>
 <main>
 	<section>

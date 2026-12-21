@@ -8,24 +8,24 @@ if(isset($matches[1])){
 	$feedType = Enums\FeedFormatType::tryFrom(strtolower($matches[1]));
 }
 
-$title = 'Standard Ebooks Ebook Feeds';
+$title = 'eSahitya Ebook Feeds';
 if($feedType == Enums\FeedFormatType::Opds){
-	$title = 'The Standard Ebooks OPDS Feed';
+	$title = 'The eSahitya OPDS Feed';
 }
 
 if($feedType == Enums\FeedFormatType::Atom){
-	$title = 'Standard Ebooks RSS/Atom Feeds';
+	$title = 'eSahitya RSS/Atom Feeds';
 }
 
-?><?= Template::Header(title: 'The Standard Ebooks OPDS feed', description: 'Get access to the Standard Ebooks OPDS feed for use in ereading programs in scripting.') ?>
+?><?= Template::Header(title: 'The eSahitya OPDS feed', description: 'Get access to the eSahitya OPDS feed for use in ereading programs in scripting.') ?>
 <main>
 	<section class="narrow has-hero">
 		<? if($feedType == Enums\FeedFormatType::Opds){ ?>
-			<h1>The Standard Ebooks OPDS Feed</h1>
+			<h1>The eSahitya OPDS Feed</h1>
 		<? }elseif($feedType == Enums\FeedFormatType::Atom){ ?>
-			<h1>Standard Ebooks RSS/Atom Feeds</h1>
+			<h1>eSahitya RSS/Atom Feeds</h1>
 		<? }else{ ?>
-			<h1>Standard Ebooks Ebook Feeds</h1>
+			<h1>eSahitya Ebook Feeds</h1>
 		<? } ?>
 		<picture data-caption="Rack Pictures for Dr. Nones. William A. Mitchell, 1879">
 			<source srcset="/images/rack-picture-for-dr-nones@2x.avif 2x, /images/rack-picture-for-dr-nones.avif 1x" type="image/avif"/>

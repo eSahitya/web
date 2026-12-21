@@ -102,8 +102,8 @@ try{
 	}
 
 	$result = Ebook::GetAllByFilter($query != '' ? $query : null, $tags, $sort, $page, $perPage, Enums\EbookReleaseStatusFilter::All);
-	$pageDescription = 'Page ' . $result->Page . ' of the Standard Ebooks free ebook library';
-	$pageTitle = 'Browse Standard Ebooks';
+	$pageDescription = 'Page ' . $result->Page . ' of the eSahitya free ebook library';
+	$pageTitle = 'Browse eSahitya';
 	$pageHeader = 'Browse Ebooks';
 
 	if($result->Page > 1){

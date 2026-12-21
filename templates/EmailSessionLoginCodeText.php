@@ -1,9 +1,9 @@
 <?
 /** @var string $url */
 ?>
-# Log in to Standard Ebooks
+# Log in to eSahitya
 
-Follow the link below to log in to Standard Ebooks:
+Follow the link below to log in to eSahitya:
 
 Log in: <?= $url ?>
 

@@ -347,7 +347,7 @@ $bodyHtml = $bodyHtml ?? '';
 </head>
 <body>
 	<a href="<?= SITE_URL ?>">
-		<img alt="The Standard Ebooks logo" class="logo" src="<?= SITE_URL ?>/images/logo-full.png"/>
+		<img alt="The eSahitya logo" class="logo" src="<?= SITE_URL ?>/images/logo-full.png"/>
 	</a>
 	<?= $bodyHtml ?>
 </body>

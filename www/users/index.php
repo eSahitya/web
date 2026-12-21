@@ -22,7 +22,7 @@ catch(Exceptions\PermissionsInvalidException){
 <?= Template::Header(
 		title: 'Users',
 		css: ['/css/user.css'],
-		description: 'Manage users in the Standard Ebooks system.'
+		description: 'Manage users in the eSahitya system.'
 ) ?>
 <main>
 	<section class="narrow has-hero">

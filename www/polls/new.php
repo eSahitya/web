@@ -32,7 +32,7 @@ catch(Exceptions\LoginRequiredException){
 catch(Exceptions\PermissionsInvalidException){
 	Template::ExitWithCode(Enums\HttpCode::Forbidden);
 }
-?><?= Template::Header(title: 'Create a Poll', description: 'Create a poll for the Standard Ebooks Patrons Circle.', css: ['/css/polls.css']) ?>
+?><?= Template::Header(title: 'Create a Poll', description: 'Create a poll for the eSahitya Patrons Circle.', css: ['/css/polls.css']) ?>
 <main>
 	<section class="narrow">
 		<nav class="breadcrumbs" aria-label="Breadcrumbs">

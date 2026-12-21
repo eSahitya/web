@@ -56,7 +56,7 @@ try{
 catch(Exceptions\EbookNotFoundException){
 	Template::ExitWithCode(Enums\HttpCode::NotFound);
 }
-?><?= Template::Header(title: strip_tags($ebook->TitleWithCreditsHtml) . ' - Free ebook download', ogType: 'book', coverUrl: $ebook->DistCoverUrl, highlight: 'ebooks', description: 'Free epub ebook download of the Standard Ebooks edition of ' . $ebook->Title . ': ' . $ebook->Abstract, canonicalUrl: SITE_URL . $ebook->Url) ?>
+?><?= Template::Header(title: strip_tags($ebook->TitleWithCreditsHtml) . ' - Free ebook download', ogType: 'book', coverUrl: $ebook->DistCoverUrl, highlight: 'ebooks', description: 'Free epub ebook download of the eSahitya edition of ' . $ebook->Title . ': ' . $ebook->Abstract, canonicalUrl: SITE_URL . $ebook->Url) ?>
 <main>
 	<article class="ebook" typeof="schema:Book" about="<?= $ebook->Url ?>">
 		<meta property="schema:abstract" content="<?= Formatter::EscapeHtml($ebook->Abstract) ?>"/>
@@ -140,7 +140,7 @@ catch(Exceptions\EbookNotFoundException){
 				<meta property="schema:url" content="<?= Formatter::EscapeHtml(SITE_URL . $ebook->Url) ?>"/>
 				<meta property="schema:license" content="https://creativecommons.org/publicdomain/zero/1.0/"/>
 				<div property="schema:publisher" typeof="schema:Organization">
-					<meta property="schema:name" content="Standard Ebooks"/>
+					<meta property="schema:name" content="eSahitya"/>
 					<meta property="schema:logo" content="https://standardebooks.org/images/logo-full.svg"/>
 					<meta property="schema:url" content="https://standardebooks.org"/>
 				</div>

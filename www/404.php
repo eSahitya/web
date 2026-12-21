@@ -11,7 +11,7 @@
 			<img src="/images/blind-orion@2x.jpg" alt="A classical city is aflame as people scramble in the foreground."/>
 		</picture>
 		<p>We couldn’t find a document at the URL you specified. Did you mistype the URL?</p>
-		<p>If you arrived here from a link on the Standard Ebooks website, please <a href="/about#editor-in-chief">contact us</a> so that we can fix it.</p>
+		<p>If you arrived here from a link on the eSahitya website, please <a href="/about#editor-in-chief">contact us</a> so that we can fix it.</p>
 		<p>If you arrived here from a link elsewhere on the web, please contact the site you came from to ask them to fix their link.</p>
 	</section>
 </main>

@@ -75,7 +75,7 @@ catch(Exceptions\PermissionsInvalidException){
 }
 ?><?= Template::Header(
 	title: 'Reports',
-	description: 'View various Standard Ebooks statistics.',
+	description: 'View various eSahitya statistics.',
 	css: ['/css/reports.css']
 ) ?>
 <main>

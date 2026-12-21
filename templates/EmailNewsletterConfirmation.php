@@ -4,7 +4,7 @@
  */
 ?><?= Template::EmailHeader() ?>
 <h1>Confirm your newsletter subscription</h1>
-<p>Thank you for subscribing to the Standard Ebooks newsletter!</p>
+<p>Thank you for subscribing to the eSahitya newsletter!</p>
 <p>You subscribed to:</p>
 <ul>
 	<? foreach($user->NewsletterSubscriptions as $newsletterSubscription){ ?>

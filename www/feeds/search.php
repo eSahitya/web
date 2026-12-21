@@ -83,7 +83,7 @@ catch(Exceptions\PageOutOfBoundsException $ex){
 			<link rel="next" href="<?= SITE_URL ?>/feeds/atom/all?query=<?= urlencode($query) ?>&amp;page=<?= $result->Page + 1 ?>&amp;per-page=<?= $perPage ?>" type="application/atom+xml"/>
 		<? } ?>
 		<link rel="last" href="<?= SITE_URL ?>/feeds/atom/all?query=<?= urlencode($query) ?>&amp;page=<?= $result->TotalPages ?>&amp;per-page=<?= $perPage ?>" type="application/atom+xml"/>
-		<link rel="search" href="<?= SITE_URL ?>/opensearch" type="application/opensearchdescription+xml" title="Standard Ebooks"/>
+		<link rel="search" href="<?= SITE_URL ?>/opensearch" type="application/opensearchdescription+xml" title="eSahitya"/>
 		<link href="<?= SITE_URL ?>/ebooks/ebooks?query=<?= urlencode($query) ?>&amp;page=<?= $result->Page ?>&amp;per-page=<?= $perPage ?>" rel="alternate" type="application/xhtml+xml"/>
 		<opensearch:totalResults><?= $result->TotalResults ?></opensearch:totalResults>
 		<opensearch:startIndex><?= (($result->Page - 1) * $perPage) + 1 ?></opensearch:startIndex>
@@ -93,7 +93,7 @@ catch(Exceptions\PageOutOfBoundsException $ex){
 		<icon><?= SITE_URL ?>/images/logo.png</icon>
 		<updated><?= NOW->format(Enums\DateTimeFormat::Iso->value) ?></updated>
 		<author>
-			<name>Standard Ebooks</name>
+			<name>eSahitya</name>
 			<uri><?= SITE_URL ?></uri>
 		</author>
 		<? foreach($result->Results as $ebook){ ?>
@@ -103,7 +103,7 @@ catch(Exceptions\PageOutOfBoundsException $ex){
 <? } ?>
 <? if($feedFormatType == Enums\FeedFormatType::Opds){ ?>
 	<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:schema="http://schema.org/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
-		<script xmlns="http://www.w3.org/1999/xhtml" src="https://standardebooks.org/scripts/xslt-polyfill.min.js"/>
+		<script xmlns="http://www.w3.org/1999/xhtml" src="<?= SITE_URL ?>/scripts/xslt-polyfill.min.js"/>
 		<id><?= SITE_URL ?>/feeds/opds/all?query=<?= urlencode($query) ?>&amp;page=<?= $result->Page ?>&amp;per-page=<?= $perPage ?></id>
 		<link href="<?= SITE_URL ?>/feeds/opds/all?query=<?= urlencode($query) ?>&amp;page=<?= $result->Page ?>&amp;per-page=<?= $perPage ?>" rel="self" type="application/atom+xml;profile=opds-catalog; charset=utf-8"/>
 		<link rel="first" href="<?= SITE_URL ?>/feeds/opds/all?query=<?= urlencode($query) ?>&amp;page=1&amp;per-page=<?= $perPage ?>" type="application/atom+xml;profile=opds-catalog; charset=utf-8"/>
@@ -114,7 +114,7 @@ catch(Exceptions\PageOutOfBoundsException $ex){
 			<link rel="next" href="<?= SITE_URL ?>/feeds/opds/all?query=<?= urlencode($query) ?>&amp;page=<?= $result->Page + 1 ?>&amp;per-page=<?= $perPage ?>" type="application/atom+xml;profile=opds-catalog; charset=utf-8"/>
 		<? } ?>
 		<link rel="last" href="<?= SITE_URL ?>/feeds/opds/all?query=<?= urlencode($query) ?>&amp;page=<?= $result->TotalPages ?>&amp;per-page=<?= $perPage ?>" type="application/atom+xml;profile=opds-catalog; charset=utf-8"/>
-		<link rel="search" href="<?= SITE_URL ?>/opensearch" type="application/opensearchdescription+xml" title="Standard Ebooks"/>
+		<link rel="search" href="<?= SITE_URL ?>/opensearch" type="application/opensearchdescription+xml" title="eSahitya"/>
 		<link href="<?= SITE_URL ?>/ebooks/ebooks?query=<?= urlencode($query) ?>&amp;page=<?= $result->Page ?>&amp;per-page=<?= $perPage ?>" rel="alternate" type="application/xhtml+xml"/>
 		<opensearch:totalResults><?= $result->TotalResults ?></opensearch:totalResults>
 		<opensearch:startIndex><?= (($result->Page - 1) * $perPage) + 1 ?></opensearch:startIndex>
@@ -126,7 +126,7 @@ catch(Exceptions\PageOutOfBoundsException $ex){
 		<icon><?= SITE_URL ?>/images/logo.png</icon>
 		<updated><?= NOW->format(Enums\DateTimeFormat::Iso->value) ?></updated>
 		<author>
-			<name>Standard Ebooks</name>
+			<name>eSahitya</name>
 			<uri><?= SITE_URL ?></uri>
 		</author>
 		<? foreach($result->Results as $ebook){ ?>

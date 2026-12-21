@@ -3,9 +3,9 @@ header('content-type: application/opensearchdescription+xml'); // Can't include 
 print("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n");
 ?>
 <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
-	<ShortName>Standard Ebooks</ShortName>
-	<Description>Search the Standard Ebooks catalog.</Description>
-	<Developer>Standard Ebooks</Developer>
+	<ShortName>eSahitya</ShortName>
+	<Description>Search the eSahitya catalog.</Description>
+	<Developer>eSahitya</Developer>
 	<Language>en-US</Language>
 	<SyndicationRight>open</SyndicationRight>
 	<OutputEncoding>UTF-8</OutputEncoding>

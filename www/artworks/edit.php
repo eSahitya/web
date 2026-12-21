@@ -61,7 +61,7 @@ catch(Exceptions\PermissionsInvalidException){
 <?= Template::Header(
 		title: 'Edit ' . $originalArtwork->Name . ', by ' . $originalArtwork->Artist->Name,
 		css: ['/css/artwork.css'],
-		description: 'Edit ' . $originalArtwork->Name . ', by ' . $originalArtwork->Artist->Name . ' in the Standard Ebooks cover art database.'
+		description: 'Edit ' . $originalArtwork->Name . ', by ' . $originalArtwork->Artist->Name . ' in the eSahitya cover art database.'
 ) ?>
 <main>
 	<section class="narrow">

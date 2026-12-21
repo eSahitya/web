@@ -46,7 +46,7 @@ if(!$isXslt){
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
 <head prefix="twitter: https://twitter.com/ schema: http://schema.org/"><? /* The `og` RDFa prefix is part of the RDFa spec */ ?>
 	<meta charset="utf-8"/>
-	<title><? if($title !== null){ ?><?= Formatter::EscapeHtml($title) ?> - <? } ?>Standard Ebooks: Free and liberated ebooks, carefully produced for the true book lover</title>
+	<title><? if($title !== null){ ?><?= Formatter::EscapeHtml($title) ?> - <? } ?>eSahitya: Free Hindi public-domain ebooks</title>
 	<? if($description !== null){ ?>
 		<meta content="<?= Formatter::EscapeHtml($description) ?>" name="description"/>
 	<? } ?>
@@ -85,19 +85,16 @@ if(!$isXslt){
 		<link rel="alternate" type="application/atom+xml" title="<?= Formatter::EscapeHtml($feedTitle) ?>" href="<?= SITE_URL ?>/feeds/atom<?= Formatter::EscapeHtml($feedUrl) ?>"/>
 		<link rel="alternate" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="<?= Formatter::EscapeHtml($feedTitle) ?>" href="<?= SITE_URL ?>/feeds/opds<?= Formatter::EscapeHtml($feedUrl) ?>"/>
 	<? } ?>
-	<link rel="alternate" type="application/atom+xml" title="Standard Ebooks - New Releases" href="<?= SITE_URL ?>/feeds/atom/new-releases"/>
-	<link rel="alternate" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Standard Ebooks - New Releases" href="<?= SITE_URL ?>/feeds/opds/new-releases"/>
-	<link rel="search" href="<?= SITE_URL ?>/opensearch" type="application/opensearchdescription+xml" title="Standard Ebooks"/><? // Firefox will show this as `Search with Standard Ebooks`. Can't include `charset` in the MIME type because Chrome will refuse it. ?>
+	<link rel="alternate" type="application/atom+xml" title="eSahitya - New Releases" href="<?= SITE_URL ?>/feeds/atom/new-releases"/>
+	<link rel="alternate" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="eSahitya - New Releases" href="<?= SITE_URL ?>/feeds/opds/new-releases"/>
+	<link rel="search" href="<?= SITE_URL ?>/opensearch" type="application/opensearchdescription+xml" title="eSahitya"/><? // Firefox will show this as `Search with eSahitya`. Can't include `charset` in the MIME type because Chrome will refuse it. ?>
 	<? if(!$isErrorPage){ ?>
 		<meta content="#394451" name="theme-color"/>
-		<meta content="<? if($title !== null){ ?><?= Formatter::EscapeHtml($title) ?><? }else{ ?>Standard Ebooks<? } ?>" property="og:title"/>
+		<meta content="<? if($title !== null){ ?><?= Formatter::EscapeHtml($title) ?><? }else{ ?>eSahitya<? } ?>" property="og:title"/>
 		<meta content="<?= $ogType ?>" property="og:type"/>
 		<meta content="<?= SITE_URL . Http::$Request->RelativeUri->getPath() ?>" property="og:url"/>
 		<meta content="<?= SITE_URL . ($coverUrl ?? '/images/logo.png') ?>" property="og:image"/>
 		<meta content="summary_large_image" name="twitter:card"/>
-		<meta content="@standardebooks" name="twitter:site"/>
-		<meta content="@standardebooks" name="twitter:creator"/>
-		<meta content="@standardebooks@mastodon.social" name="fediverse:creator"/>
 	<? } ?>
 	<? if($downloadUrl !== null){ ?>
 		<meta http-equiv="refresh" content="0; url=<?= Formatter::EscapeHtml($downloadUrl) ?>" />
@@ -126,7 +123,7 @@ if(!$isXslt){
 				</form>
 			</div>
 		<? } ?>
-		<a href="/">Standard Ebooks</a>
+		<a href="/">eSahitya</a>
 		<? /* This link is hidden to regular users, and also disallowed by `robots.txt`. If a rude bot crawls this URL, `fail2ban` bans the IP for 24 hours. See `./config/fail2ban/filter.d/se.conf`. */ ?>
 		<a href="/honeypot" hidden="hidden" class="honeypot" rel="nofollow">Following this link will ban your IP for 24 hours</a>
 		<nav>

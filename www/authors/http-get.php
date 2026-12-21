@@ -53,13 +53,13 @@ try{
 	$feedTitle = null;
 	if($showLinks){
 		$feedUrl = '/authors/' . $urlPath;
-		$feedTitle = 'Standard Ebooks - Ebooks by ' . $author;
+		$feedTitle = 'eSahitya - Ebooks by ' . $author;
 	}
 }
 catch(Exceptions\ContributorNotFoundException){
 	Template::ExitWithCode(Enums\HttpCode::NotFound);
 }
-?><?= Template::Header(title: 'Ebooks by ' . $author, feedUrl: $feedUrl, feedTitle: $feedTitle, highlight: 'ebooks', description: 'All of the Standard Ebooks ebooks by ' . $author, canonicalUrl: SITE_URL . $authorUrl) ?>
+?><?= Template::Header(title: 'Ebooks by ' . $author, feedUrl: $feedUrl, feedTitle: $feedTitle, highlight: 'ebooks', description: 'All of the eSahitya ebooks by ' . $author, canonicalUrl: SITE_URL . $authorUrl) ?>
 <main class="ebooks">
 	<h1 class="is-collection">Ebooks by <?= Formatter::EscapeHtml($author) ?></h1>
 	<? if($showLinks){ ?>

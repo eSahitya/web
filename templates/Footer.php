@@ -1,31 +1,4 @@
 	<footer>
-		<ul class="social-media">
-			<li>
-				<p>
-					<a href="https://x.com/standardebooks" rel="me">X</a>
-				</p>
-			</li>
-			<li>
-				<p>
-					<a href="https://www.facebook.com/standardebooks/" rel="me">Facebook</a>
-				</p>
-			</li>
-			<li>
-				<p>
-					<a href="https://www.instagram.com/standardebooks/" rel="me">Instagram</a>
-				</p>
-			</li>
-			<li>
-				<p>
-					<a href="https://mastodon.social/@standardebooks" rel="me">Mastodon</a>
-				</p>
-			</li>
-			<li>
-				<p>
-					<a href="https://bsky.app/profile/standardebooks.org" rel="me">Bluesky</a>
-				</p>
-			</li>
-		</ul>
 		<ul class="nav-links">
 			<li>
 				<a href="/ebooks">Ebooks</a>
@@ -69,10 +42,10 @@
 				<? } ?>
 			</li>
 		</ul>
-		<p>Content produced by or for Standard Ebooks L<sup>3</sup>C is dedicated to the <a href="https://en.wikipedia.org/wiki/Public_domain">public domain</a> via the <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">CC0 1.0 Universal Public Domain Dedication</a>.</p>
-		<p>Content not produced by or for Standard Ebooks L<sup>3</sup>C but displayed on this website may be subject to copyright.</p>
+		<p>Content produced by or for eSahitya L<sup>3</sup>C is dedicated to the <a href="https://en.wikipedia.org/wiki/Public_domain">public domain</a> via the <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">CC0 1.0 Universal Public Domain Dedication</a>.</p>
+		<p>Content not produced by or for eSahitya L<sup>3</sup>C but displayed on this website may be subject to copyright.</p>
 		<p>
-			<a href="/">Standard Ebooks</a>
+			<a href="/">eSahitya</a>
 		</p>
 	</footer>
 </body>

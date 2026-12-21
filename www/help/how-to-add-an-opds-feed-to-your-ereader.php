@@ -87,7 +87,7 @@ if(Session::$User?->Benefits->CanAccessFeeds){
 						<p>Select <b>OK</b>.</p>
 					</li>
 					<li>
-						<p>Enter <b>Standard Ebooks</b> in the <b>Title</b> field.</p>
+						<p>Enter <b>eSahitya</b> in the <b>Title</b> field.</p>
 					</li>
 					<li>
 						<p>Select <b>OK</b>.</p>
@@ -315,7 +315,7 @@ if(Session::$User?->Benefits->CanAccessFeeds){
 						<p>Select <b>Settings</b>.</p>
 					</li>
 					<li>
-						<p>Under the <b>OPDS &amp; Calibre</b> section, enter <b>Standard Ebooks</b> in the <b>Source name</b> field, enter <kbd><?= $opdsUrl ?></kbd> in the <b>URL</b> field.</p>
+						<p>Under the <b>OPDS &amp; Calibre</b> section, enter <b>eSahitya</b> in the <b>Source name</b> field, enter <kbd><?= $opdsUrl ?></kbd> in the <b>URL</b> field.</p>
 					</li>
 					<li>
 						<p>Select <b>Basic auth</b>.</p>
@@ -379,7 +379,7 @@ if(Session::$User?->Benefits->CanAccessFeeds){
 						<p>Select <b>Add Catalog</b>.</p>
 					</li>
 					<li>
-						<p>Enter <b>Standard Ebooks</b> in the <b>Catalog Name</b> field and <kbd><?= $opdsUrl ?></kbd> in the <strong>URL</strong> field.</p>
+						<p>Enter <b>eSahitya</b> in the <b>Catalog Name</b> field and <kbd><?= $opdsUrl ?></kbd> in the <strong>URL</strong> field.</p>
 					</li>
 					<li>
 						<p>Select <b>Add Catalog</b>.</p>
@@ -399,7 +399,7 @@ if(Session::$User?->Benefits->CanAccessFeeds){
 						<p>Select <b>Add OPDS feed</b>.</p>
 					</li>
 					<li>
-						<p>Enter <b>Standard Ebooks</b> in the <b>Name</b> field and <kbd><?= $opdsUrl ?></kbd> in the <b>Link</b> field.</p>
+						<p>Enter <b>eSahitya</b> in the <b>Name</b> field and <kbd><?= $opdsUrl ?></kbd> in the <b>Link</b> field.</p>
 					</li>
 					<li>
 						<p>Select <b>Add</b>.</p>
@@ -434,7 +434,7 @@ if(Session::$User?->Benefits->CanAccessFeeds){
 						<p>Select <b>Add</b>.</p>
 					</li>
 					<li>
-						<p>Enter <b>Standard Ebooks</b> in the <b>Name</b> field, <kbd><?= $opdsUrl ?></kbd> in the <b>https://www.domain.com:8080/opds</b> field, <?= $login ?> in the <b>Login</b> field, and any value in the <b>Password</b> field.</p>
+						<p>Enter <b>eSahitya</b> in the <b>Name</b> field, <kbd><?= $opdsUrl ?></kbd> in the <b>https://www.domain.com:8080/opds</b> field, <?= $login ?> in the <b>Login</b> field, and any value in the <b>Password</b> field.</p>
 					</li>
 					<li>
 						<p>Select <b>Add</b>.</p>

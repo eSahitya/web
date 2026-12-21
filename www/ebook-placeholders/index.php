@@ -30,7 +30,7 @@ catch(Exceptions\PageOutOfBoundsException $ex){
 <?= Template::Header(
 	title: 'Ebook Placeholders',
 	css: ['/css/ebook-placeholder.css'],
-	description: 'Manage ebook placeholders in the Standard Ebooks system.'
+	description: 'Manage ebook placeholders in the eSahitya system.'
 ) ?>
 <main>
 	<section class="narrow">

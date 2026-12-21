@@ -1,4 +1,4 @@
-<?= Template::Header(title: 'How to Use Our Ebooks', highlight: 'contribute', isManual: true, description: 'Help, tips, and tricks for using the ebook files you download from Standard Ebooks.', canonicalUrl: '/help/how-to-use-our-ebooks') ?>
+<?= Template::Header(title: 'How to Use Our Ebooks', highlight: 'contribute', isManual: true, description: 'Help, tips, and tricks for using the ebook files you download from eSahitya.', canonicalUrl: '/help/how-to-use-our-ebooks') ?>
 <main>
 	<article>
 		<nav class="breadcrumbs" aria-label="Breadcrumbs">
@@ -34,7 +34,7 @@
 					<h4 id="kindle-method-1">Method 1—using a USB cable</h4>
 					<ol>
 						<li>
-							<p>Select an ebook from Standard Ebooks and download its azw3 file to a computer.</p>
+							<p>Select an ebook from eSahitya and download its azw3 file to a computer.</p>
 						</li>
 						<li>
 							<p>Using a USB cable, connect your Kindle to the computer you downloaded the azw3 file to. Your Kindle will appear as a USB drive that you can browse.</p>
@@ -63,7 +63,7 @@
 							<p>Select “Web Browser.”</p>
 						</li>
 						<li>
-							<p>Navigate to the Standard Ebooks website.</p>
+							<p>Navigate to the eSahitya website.</p>
 						</li>
 						<li>
 							<p>Choose an ebook, and swipe down to the downloads section for that ebook. Choose the azw3 file.</p>
@@ -217,7 +217,7 @@
 				</li>
 				<li>
 					<p><b>Why don’t you provide mobi files <em>in addition to</em> azw3 files?</b></p>
-					<p>Standard Ebooks is a small, volunteer-led project, and we don’t have the time or resources to support a second proprietary file type just because Amazon can’t get its act together. We have time for one or the other, and azw3 is the technically superior format that provides the better reading experience.</p>
+					<p>eSahitya is a small, volunteer-led project, and we don’t have the time or resources to support a second proprietary file type just because Amazon can’t get its act together. We have time for one or the other, and azw3 is the technically superior format that provides the better reading experience.</p>
 				</li>
 				<li>
 					<p><b>Why can’t I use “Send to Kindle” to send an azw3 file to my Kindle?</b></p>

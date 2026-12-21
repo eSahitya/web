@@ -35,10 +35,10 @@ print("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n");
 	<icon><?= SITE_URL ?>/images/logo.png</icon>
 	<updated><?= $updated->format(Enums\DateTimeFormat::Iso->value) ?></updated>
 	<author>
-		<name>Standard Ebooks</name>
+		<name>eSahitya</name>
 		<uri><?= SITE_URL ?></uri>
 	</author>
-	<link href="<?= SITE_URL ?>/opensearch" rel="search" type="application/opensearchdescription+xml" title="Standard Ebooks"/>
+	<link href="<?= SITE_URL ?>/opensearch" rel="search" type="application/opensearchdescription+xml" title="eSahitya"/>
 	<? foreach($entries as $entry){ ?>
 		<?= Template::AtomFeedEntry(entry: $entry) ?>
 	<? } ?>

@@ -1,4 +1,4 @@
-<?= Template::Header(title: 'RSS/Atom Ebook Feeds', description: 'A list of available Atom 1.0 feeds of Standard Ebooks ebooks.', canonicalUrl: '/feeds/atom') ?>
+<?= Template::Header(title: 'RSS/Atom Ebook Feeds', description: 'A list of available Atom 1.0 feeds of eSahitya ebooks.', canonicalUrl: '/feeds/atom') ?>
 <main>
 	<section class="narrow">
 		<h1>RSS/Atom Ebook Feeds</h1>
@@ -11,13 +11,13 @@
 				<li>
 					<p><a href="/feeds/atom/new-releases">New releases</a> (Public)</p>
 					<p class="url"><?= SITE_URL ?>/feeds/atom/new-releases</p>
-					<p>The fifteen latest Standard Ebooks, most-recently-released first.</p>
+					<p>The fifteen latest eSahitya, most-recently-released first.</p>
 				</li>
 				<li>
 					<p><a href="/feeds/atom/all">All ebooks</a></p>
 					<p class="url">
 						<? if(isset(Session::$User->Email)){ ?>https://<?= rawurlencode(Session::$User->Email) ?>@<?= SITE_DOMAIN ?><? }else{ ?><?= SITE_URL ?><? } ?>/feeds/atom/all</p>
-					<p>All Standard Ebooks, most-recently-released first.</p>
+					<p>All eSahitya, most-recently-released first.</p>
 				</li>
 			</ul>
 		</section>

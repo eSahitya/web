@@ -854,7 +854,7 @@ final class Project{
 		$em->From = EDITOR_IN_CHIEF_EMAIL_ADDRESS;
 		$em->FromName = EDITOR_IN_CHIEF_NAME;
 		$em->To = $this->Producer->Email;
-		$em->Subject = 'Your Standard Ebooks ebook';
+		$em->Subject = 'Your eSahitya ebook';
 
 		switch($type){
 			case Enums\ProjectReminderType::Stalled:

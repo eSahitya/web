@@ -26,7 +26,7 @@ try{
 	$feedTitle = null;
 	if($showLinks){
 		$feedUrl = '/collections/' . $collection->UrlName;
-		$feedTitle = 'Standard Ebooks - Ebooks in the ' . $collection->Name . ' ' . $collectionType;
+		$feedTitle = 'eSahitya - Ebooks in the ' . $collection->Name . ' ' . $collectionType;
 	}
 }
 catch(Exceptions\CollectionNotFoundException){

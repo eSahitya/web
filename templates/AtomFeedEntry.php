@@ -27,7 +27,7 @@ use function Safe\filesize;
 		<category scheme="https://standardebooks.org/vocab/subjects" term="<?= Formatter::EscapeXml($subject->Name) ?>"/>
 	<? } ?>
 	<media:thumbnail url="<?= SITE_URL . $entry->Url ?>/downloads/cover-thumbnail.jpg" height="525" width="350"/>
-	<link href="<?= SITE_URL . $entry->Url ?>" rel="alternate" title="This ebook’s page at Standard Ebooks" type="application/xhtml+xml"/>
+	<link href="<?= SITE_URL . $entry->Url ?>" rel="alternate" title="This ebook’s page at eSahitya" type="application/xhtml+xml"/>
 	<? if(file_exists(WEB_ROOT . $entry->EpubUrl)){ ?>
 		<link href="<?= SITE_URL . $entry->GetDownloadUrl(Enums\EbookFormatType::Epub, Enums\EbookDownloadSource::Feed) ?>" length="<?= filesize(WEB_ROOT . $entry->EpubUrl) ?>" rel="enclosure" title="Recommended compatible epub" type="application/epub+zip" />
 	<? } ?>

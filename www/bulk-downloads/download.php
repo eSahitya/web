@@ -66,7 +66,7 @@ catch(Exceptions\PermissionsInvalidException){
 	// Output an HTTP code and show the explanation on this page.
 	http_response_code(Enums\HttpCode::Forbidden->value);
 }
-?><?= Template::Header(title: 'Downloading Ebook Collections', description: 'Download zip files containing all of the Standard Ebooks released in a given month.') ?>
+?><?= Template::Header(title: 'Downloading Ebook Collections', description: 'Download zip files containing all of the eSahitya released in a given month.') ?>
 <main>
 	<section class="narrow">
 		<h1>Downloading Ebook Collections</h1>

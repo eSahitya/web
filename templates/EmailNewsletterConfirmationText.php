@@ -5,7 +5,7 @@
 ?>
 # Confirm your newsletter subscription
 
-Thank you for subscribing to the Standard Ebooks newsletter!
+Thank you for subscribing to the eSahitya newsletter!
 
 You subscribed to:
 

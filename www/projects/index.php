@@ -24,7 +24,7 @@ $projects = Project::GetAllByStatuses([Enums\ProjectStatusType::InProgress, Enum
 	canonicalUrl: '/projects',
 	title: 'Projects',
 	css: ['/css/project.css'],
-	description: 'Ebook projects currently underway at Standard Ebooks.'
+	description: 'Ebook projects currently underway at eSahitya.'
 ) ?>
 <main>
 	<section class="has-hero">

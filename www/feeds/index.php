@@ -1,4 +1,4 @@
-<?= Template::Header(title: 'Ebook Feeds', description: 'A list of available feeds of Standard Ebooks ebooks.', canonicalUrl: '/feeds') ?>
+<?= Template::Header(title: 'Ebook Feeds', description: 'A list of available feeds of eSahitya ebooks.', canonicalUrl: '/feeds') ?>
 <main>
 	<section class="narrow has-hero">
 		<h1>Ebook Feeds</h1>
@@ -15,7 +15,7 @@
 			<p>See our article on <a href="/help/how-to-add-an-opds-feed-to-your-ereader">how to add an OPDS feed to your ereader</a>.</p>
 			<ul class="feed">
 				<li>
-					<p><a href="/feeds/opds">The Standard Ebooks OPDS feed</a></p>
+					<p><a href="/feeds/opds">The eSahitya OPDS feed</a></p>
 					<p class="url"><? if(isset(Session::$User->Email)){ ?>https://<?= rawurlencode(Session::$User->Email) ?>@<?= SITE_DOMAIN ?><? }else{ ?><?= SITE_URL ?><? } ?>/feeds/opds</p>
 				</li>
 			</ul>
@@ -26,7 +26,7 @@
 			<p>These feeds can be read by any modern <a href="https://en.wikipedia.org/wiki/Comparison_of_feed_aggregators">RSS reader</a>.</p>
 			<p>Note that some RSS readers may show ebooks ordered by when they were last updated, even though the feeds are ordered by ebooks were first released. You should be able to change this sort order in your RSS reader.</p>
 			<ul class="feed">
-				<li><p><a href="/feeds/atom">Standard Ebooks RSS/Atom feeds</a></p></li>
+				<li><p><a href="/feeds/atom">eSahitya RSS/Atom feeds</a></p></li>
 			</ul>
 		</section>
 	</section>

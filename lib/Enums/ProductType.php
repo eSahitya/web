@@ -7,7 +7,7 @@ enum ProductType: string{
 	case NewsletterPlacement = 'newsletter_placement';
 
 	/**
-	 * Identify the Standard Ebooks product billed by Stripe.
+	 * Identify the eSahitya product billed by Stripe.
 	 */
 	public static function FromStripeProductId(string $productId): ?self{
 		return match($productId){

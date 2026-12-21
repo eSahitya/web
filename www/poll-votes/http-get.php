@@ -25,7 +25,7 @@ catch(Exceptions\PollVoteNotFoundException){
 catch(Exceptions\PermissionsInvalidException){
 	Template::ExitWithCode(Enums\HttpCode::Forbidden);
 }
-?><?= Template::Header(title: 'Your Vote Has Been Recorded!', description: 'Thank you for voting in a Standard Ebooks poll!') ?>
+?><?= Template::Header(title: 'Your Vote Has Been Recorded!', description: 'Thank you for voting in a eSahitya poll!') ?>
 <main>
 	<section class="narrow">
 		<nav class="breadcrumbs" aria-label="Breadcrumbs">

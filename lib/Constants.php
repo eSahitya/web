@@ -121,7 +121,7 @@ const NEWSLETTER_FIRST_NAME_VARIABLE = 'SE_FIRST_NAME';
 const PATRONS_CIRCLE_NEWS_NEWSLETTER_ID = 3;
 const NEWSLETTER_DEFAULT_FROM_EMAIL_ADDRESS = 'admin@e.standardebooks.org';
 
-const HTTP_REQUEST_USER_AGENT = 'Standard Ebooks website';
+const HTTP_REQUEST_USER_AGENT = 'eSahitya website';
 
 define('ADMIN_EMAIL_ADDRESS', get_cfg_var('se.secrets.email.admin_email_address'));
 define('ACCOUNTING_EMAIL_ADDRESS', get_cfg_var('se.secrets.email.accounting_email_address'));
@@ -129,7 +129,7 @@ define('EDITOR_IN_CHIEF_EMAIL_ADDRESS', get_cfg_var('se.secrets.email.editor_in_
 define('SUPPORT_EMAIL_ADDRESS', get_cfg_var('se.secrets.email.support_email_address'));
 
 const ACCOUNTING_FROM_NAME = 'SE Donation Bot';
-const SUPPORT_FROM_NAME = 'Standard Ebooks';
+const SUPPORT_FROM_NAME = 'eSahitya';
 
 const EDITOR_IN_CHIEF_NAME = 'Alex Cabal';
 

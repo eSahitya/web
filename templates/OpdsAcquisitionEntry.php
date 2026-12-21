@@ -28,7 +28,7 @@ use function Safe\filesize;
 	<dc:issued><?= $entry->EbookCreatedAt?->format(Enums\DateTimeFormat::Iso->value) ?></dc:issued>
 	<updated><?= $entry->EbookUpdatedAt?->format(Enums\DateTimeFormat::Iso->value) ?></updated>
 	<dc:language><?= Formatter::EscapeXml($entry->Language) ?></dc:language>
-	<dc:publisher>Standard Ebooks</dc:publisher>
+	<dc:publisher>eSahitya</dc:publisher>
 	<rights>Public domain in the United States. Users located outside of the United States must check their local laws before using this ebook. Original content released to the public domain via the Creative Commons CC0 1.0 Universal Public Domain Dedication.</rights>
 	<summary type="text"><?= Formatter::EscapeXml($entry->Abstract) ?></summary>
 	<content type="html"><?= Formatter::EscapeXml($entry->Description) ?></content>
@@ -40,7 +40,7 @@ use function Safe\filesize;
 	<? } ?>
 	<link href="<?= SITE_URL . $entry->Url ?>/downloads/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
 	<link href="<?= SITE_URL . $entry->Url ?>/downloads/cover-thumbnail.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
-	<link href="<?= SITE_URL . $entry->Url ?>" rel="alternate" title="This ebook’s page at Standard Ebooks" type="application/xhtml+xml"/>
+	<link href="<?= SITE_URL . $entry->Url ?>" rel="alternate" title="This ebook’s page at eSahitya" type="application/xhtml+xml"/>
 	<? if(file_exists(WEB_ROOT . $entry->EpubUrl)){ ?>
 		<link href="<?= SITE_URL . $entry->GetDownloadUrl(Enums\EbookFormatType::Epub, Enums\EbookDownloadSource::Feed) ?>" length="<?= filesize(WEB_ROOT . $entry->EpubUrl) ?>" rel="http://opds-spec.org/acquisition/open-access" title="Recommended compatible epub" type="application/epub+zip" />
 	<? } ?>

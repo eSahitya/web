@@ -37,7 +37,7 @@ catch(Exceptions\PermissionsInvalidException){
 	title: 'Create a Spreadsheet',
 	highlight: 'contribute',
 	css: ['/css/spreadsheets.css'],
-	description: 'Create a research spreadsheet in the Standard Ebooks system.'
+	description: 'Create a research spreadsheet in the eSahitya system.'
 ) ?>
 <main>
 	<section class="narrow">

@@ -38,7 +38,7 @@ $canonicalUrl = '/polls';
 if($result->Page > 1){
 	$canonicalUrl .= '?page=' . $result->Page;
 }
-?><?= Template::Header(title: 'Polls', description: 'The various polls active at Standard Ebooks.', css: ['/css/polls.css'], canonicalUrl: $canonicalUrl) ?>
+?><?= Template::Header(title: 'Polls', description: 'The various polls active at eSahitya.', css: ['/css/polls.css'], canonicalUrl: $canonicalUrl) ?>
 <main>
 	<section class="narrow has-hero">
 		<? if($canEditPolls){ ?>
@@ -54,7 +54,7 @@ if($result->Page > 1){
 		<? }else{ ?>
 			<hgroup>
 				<h1>Vote in Our Polls</h1>
-				<p>and decide the direction of the Standard Ebooks catalog</p>
+				<p>and decide the direction of the eSahitya catalog</p>
 			</hgroup>
 			<picture data-caption="County Election. John Sartain after George Caleb Bingham, 1854">
 				<source srcset="/images/county-election@2x.avif 2x, /images/county-election.avif 1x" type="image/avif"/>

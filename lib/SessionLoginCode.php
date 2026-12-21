@@ -76,7 +76,7 @@ final class SessionLoginCode{
 				$email = new QueuedEmailMessage(true);
 				$email->To = $emailAddress;
 				$email->ToName = $this->User->Name;
-				$email->Subject = 'Log in to Standard Ebooks';
+				$email->Subject = 'Log in to eSahitya';
 				$url = $this->GetUrl($redirect);
 				$email->BodyHtml = Template::EmailSessionLoginCode(url: $url);
 				$email->BodyText = Template::EmailSessionLoginCodeText(url: $url);

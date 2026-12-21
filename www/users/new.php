@@ -35,7 +35,7 @@ catch(Exceptions\PermissionsInvalidException){
 ?>
 <?= Template::Header(
 		title: 'Create a User',
-		description: 'Create a new user in the Standard Ebooks system.',
+		description: 'Create a new user in the eSahitya system.',
 		css: ['/css/user.css']
 ) ?>
 <main>

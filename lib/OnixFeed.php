@@ -100,7 +100,7 @@ class OnixFeed extends Feed{
 			<ONIXMessage xmlns="http://ns.editeur.org/onix/3.1/reference" release="3.1">
 				<Header>
 					<Sender>
-						<SenderName>Standard Ebooks</SenderName>
+						<SenderName>eSahitya</SenderName>
 					</Sender>
 					<SentDateTime>$now</SentDateTime>
 				</Header>

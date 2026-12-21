@@ -149,7 +149,7 @@ final class Subscription{
 			$em->To = $this->User->Email;
 			$em->ToName = $this->User->Name;
 			$em->From = EDITOR_IN_CHIEF_EMAIL_ADDRESS;
-			$em->FromName = 'Standard Ebooks';
+			$em->FromName = 'eSahitya';
 			$em->Subject = '[Action required] Your yearly donation will recur soon';
 			$em->BodyHtml = Template::EmailYearlyRenewal(subscription: $this, ebookCount: $ebookCount);
 			$em->BodyText = Template::EmailYearlyRenewalText(subscription: $this, ebookCount: $ebookCount);

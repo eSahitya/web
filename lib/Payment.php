@@ -544,7 +544,7 @@ final class Payment{
 		}
 
 		if($this->Product === Enums\ProductType::CorporateSponsorship){
-			$product = 'Standard Ebooks Corporate Sponsorship';
+			$product = 'eSahitya Corporate Sponsorship';
 		}
 		elseif($this->Product === Enums\ProductType::NewsletterPlacement){
 			$product = 'Newsletter Placement';
@@ -720,7 +720,7 @@ final class Payment{
 			$em->ToName = $user->Name;
 			$em->From = EDITOR_IN_CHIEF_EMAIL_ADDRESS;
 			$em->FromName = EDITOR_IN_CHIEF_NAME;
-			$em->Subject = 'Thank you for supporting Standard Ebooks!';
+			$em->Subject = 'Thank you for supporting eSahitya!';
 			$donationCounter = DonationCounter::GetByIsActive();
 			$em->BodyHtml = Template::EmailDonationThankYou(donationCounter: $donationCounter);
 			$em->BodyText = Template::EmailDonationThankYouText(donationCounter: $donationCounter);
