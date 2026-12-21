@@ -3,6 +3,7 @@
 	--header: var(--dark-header);
 	--button: var(--dark-button);
 	--chrome: var(--dark-chrome);
+	--link-text: var(--dark-link);
 	--button-highlight: var(--dark-button-highlight);
 	--border: var(--dark-border);
 	--sub-text: var(--dark-sub-text);

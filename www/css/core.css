@@ -118,6 +118,7 @@
 	--light-body-text: #222;
 	--light-header: #333;
 	--light-chrome: #394451;
+	--light-link: #27705a;
 	--light-button: #4f9d85;
 	--light-button-highlight: #62bfa3;
 	--light-border: #222;
@@ -135,6 +136,7 @@
 	--dark-body-text: #ececec;
 	--dark-header: #fff;
 	--dark-chrome: #12151a;
+	--dark-link: #62bfa3;
 	--dark-button: #4f9d85;
 	--dark-button-highlight: #62bfa3;
 	--dark-border: #000;
@@ -150,6 +152,7 @@
 	--body-text: var(--light-body-text);
 	--header: var(--light-header);
 	--chrome: var(--light-chrome);
+	--link-text: var(--light-link);
 	--button: var(--light-button);
 	--button-highlight: var(--light-button-highlight);
 	--border: var(--light-border);
@@ -260,6 +263,7 @@ a,
 a:link,
 a:visited{
 	color: inherit;
+	text-decoration: none;
 }
 
 a:hover{
@@ -1555,7 +1559,7 @@ footer ul.nav-links li form button{
 	color: inherit;
 	cursor: pointer;
 	font-size: .9rem;
-	text-decoration: underline;
+	text-decoration: none;
 	white-space: nowrap;
 }
 
@@ -5584,10 +5588,6 @@ article.ebook .book-info hgroup > p a{
 	text-decoration: none;
 }
 
-article.ebook .book-info hgroup > p a:hover{
-	text-decoration: underline;
-}
-
 article.ebook .book-info aside#reading-ease{
 	margin-top: 1.5rem;
 	padding: 0;
@@ -5768,4 +5768,23 @@ article.ebook .book-links a.button:is(.github, .wikisource, .wikipedia, .amazon,
 	article.ebook .book-links{
 		justify-content: center;
 	}
+}
+
+/* Links in running text are coloured (there are no underlines anywhere), so they still read as links. The header, footer, buttons, pagination, book titles, and author names keep the surrounding text colour. */
+main :is(p, li, dd, aside) a:not(.button):not([class]):not(ol.ebooks-list a):not(hgroup a):not(nav.pagination a){
+	color: var(--link-text);
+}
+
+main :is(p, li, dd, aside) a:not(.button):not([class]):not(ol.ebooks-list a):not(hgroup a):not(nav.pagination a):hover{
+	color: var(--link-highlight);
+}
+
+/* The yellow notice boxes are light in every colour scheme, so use a dark green there. */
+main aside:is(.alert, .warning) a:not(.button):not([class]){
+	color: #1f6b55;
+	font-weight: 600;
+}
+
+main aside:is(.alert, .warning) a:not(.button):not([class]):hover{
+	color: #0f3d30;
 }
