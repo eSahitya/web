@@ -48,12 +48,7 @@ body > header li:first-child > a{
 	display: block;
 	font-size: 0;
 	height: 42px;
-	transition: transform 200ms ease;
 	width: 180px;
-}
-
-body > header li:first-child > a:hover{
-	transform: scale(1.025) rotate(1deg);
 }
 
 body > footer ul{
