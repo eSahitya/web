@@ -41,7 +41,8 @@ const EBOOKS_DIST_PATH =		WEB_ROOT . '/ebooks/';
 const ARTWORK_IMAGES_UPLOAD_PATH =	'/images/artworks';
 const BLOG_POST_IMAGES_UPLOAD_PATH =	'/images/blog-posts';
 
-const EBOOKS_IDENTIFIER_ROOT =		SITE_URL;
+// Book identifiers are permanent and always use the production name, even when the site runs under another one (for example locally).
+const EBOOKS_IDENTIFIER_ROOT =		'https://esahitya.org';
 const EBOOKS_IDENTIFIER_PREFIX =	EBOOKS_IDENTIFIER_ROOT . '/ebooks/';
 
 define('IPREGISTRY_API_KEY', get_cfg_var('se.secrets.ipregistry_co.api_key'));
