@@ -776,6 +776,18 @@ input[type="checkbox"]:focus-visible{
 	outline: none;
 }
 
+/* Text fields already show focus by changing their border and background, so skip the outline (which browsers always draw on click for text fields). */
+input[type="email"]:focus-visible,
+input[type="password"]:focus-visible,
+input[type="text"]:focus-visible,
+input[type="month"]:focus-visible,
+input[type="number"]:focus-visible,
+input[type="url"]:focus-visible,
+input[type="search"]:focus-visible,
+textarea:focus-visible{
+	outline: none;
+}
+
 input[inputmode="numeric"]{
 	text-align: right;
 }
@@ -961,13 +973,6 @@ h2 + .data-table tr.year-header:first-child th{
 
 main nav.pagination li a[aria-current]:focus-visible,
 a.button:focus-visible,
-input[type="email"]:focus-visible,
-input[type="password"]:focus-visible,
-input[type="text"]:focus-visible,
-input[type="month"]:focus-visible,
-input[type="number"]:focus-visible,
-input[type="url"]:focus-visible,
-input[type="search"]:focus-visible,
 input[type="file"]:focus-visible,
 input[type="date"]:focus-visible,
 input[type="datetime-local"]:focus-visible,
@@ -977,7 +982,6 @@ label:has(input[type="checkbox"]):focus-within,
 select:focus-visible,
 button:focus-visible,
 nav a[rel]:focus-visible,
-textarea:focus-visible,
 summary:focus-visible{
 	outline: 1px dashed var(--input-outline);
 }
