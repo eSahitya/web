@@ -5288,6 +5288,47 @@ main.home{
 	padding-top: 1.5rem;
 }
 
+main.home .home-hero{
+	/* Full-bleed band, widened past the body's side padding like the header and footer. */
+	align-self: center;
+	width: calc(100% + 2rem + 2rem);
+	box-sizing: border-box;
+	margin: -1.5rem 0 1.5rem; /* Cancel the main's top padding so the band meets the header. */
+	padding: 3.5rem 2rem 3rem;
+	text-align: center;
+	background: rgba(0, 0, 0, .04);
+	border-bottom: 1px solid rgba(0, 0, 0, .12);
+}
+
+main.home .home-hero h1{
+	font-size: 2.25rem;
+	line-height: 1.2;
+	margin: 0 0 1rem;
+	text-align: center;
+	border: 0;
+	padding: 0;
+}
+
+main.home .home-hero p{
+	max-width: 38rem;
+	margin: 0 auto;
+	text-wrap: balance;
+	font-size: 1.1rem;
+	line-height: 1.5;
+	text-align: center;
+	color: var(--sub-text);
+}
+
+@media(max-width: 600px){
+	main.home .home-hero{
+		padding: 2.5rem 1rem 2rem;
+	}
+
+	main.home .home-hero h1{
+		font-size: 1.75rem;
+	}
+}
+
 main.home .ebook-row{
 	margin: 0 0 1.5rem;
 }
