@@ -493,21 +493,7 @@ header nav li a[aria-current]:hover{
 }
 
 header nav li a[aria-current]{
-	color: #fff;
-	border-bottom: 5px solid var(--button);
-}
-
-header nav li a[aria-current]::after{
-	position: absolute;
-	content: "";
-	width: 0px;
-	height: 0px;
-	border-top: 10px solid var(--button);
-	border-right: 10px solid transparent;
-	border-bottom: 10px solid transparent;
-	border-left: 10px solid transparent;
-	bottom: -20px;
-	right: calc(50% - 10px);
+	color: #8fd9c0;
 }
 
 article > h1{
