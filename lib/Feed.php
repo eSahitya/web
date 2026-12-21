@@ -55,13 +55,8 @@ abstract class Feed{
 	 * Check whether the request's user agent matches the feed allowlist.
 	 */
 	public static function IsUserAgentAllowed(?string $userAgent): bool{
-		return $userAgent !== null && Db::QueryBool('
-			select exists(
-				select *
-				from FeedUserAgents
-				where instr(?, UserAgent)
-			)
-		', [$userAgent]);
+		// Feeds are open to everyone.
+		return true;
 	}
 
 	/**
@@ -75,20 +70,7 @@ abstract class Feed{
 	 * Require feed access through a logged-in account or an eligible Basic Auth identifier.
 	 */
 	public static function RequireAccess(bool $hasBasicAuthAccess): void{
-		if((Session::$User?->Benefits->CanAccessFeeds ?? false) || $hasBasicAuthAccess){
-			return;
-		}
-
-		if(Session::$User === null || Http::$Request->Username !== null){
-			header('www-authenticate: Basic realm="Enter your Patrons Circle email address and leave the password empty."');
-			http_response_code(Enums\HttpCode::Unauthorized->value);
-		}
-		else{
-			http_response_code(Enums\HttpCode::Forbidden->value);
-		}
-
-		include(WEB_ROOT . '/feeds/401.php');
-		exit();
+		// Feeds are open to everyone, so there is nothing to require.
 	}
 
 	/**
