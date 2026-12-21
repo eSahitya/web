@@ -2,6 +2,7 @@
 	--body-text: var(--dark-body-text);
 	--header: var(--dark-header);
 	--button: var(--dark-button);
+	--chrome: var(--dark-chrome);
 	--button-highlight: var(--dark-button-highlight);
 	--border: var(--dark-border);
 	--sub-text: var(--dark-sub-text);
@@ -110,12 +111,7 @@ hr.fleuron::before{
 	filter: invert(100%);
 }
 
-/* Darker chrome: header, footer, and the home page hero. */
-body > header,
-body > footer{
-	background: #12151a;
-}
-
+/* A lighter hero band than the page, so it reads as a separate area. */
 main.home .home-hero{
 	background: #232830;
 	border-bottom-color: #000;

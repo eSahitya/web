@@ -117,6 +117,7 @@
 	--light-body-bg: #e9e7e0;
 	--light-body-text: #222;
 	--light-header: #333;
+	--light-chrome: #394451;
 	--light-button: #4f9d85;
 	--light-button-highlight: #62bfa3;
 	--light-border: #222;
@@ -133,6 +134,7 @@
 	--dark-body-bg: #1d2126;
 	--dark-body-text: #ececec;
 	--dark-header: #fff;
+	--dark-chrome: #12151a;
 	--dark-button: #4f9d85;
 	--dark-button-highlight: #62bfa3;
 	--dark-border: #000;
@@ -147,6 +149,7 @@
 
 	--body-text: var(--light-body-text);
 	--header: var(--light-header);
+	--chrome: var(--light-chrome);
 	--button: var(--light-button);
 	--button-highlight: var(--light-button-highlight);
 	--border: var(--light-border);
@@ -417,7 +420,7 @@ body{
 }
 
 body > header{
-	background: #394451;
+	background: var(--chrome);
 	display: flex;
 	justify-content: space-around;
 	border-bottom: 3px solid rgba(0, 0, 0 , .25);
@@ -1449,7 +1452,7 @@ body > footer{
 	/* Full-bleed bar in the same colour as the header. The body has 2rem of side padding, so widen to cancel it out, like the header does. */
 	width: calc(100% + 2rem + 2rem);
 	box-sizing: border-box;
-	background: #394451;
+	background: var(--chrome);
 	color: #c4cbd3;
 	border-top: 3px solid rgba(0, 0, 0, .25);
 	margin-top: auto; /* Stick to the bottom on short pages. */
@@ -5638,32 +5641,30 @@ article.ebook .book-info section#description p{
 
 /* Book page: the main "Read online" call to action sits right under the cover. */
 article.ebook .book-cover a.read-online{
-	display: block;
+	display: inline-block;
 	margin: 1.25rem 0 0;
-	text-align: center;
-	box-sizing: border-box;
-	width: 100%;
 }
 
 article.ebook .book-cover > a:first-child{
 	display: block;
 }
 
-/* Modern buttons: slim, flat, solid teal with dark text. Hover just brightens. Shared by every a.button, pagination arrow, and form button. */
+/* Modern buttons: slim, flat, in the header colour. Hover lightens it. Shared by every a.button, pagination arrow, and form button. */
 a.button,
 main nav.pagination > a[href],
 form:not(.header-search) button:not(.close):not(.delete){
-	background: #5cc4a6;
-	border: 0;
+	background: var(--chrome);
+	border: 1px solid rgba(255, 255, 255, .14);
 	border-radius: .4rem;
-	color: #0b2b22;
+	color: #fff;
 	box-shadow: none;
 	padding: .55rem 1.25rem;
 	min-height: 0;
+	width: auto;
 	font-size: .9rem;
 	font-weight: 600;
 	line-height: 1.2;
-	transition: background-color .15s ease;
+	transition: background-color .15s ease, border-color .15s ease;
 }
 
 a.button:hover,
@@ -5671,8 +5672,9 @@ main nav.pagination > a[href]:hover,
 form:not(.header-search) button:not(.close):not(.delete):hover,
 a.button:focus-visible,
 form:not(.header-search) button:not(.close):not(.delete):focus-visible{
-	background: #7ad8bc;
-	color: #0b2b22;
+	background: color-mix(in srgb, var(--chrome) 80%, #fff);
+	border-color: rgba(255, 255, 255, .3);
+	color: #fff;
 	box-shadow: none;
 	transform: none;
 }
@@ -5682,7 +5684,7 @@ main nav.pagination > a[href]:active,
 form:not(.header-search) button:not(.close):not(.delete):active{
 	top: 0;
 	left: 0;
-	background: #52b79a;
+	background: color-mix(in srgb, var(--chrome) 90%, #fff);
 	box-shadow: none;
 }
 
