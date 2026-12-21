@@ -240,25 +240,6 @@ catch(Exceptions\EbookNotFoundException){
 			</section>
 		<? } ?>
 
-		<section id="history">
-			<h2>A brief history of this ebook<a class="heading-permalink" href="#history" aria-label="Permalink"></a></h2>
-			<ol>
-				<? foreach($ebook->GitCommits as $commit){ ?>
-					<li>
-						<time datetime="<?= $commit->CreatedAt->format(DateTimeImmutable::RFC3339) ?>"><?= $commit->CreatedAt->format(Enums\DateTimeFormat::ShortDate->value) ?></time>
-						<p>
-							<a href="<?= Formatter::EscapeHtml($ebook->GitHubUrl) ?>/commit/<?= Formatter::EscapeHtml($commit->Hash) ?>"><?= Formatter::EscapeHtml($commit->Message) ?></a>
-						</p>
-					</li>
-				<? } ?>
-			</ol>
-			<? if($ebook->GitHubUrl !== null){ ?>
-				<aside>
-					<p>Read the <a href="<?= Formatter::EscapeHtml($ebook->GitHubUrl) ?>/commits/master">full change history</a>.</p>
-				</aside>
-			<? } ?>
-		</section>
-
 		<? if($ebook->GitHubUrl !== null || $ebook->WikipediaUrl !== null){ ?>
 			<section id="details">
 				<h2>More details<a class="heading-permalink" href="#details" aria-label="Permalink"></a></h2>
