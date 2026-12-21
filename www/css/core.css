@@ -435,7 +435,6 @@ body > header > a{
 	background-size: contain;
 	background-repeat: no-repeat;
 	font-size: 0;
-	transition: transform 200ms ease;
 }
 
 body > header > a:link,
@@ -445,10 +444,6 @@ body > header > a:visited{
 
 body > header a:focus{
 	outline: 1px dashed #fff;
-}
-
-body > header > a:hover{
-	transform: scale(1.025) rotate(1deg);
 }
 
 header nav{
