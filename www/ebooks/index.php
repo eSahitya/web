@@ -1,6 +1,9 @@
 <?
 use function Safe\preg_match;
 
+// The home page (`/`) includes this file with `$isHome` set, to show the newest ebooks under a short introduction.
+$isHome = $isHome ?? false;
+
 $page = Http::$Request->QueryString->Get('page', 'int') ?? 1;
 $perPage = Http::$Request->QueryString->Get('per-page', 'int') ?? EBOOKS_PER_PAGE;
 $query = Http::$Request->QueryString->Get('query') ?? '';
@@ -113,9 +116,24 @@ try{
 catch(Exceptions\PageOutOfBoundsException $ex){
 	Template::RedirectToResultsPage($ex->RealPageNumber);
 }
+$showIntro = $isHome && $result->Page == 1 && $query == '' && sizeof($tags) == 0;
+
+if($isHome){
+	$pageTitle = null;
+	$pageDescription = 'A free library of Hindi public-domain ebooks.';
+	$canonicalUrl = SITE_URL;
+}
 ?><?= Template::Header(title: $pageTitle, highlight: 'ebooks', description: $pageDescription, canonicalUrl: $canonicalUrl) ?>
 <main class="ebooks" typeof="schema:SearchResultsPage" about="<?= Formatter::EscapeHtml($canonicalUrl) ?>">
-	<h1><?= $pageHeader ?></h1>
+	<? if($showIntro){ ?>
+		<h1>A free library of Hindi public-domain ebooks</h1>
+		<p>eSahitya is a growing, open library of Hindi literature that is in the public domain. Our aim is to make well-formatted ebooks that are free to read, download and share, and that display properly on every ereader.</p>
+		<p>The project is just getting started. Many of our early texts come from <a href="https://hi.wikisource.org">Hindi Wikisource</a>, and we are still working out how to check and proofread them. We plan to mark each book with how far it has been checked, so you will always know what you are reading.</p>
+		<p>The site is built on the open-source code of <a href="https://github.com/standardebooks/web">Standard Ebooks</a>, a similar project for English-language books. We are not affiliated with Standard Ebooks. <a href="/about/accessibility">How we make our ebooks accessible</a>.</p>
+		<h2>Recently added</h2>
+	<? }else{ ?>
+		<h1><?= $pageHeader ?></h1>
+	<? } ?>
 	<nav class="ebooks-navigation">
 		<ul>
 			<li><a href="/collections">Browse by collection</a></li>

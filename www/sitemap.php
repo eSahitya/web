@@ -15,9 +15,6 @@ print("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
 		<loc><?= SITE_URL ?>/</loc>
 	</url>
 	<url>
-		<loc><?= SITE_URL ?>/about</loc>
-	</url>
-	<url>
 		<loc><?= SITE_URL ?>/authors</loc>
 	</url>
 	<? foreach($authors as $author){ ?>

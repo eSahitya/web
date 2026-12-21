@@ -132,9 +132,6 @@ if(!$isXslt){
 					<a<? if($highlight == 'ebooks'){ ?> aria-current="page"<? } ?> href="/ebooks">Ebooks</a>
 				</li>
 				<li>
-					<a<? if($highlight == 'about'){ ?> aria-current="page"<? } ?> href="/about">About</a>
-				</li>
-				<li>
 					<a<? if($highlight == 'contribute'){ ?> aria-current="page"<? } ?> href="/contribute">Get Involved</a>
 				</li>
 			</ul>
