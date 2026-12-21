@@ -5521,10 +5521,24 @@ main.home .ebook-row-track{
 }
 
 /* Book page: cover on the left; title, author, details, and blurb on the right. */
+/* Give the book page a wider column than the default 60rem, so the cover can sit closer to the left edge. */
+main:has(> article.ebook){
+	max-width: 76rem;
+}
+
+/* The default article column is only 40rem. Widen the whole book page to one shared width so the cover and the sections below line up on the left. */
+main > article.ebook > *{
+	max-width: 64rem;
+}
+
+article.ebook > section > p{
+	max-width: 52rem; /* Keep long lines of running text readable. */
+}
+
 article.ebook .book-summary{
 	display: grid;
-	grid-template-columns: minmax(11rem, 17rem) minmax(0, 1fr);
-	gap: 3rem;
+	grid-template-columns: minmax(11rem, 16rem) minmax(0, 1fr);
+	gap: 2.5rem;
 	align-items: start;
 	margin-top: 2.5rem;
 	margin-bottom: 1rem;
