@@ -141,8 +141,8 @@ catch(Exceptions\EbookNotFoundException){
 				<meta property="schema:license" content="https://creativecommons.org/publicdomain/zero/1.0/"/>
 				<div property="schema:publisher" typeof="schema:Organization">
 					<meta property="schema:name" content="eSahitya"/>
-					<meta property="schema:logo" content="https://standardebooks.org/images/logo-full.svg"/>
-					<meta property="schema:url" content="https://standardebooks.org"/>
+					<meta property="schema:logo" content="<?= SITE_URL ?>/images/logo-full.svg"/>
+					<meta property="schema:url" content="<?= SITE_URL ?>"/>
 				</div>
 				<meta property="schema:image" content="<?= Formatter::EscapeHtml(SITE_URL . $ebook->DistCoverUrl) ?>"/>
 				<meta property="schema:thumbnailUrl" content="<?= Formatter::EscapeHtml(SITE_URL . $ebook->Url . '/downloads/cover-thumbnail.jpg') ?>"/>

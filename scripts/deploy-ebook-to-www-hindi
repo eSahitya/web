@@ -349,6 +349,13 @@ do
 			fi
 		fi
 
+		# `se build` names the files after the full identifier URL when it is not a Standard Ebooks one,
+		# for example `https__esahitya-org_ebooks_premchand_idgah.epub`. Use the short name instead.
+		for builtFile in "${workDir}"/downloads/https__*; do
+			[ -e "${builtFile}" ] || continue
+			mv "${builtFile}" "${workDir}/downloads/$(basename "${builtFile}" | sed --regexp-extended 's/^https__esahitya-org_ebooks_//')"
+		done
+
 		# Build distributable covers.
 		rsvg-convert --width 1400 --keep-aspect-ratio --output "${workDir}/downloads/cover.png" "${workDir}/src/epub/images/cover.svg"
 		convert -sampling-factor 4:2:0 -strip -quality 80 -colorspace sRGB "${workDir}/downloads/cover.png" "${workDir}/downloads/cover.jpg"
@@ -380,7 +387,7 @@ do
 			sed --in-place --regexp-extended "s|<body([^>]*)>|<body><main\1>|; s|</body>|</main></body>|" "${workDir}"/single-page.xhtml
 
 			# Add a navbar with a link back to the homepage.
-			sed --in-place --regexp-extended "s|<body([^>]*)>|<body\1><header><nav><ul><li><a href=\"/\">Standard Ebooks</a></li><li><a href=\"${bookUrlSedReplacement}\">Back to ebook</a></li></ul></nav></header>|" "${workDir}"/single-page.xhtml
+			sed --in-place --regexp-extended "s|<body([^>]*)>|<body\1><header><nav><ul><li><a href=\"/\">eSahitya</a></li><li><a href=\"${bookUrlSedReplacement}\">Back to ebook</a></li></ul></nav></header>|" "${workDir}"/single-page.xhtml
 
 			# Adjust sponsored links in the colophon.
 			sed --in-place 's|<p><a href="http|<p><a rel="nofollow" href="http|g' "${workDir}"/single-page.xhtml
@@ -412,7 +419,7 @@ do
 			sed --in-place --regexp-extended "s|<body([^>]*)>|<body><main\1>|; s|</body>|</main></body>|" "${filename}"
 
 			# Add the header nav to each page.
-			sed --in-place --regexp-extended "s|<body([^>]*)>|<body\1><header><a href=\"/honeypot\" hidden=\"hidden\">Following this link will ban your IP for 24 hours</a><nav><ul><li><a href=\"/\">Standard Ebooks</a></li><li><a href=\"${bookUrlSedReplacement}\">Back to ebook</a></li><li><a href=\"${bookUrlSedReplacement}/text\">Table of contents</a></li></ul></nav></header>|" "${filename}"
+			sed --in-place --regexp-extended "s|<body([^>]*)>|<body\1><header><a href=\"/honeypot\" hidden=\"hidden\">Following this link will ban your IP for 24 hours</a><nav><ul><li><a href=\"/\">eSahitya</a></li><li><a href=\"${bookUrlSedReplacement}\">Back to ebook</a></li><li><a href=\"${bookUrlSedReplacement}/text\">Table of contents</a></li></ul></nav></header>|" "${filename}"
 
 			# Add a canonical `<meta>` element.
 			fileUrl=$(echo "${filename}" | sed --regexp-extended "s|^.+/src/epub(/text/.+\.xhtml$)|https://esahitya.org${bookUrlSedReplacement}\1|")
