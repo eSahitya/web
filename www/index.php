@@ -9,7 +9,6 @@ $popularEbooks = Ebook::GetAllByFilter(null, [], Enums\EbookSortType::Popularity
 	<? }else{ ?>
 		<?= Template::EbookRow(title: 'New', id: 'new', ebooks: $newEbooks, seeAllUrl: '/ebooks?sort=newest') ?>
 		<?= Template::EbookRow(title: 'Popular', id: 'popular', ebooks: $popularEbooks, seeAllUrl: '/ebooks?sort=popularity') ?>
-		<p class="center"><a href="/ebooks">Browse all ebooks</a></p>
 	<? } ?>
 </main>
 <script src="/scripts/ebook-rows.js" defer="defer"></script>
