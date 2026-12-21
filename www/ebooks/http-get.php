@@ -74,7 +74,7 @@ catch(Exceptions\EbookNotFoundException){
 					</picture>
 				</a>
 				<? if($ebook->HasDownloads){ ?>
-					<a class="button read-online" href="<?= $ebook->TextUrl ?>">Read online</a>
+					<a class="button read-online" href="<?= $ebook->TextUrl ?>">Read Online</a>
 				<? } ?>
 			</div>
 			<div class="book-info">

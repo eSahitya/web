@@ -5640,9 +5640,14 @@ article.ebook .book-info section#description p{
 }
 
 /* Book page: the main "Read online" call to action sits right under the cover. */
+article.ebook .book-cover{
+	text-align: center;
+}
+
 article.ebook .book-cover a.read-online{
 	display: inline-block;
 	margin: 1.25rem 0 0;
+	text-transform: none; /* Keep the capitals in "Read Online". */
 }
 
 article.ebook .book-cover > a:first-child{
