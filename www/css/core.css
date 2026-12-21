@@ -5277,13 +5277,14 @@ main.home{
 	max-width: none;
 	width: 100%;
 	text-align: left;
+	padding-top: 1.5rem;
 }
 
-.ebook-row{
-	margin: 0 0 2.5rem;
+main.home .ebook-row{
+	margin: 0 0 1.5rem;
 }
 
-.ebook-row > header{
+main.home .ebook-row > header{
 	display: flex;
 	align-items: baseline;
 	justify-content: space-between;
@@ -5294,7 +5295,9 @@ main.home{
 
 .ebook-row > header h2{
 	margin: 0;
+	padding: 0;
 	font-size: 1.5rem;
+	line-height: 1.2;
 	text-align: left;
 }
 
@@ -5307,11 +5310,11 @@ main.home{
 	position: relative;
 }
 
-.ebook-row-track{
+main.home .ebook-row-track{
 	display: flex;
 	gap: .75rem;
 	margin: 0;
-	padding: 1.5rem 2rem; /* Room for the hover scale. */
+	padding: 1.5rem 2rem 2rem; /* Room for the hover scale. */
 	list-style: none;
 	overflow-x: auto;
 	scroll-snap-type: x proximity;
@@ -5348,7 +5351,7 @@ main.home{
 .ebook-row-track a:hover,
 .ebook-row-track a:focus-visible{
 	transform: scale(1.1);
-	box-shadow: 0 .75rem 1.5rem rgba(0, 0, 0, .45);
+	box-shadow: 0 .6rem 1.1rem rgba(0, 0, 0, .4);
 }
 
 .ebook-row-track img{
@@ -5395,7 +5398,7 @@ main.home{
 	box-sizing: border-box;
 	position: absolute;
 	top: 1.5rem;
-	bottom: 1.5rem;
+	bottom: 2rem;
 	z-index: 3;
 	display: flex;
 	align-items: center;
