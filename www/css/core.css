@@ -382,10 +382,8 @@ body > header{
 }
 
 body > header > a{
-	background: url("/images/logo-full.svg");
-	-webkit-filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, .75));
-	/* brightness(0) ensures the images are stark white when inverted, since the originals are usually not #000 */
-	filter: brightness(0) invert(100%) drop-shadow(1px 1px 0 rgba(0, 0, 0, .75));
+	/* The logo is full colour, with a version made for this dark bar. */
+	background: url("/images/logo-full-dark.svg");
 	height: 70px;
 	width: 300px;
 	background-size: contain;
