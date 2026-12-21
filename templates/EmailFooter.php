@@ -9,7 +9,7 @@ $includeLinks ??= true;
 			<? } ?>
 			<p>
 				<a href="<?= SITE_URL ?>">
-					<img src="<?= SITE_URL ?>/images/logo-small.png" alt="The eSahitya logo."/>
+					<img src="<?= SITE_URL ?>/images/logo-small.png?v=2" alt="The eSahitya logo."/>
 				</a>
 			</p>
 			<? if($includeLinks){ ?>

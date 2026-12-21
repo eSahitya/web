@@ -44,7 +44,7 @@ body > header li:first-child{
 }
 
 body > header li:first-child > a{
-	background: no-repeat center / 100% url("/images/logo-full.svg");
+	background: no-repeat center / 100% url("/images/logo-full.svg?v=2");
 	display: block;
 	font-size: 0;
 	height: 42px;
@@ -109,7 +109,7 @@ nav[epub|type~="toc"] ol{
 	}
 
 	body > header li:first-child > a{
-		background: no-repeat center / 100% url("/images/logo-small.svg");
+		background: no-repeat center / 100% url("/images/logo-small.svg?v=2");
 		width: 31px;
 		height: 20px;
 	}

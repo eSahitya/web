@@ -29,9 +29,6 @@
 		</ul>
 		<p>Content produced by or for eSahitya is dedicated to the <a href="https://en.wikipedia.org/wiki/Public_domain">public domain</a> via the <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">CC0 1.0 Universal Public Domain Dedication</a>.</p>
 		<p>Content not produced by or for eSahitya but displayed on this website may be subject to copyright.</p>
-		<p>
-			<a href="/">eSahitya</a>
-		</p>
 	</footer>
 </body>
 </html>

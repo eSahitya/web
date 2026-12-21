@@ -12,7 +12,7 @@
 			<source srcset="<?= $ebook->CoverImage2xUrl ?> 2x, <?= $ebook->CoverImageUrl ?> 1x" type="image/jpeg"/>
 			<img src="<?= $ebook->CoverImageUrl ?>" alt="" height="363" width="242"/>
 		<? }else{ ?>
-			<img src="/images/logo-spine.svg" class="no-cover" alt="" height="363" width="242"/>
+			<img src="/images/logo-spine.svg?v=2" class="no-cover" alt="" height="363" width="242"/>
 		<? } ?>
 	</picture>
 </figure>

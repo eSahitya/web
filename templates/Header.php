@@ -76,10 +76,10 @@ if(!$isXslt){
 	<? if($canonicalUrl !== null){ ?>
 		<link rel="canonical" href="<?= Formatter::EscapeHtml($canonicalUrl) ?>" />
 	<? } ?>
-	<link href="/images/favicons/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
-	<link href="/images/favicons/favicon-64x64.png" rel="icon" sizes="64x64" type="image/png"/>
-	<link href="/images/favicons/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
-	<link href="/images/favicons/favicon-16x16.svg" rel="icon" sizes="16x16" type="image/svg+xml"/>
+	<link href="/images/favicons/apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+	<link href="/images/favicons/favicon-64x64.png?v=2" rel="icon" sizes="64x64" type="image/png"/>
+	<link href="/images/favicons/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/>
+	<link href="/images/favicons/favicon-16x16.svg?v=2" rel="icon" sizes="16x16" type="image/svg+xml"/>
 	<link href="/manifest.json" rel="manifest"/>
 	<? if($feedUrl !== null){ ?>
 		<link rel="alternate" type="application/atom+xml" title="<?= Formatter::EscapeHtml($feedTitle) ?>" href="<?= SITE_URL ?>/feeds/atom<?= Formatter::EscapeHtml($feedUrl) ?>"/>
@@ -93,7 +93,7 @@ if(!$isXslt){
 		<meta content="<? if($title !== null){ ?><?= Formatter::EscapeHtml($title) ?><? }else{ ?>eSahitya<? } ?>" property="og:title"/>
 		<meta content="<?= $ogType ?>" property="og:type"/>
 		<meta content="<?= SITE_URL . Http::$Request->RelativeUri->getPath() ?>" property="og:url"/>
-		<meta content="<?= SITE_URL . ($coverUrl ?? '/images/logo.png') ?>" property="og:image"/>
+		<meta content="<?= SITE_URL . ($coverUrl ?? '/images/logo.png?v=2') ?>" property="og:image"/>
 		<meta content="summary_large_image" name="twitter:card"/>
 	<? } ?>
 	<? if($downloadUrl !== null){ ?>

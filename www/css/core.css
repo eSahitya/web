@@ -383,7 +383,7 @@ body > header{
 
 body > header > a{
 	/* The logo is full colour, with a version made for this dark bar. */
-	background: url("/images/logo-full-dark.svg");
+	background: url("/images/logo-full-dark.svg?v=2");
 	height: 70px;
 	width: 300px;
 	background-size: contain;
@@ -1477,24 +1477,6 @@ body > footer p.sponsor-header + ul li:only-child img{
 body > footer p.sponsor-header + ul li:only-child a:has(img[src$="elevenreader.svg"]){
 	/* Center the logo text if it's the only sponsor child. */
 	margin-left: -24px;
-}
-
-footer > p:last-child a{
-	font-size: 0;
-	display: inline-block;
-	margin: auto;
-	margin-top: 2rem;
-}
-
-footer > p:last-child a::before{
-	content: "";
-	background: url("/images/logo-small.svg");
-	background-size: contain;
-	background-repeat: no-repeat;
-	display: block;
-	height: 2.5rem;
-	width: calc(4rem - 1px);
-	margin: auto;
 }
 
 footer ul.nav-links{
@@ -3533,7 +3515,7 @@ figure.realistic-ebook::after{ /* spine */
 	width: calc(var(--size) + 2px);
 	height: 100%;
 	left: calc(-1 * var(--size));
-	background: no-repeat center center url("/images/logo-spine.svg") #222;
+	background: no-repeat center center url("/images/logo-spine.svg?v=2") #222;
 	background-size: calc(var(--size) - .5rem) calc(var(--size) - .5rem);
 	transform-origin: right;
 	transform: skewY(45deg);
