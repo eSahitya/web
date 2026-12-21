@@ -209,7 +209,7 @@ do
 		continue
 	fi
 
-	urlSafeIdentifier=$(git show HEAD:src/epub/content.opf | grep --only-matching --extended-regexp "<dc:identifier id=\"uid\">https://esahitya.org/ebooks/[^<]+<\/dc:identifier>" | sed --regexp-extended "s/<[^>]+?>//g" | sed --regexp-extended "s|https://standardebooks.org/ebooks/||g" | sed --regexp-extended "s|/|_|g")
+	urlSafeIdentifier=$(git show HEAD:src/epub/content.opf | grep --only-matching --extended-regexp "<dc:identifier id=\"uid\">https://esahitya.org/ebooks/[^<]+<\/dc:identifier>" | sed --regexp-extended "s/<[^>]+?>//g" | sed --regexp-extended "s|https://esahitya.org/ebooks/||g" | sed --regexp-extended "s|/|_|g")
 	coverJpgBlobId=$(git rev-parse HEAD:images/cover.jpg)
 	coverSvgBlobId=$(git rev-parse HEAD:images/cover.svg)
 	coverKey=$(printf "%s%s" "${coverJpgBlobId}" "${coverSvgBlobId}" | sha1sum | cut --delimiter=" " --fields=1)
@@ -229,7 +229,7 @@ do
 		done
 	fi
 
-	webDir=$(git show HEAD:src/epub/content.opf | grep --only-matching --extended-regexp "<dc:identifier id=\"uid\">https://esahitya.org/ebooks/[^<]+<\/dc:identifier>" | sed --regexp-extended "s/<[^>]+?>//g" | sed --regexp-extended "s/^https:\/\/standardebooks.org\/ebooks\/?//")
+	webDir=$(git show HEAD:src/epub/content.opf | grep --only-matching --extended-regexp "<dc:identifier id=\"uid\">https://esahitya.org/ebooks/[^<]+<\/dc:identifier>" | sed --regexp-extended "s/<[^>]+?>//g" | sed --regexp-extended "s/^https:\/\/esahitya.org\/ebooks\/?//")
 
 	if [ "${webDir}" = "" ]; then
 		ExitWithError "Invalid S.E. identifier in ebook."
