@@ -95,8 +95,8 @@ try{
 		$hasCookieExemption = $referrerHost === 'standardebooks.org' || str_ends_with($referrerHost, '.standardebooks.org');
 	}
 
-	if(isset(Session::$User) || $hasCookieExemption || $hasEligibleIdentifier || $hasValidDownloadToken){
-		// Download the file directly, without showing the thank you page.
+	{
+		// Always download the file directly. The thank you and donation page was removed.
 		$source = Enums\EbookDownloadSource::DownloadPage;
 		if($hasEligibleIdentifier || (!$hasValidDownloadToken && Http::$Request->QueryString->Get('source') === Enums\EbookDownloadSource::Feed->value)){
 			$source = Enums\EbookDownloadSource::Feed;
@@ -117,27 +117,7 @@ try{
 		header('content-disposition: attachment; filename="' . basename($downloadPath) . '"');
 		exit();
 	}
-
-	$downloadUrl .= '?download-token=' . EbookDownload::CreateToken($downloadUrl);
-
-	// Increment local download count, expires in 2 weeks.
-	$downloadCount++;
-	setcookie('download-count', (string)$downloadCount, ['expires' => intval((new DateTimeImmutable('+2 week'))->format(Enums\DateTimeFormat::UnixTimestamp->value)), 'path' => '/', 'domain' => SITE_DOMAIN, 'secure' => true, 'httponly' => false, 'samesite' => 'Lax']);
 }
 catch(Exceptions\FileInvalidException | Exceptions\EbookNotFoundException){
 	Template::ExitWithCode(Enums\HttpCode::NotFound);
 }
-?><?= Template::Header(title: 'Your Download Has Started!', downloadUrl: $downloadUrl, canonicalUrl: $ebook->Url . '/downloads/' . rawurlencode($filename)) ?>
-<main class="donate">
-	<h1>Your Download Has Started!</h1>
-	<div class="thank-you-container">
-		<picture>
-			<? if($ebook->CoverImage2xAvifUrl !== null){ ?><source srcset="<?= $ebook->CoverImage2xAvifUrl ?> 2x, <?= $ebook->CoverImageAvifUrl ?> 1x" type="image/avif"/><? } ?>
-			<source srcset="<?= $ebook->CoverImage2xUrl ?> 2x, <?= $ebook->CoverImageUrl ?> 1x" type="image/jpeg"/>
-			<img class="ebook" src="<?= $ebook->CoverImage2xUrl ?>" alt="The cover for the eSahitya edition of <?= Formatter::EscapeHtml(strip_tags($ebook->TitleWithCreditsHtml)) ?>" property="schema:image" height="335" width="224"/>
-		</picture>
-		<div>
-		</div>
-	</div>
-</main>
-<?= Template::Footer() ?>
