@@ -110,20 +110,8 @@ class Template extends TemplateBase{
 	 * @param ?string $destinationUrl If `$redirectToDestination` is **`TRUE`**, redirect to this URL instead of the page they came from.
 	 */
 	public static function RedirectToLogin(bool $redirectToDestination = true, ?string $destinationUrl = null): never{
-		if($redirectToDestination){
-			if($destinationUrl === null){
-				$destinationUrl = Http::$Request->RelativeUri->toString();
-			}
-
-			$destinationUrl = self::SanitizeRedirectUrl($destinationUrl);
-
-			header('location: /sessions/new?redirect=' . urlencode($destinationUrl));
-		}
-		else{
-			header('location: /sessions/new');
-		}
-
-		exit();
+		// Logging in is disabled on this site, so pages that need a login are forbidden.
+		self::ExitWithCode(Enums\HttpCode::Forbidden);
 	}
 
 	/**

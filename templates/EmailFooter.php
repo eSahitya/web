@@ -14,9 +14,7 @@ $includeLinks ??= true;
 			</p>
 			<? if($includeLinks){ ?>
 				<address>
-					<p>eSahitya L<sup>3</sup>C</p>
-					<p>1658 N. Milwaukee Ave. Unit 343</p>
-					<p>Chicago, IL 60647</p>
+					<p>eSahitya</p>
 				</address>
 			<? } ?>
 		</div>

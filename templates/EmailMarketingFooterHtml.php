@@ -7,9 +7,7 @@
 			<p>
 				<a href="<?= SITE_URL ?>/contribute">Get involved</a> • <a href="<?= SITE_URL ?>/feeds">Ebook feeds</a>
 			</p>
-			<address>eSahitya L<sup>3</sup>C<br/>
-			1658 N. Milwaukee Ave. Unit 343<br/>
-			Chicago, IL 60647</address>
+			<address>eSahitya</address>
 			<p>
 				<a href="<?= SITE_URL ?>">
 					<img src="<?= SITE_URL ?>/images/logo-small.png" alt="The eSahitya logo"/>
