@@ -183,7 +183,7 @@ catch(Exceptions\EbookNotFoundException){
 										<meta property="schema:description" content="epub"/>
 										<meta property="schema:encodingFormat" content="application/epub+zip"/>
 										<p>
-											<span><a property="schema:contentUrl" href="<?= $ebook->GetDownloadUrl(Enums\EbookFormatType::Epub) ?>" class="epub">Compatible epub</a></span> <span>—</span> <span>All devices and apps except Kindles and Kobos.</span>
+											<span><a property="schema:contentUrl" href="<?= $ebook->GetDownloadUrl(Enums\EbookFormatType::Epub) ?>" class="epub">Download epub</a></span>
 										</p>
 									</li>
 								<? } ?>
@@ -205,18 +205,9 @@ catch(Exceptions\EbookNotFoundException){
 										</p>
 									</li>
 								<? } ?>
-
-								<? if($ebook->AdvancedEpubUrl !== null){ ?>
-									<li property="schema:encoding" typeof="schema:MediaObject">
-										<meta property="schema:encodingFormat" content="application/epub+zip"/>
-										<p>
-											<span><a property="schema:contentUrl" href="<?= $ebook->GetDownloadUrl(Enums\EbookFormatType::AdvancedEpub) ?>" class="epub"><span property="schema:description">Advanced epub</span></a></span> <span>—</span> <span>An advanced format that uses the latest technology not yet fully supported by most ereaders.</span>
-										</p>
-									</li>
-								<? } ?>
 							</ul>
 							<aside>
-								<p>Read about <a href="/help/how-to-use-our-ebooks#which-file-to-download">which file to download</a> and <a href="/help/how-to-use-our-ebooks#transferring-to-your-ereader">how to transfer them to your ereader</a>.</p>
+								<p>Read about <a href="/help/how-to-use-our-ebooks#transferring-to-your-ereader">how to transfer it to your ereader</a>.</p>
 							</aside>
 						</section>
 					</div>
