@@ -5,9 +5,6 @@
 	<? }else{ ?>
 		<p>Our <a href="/feeds/atom/new-releases">New Releases RSS/Atom ebook feeds</a> are open to everyone.</p>
 		<ul>
-			<li>
-				<p><a href="/contribute">Produce an ebook</a> for eSahitya to get lifetime access to our ebook feeds. (If you’ve already done that, <a href="/about#editor-in-chief">contact us</a> to enable your access.)</p>
-			</li>
 		</ul>
 	<? } ?>
 </section>

@@ -46,60 +46,6 @@ print("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
 		</url>
 	<? } ?>
 	<url>
-		<loc><?= SITE_URL ?>/contribute/a-basic-standard-ebooks-source-folder</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/collections-policy</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/producers</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/producing-an-ebook-step-by-step</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/report-errors-upstream</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/report-errors</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/spreadsheets</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/tips-for-editors-and-proofreaders</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/uncategorized-art-resources</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/wanted-ebooks</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/how-tos/common-issues-when-working-on-public-domain-ebooks</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/how-tos/how-to-choose-and-create-a-cover-image</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/how-tos/how-to-conquer-complex-drama-formatting</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/how-tos/how-to-create-figures-for-music-scores</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/how-tos/how-to-create-svgs-from-maps-with-several-colors</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/how-tos/how-to-review-an-ebook-production-for-publication</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/how-tos/how-to-structure-and-style-large-poetic-productions</loc>
-	</url>
-	<url>
-		<loc><?= SITE_URL ?>/contribute/how-tos/things-to-look-out-for-when-proofreading</loc>
-	</url>
-	<url>
 		<loc><?= SITE_URL ?>/ebooks</loc>
 	</url>
 	<? foreach($ebooks as $ebook){ ?>
