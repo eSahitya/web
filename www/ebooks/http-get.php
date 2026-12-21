@@ -18,6 +18,7 @@ try{
 	}
 
 	$transcriptionSources = [];
+	$wikisourceUrl = null;
 	$scanSources = [];
 	$otherSources = [];
 	$carousel = [];
@@ -27,10 +28,14 @@ try{
 	// Divide our sources into transcriptions and scans.
 	foreach($ebook->Sources as $source){
 		switch($source->Type){
+			case Enums\EbookSourceType::Wikisource:
+				// Shown as a "View Wikisource" button, not in the Sources section.
+				$wikisourceUrl ??= $source->Url;
+				break;
+
 			case Enums\EbookSourceType::ProjectGutenberg:
 			case Enums\EbookSourceType::ProjectGutenbergAustralia:
 			case Enums\EbookSourceType::ProjectGutenbergCanada:
-			case Enums\EbookSourceType::Wikisource:
 			case Enums\EbookSourceType::FadedPage:
 				$transcriptionSources[] = $source;
 				break;
@@ -134,108 +139,77 @@ catch(Exceptions\EbookNotFoundException){
 					<?= $ebook->Description ?>
 				</div>
 			</section>
-			</div>
-		</div>
-
-		<? if($ebook->HasDownloads){ ?>
-			<section id="read-free" property="schema:workExample" typeof="schema:Book" resource="<?= Formatter::EscapeHtml($ebook->Url) ?>/downloads">
-				<meta property="schema:bookFormat" content="http://schema.org/EBook"/>
-				<meta property="schema:url" content="<?= Formatter::EscapeHtml(SITE_URL . $ebook->Url) ?>"/>
-				<meta property="schema:license" content="https://creativecommons.org/publicdomain/zero/1.0/"/>
-				<div property="schema:publisher" typeof="schema:Organization">
-					<meta property="schema:name" content="eSahitya"/>
-					<meta property="schema:logo" content="<?= SITE_URL ?>/images/logo-full.svg"/>
-					<meta property="schema:url" content="<?= SITE_URL ?>"/>
-				</div>
-				<meta property="schema:image" content="<?= Formatter::EscapeHtml(SITE_URL . $ebook->DistCoverUrl) ?>"/>
-				<meta property="schema:thumbnailUrl" content="<?= Formatter::EscapeHtml(SITE_URL . $ebook->Url . '/downloads/cover-thumbnail.jpg') ?>"/>
-				<meta property="schema:inLanguage" content="<?= Formatter::EscapeHtml($ebook->Language) ?>"/>
-				<? if($ebook->EbookCreatedAt !== null){ ?>
-					<meta property="schema:datePublished" content="<?= Formatter::EscapeHtml($ebook->EbookCreatedAt->format('Y-m-d')) ?>"/>
-				<? } ?>
-				<? if($ebook->EbookUpdatedAt !== null){ ?>
-					<meta property="schema:dateModified" content="<?= Formatter::EscapeHtml($ebook->EbookUpdatedAt->format('Y-m-d')) ?>"/>
-				<? } ?>
-				<div property="schema:potentialAction" typeof="http://schema.org/ReadAction">
-					<meta property="schema:actionStatus" content="http://schema.org/PotentialActionStatus"/>
-					<div property="schema:target" typeof="schema:EntryPoint">
-						<meta property="schema:urlTemplate" content="<?= Formatter::EscapeHtml(SITE_URL . $ebook->Url) ?>"/>
-						<meta property="schema:actionPlatform" content="http://schema.org/DesktopWebPlatform"/>
-						<meta property="schema:actionPlatform" content="http://schema.org/AndroidPlatform"/>
-						<meta property="schema:actionPlatform" content="http://schema.org/IOSPlatform"/>
-					</div>
-					<div property="schema:expectsAcceptanceOf" typeof="schema:Offer">
-						<meta property="schema:category" content="nologinrequired"/>
-						<div property="schema:eligibleRegion" typeof="schema:Country">
-							<meta property="schema:name" content="US"/>
+				<div class="book-links">
+					<? if($ebook->HasDownloads){ ?>
+						<? /* The download buttons carry the schema.org work-example metadata, so they share one element. */ ?>
+						<section id="read-free" property="schema:workExample" typeof="schema:Book" resource="<?= Formatter::EscapeHtml($ebook->Url) ?>/downloads">
+						<meta property="schema:bookFormat" content="http://schema.org/EBook"/>
+						<meta property="schema:url" content="<?= Formatter::EscapeHtml(SITE_URL . $ebook->Url) ?>"/>
+						<meta property="schema:license" content="https://creativecommons.org/publicdomain/zero/1.0/"/>
+						<div property="schema:publisher" typeof="schema:Organization">
+							<meta property="schema:name" content="eSahitya"/>
+							<meta property="schema:logo" content="<?= SITE_URL ?>/images/logo-full.svg"/>
+							<meta property="schema:url" content="<?= SITE_URL ?>"/>
 						</div>
-					</div>
-				</div>
-				<?= $ebook->GenerateContributorsRdfa() ?>
-				<h2>Download<a class="heading-permalink" href="#read-free" aria-label="Permalink"></a></h2>
-				<div class="downloads-container">
-					<div>
-						<section id="download">
-							<ul>
-								<? /* Leave the @download attribute empty to have the browser use the target filename in the save-as dialog */ ?>
-								<? if($ebook->EpubUrl !== null){ ?>
-									<li property="schema:encoding" typeof="schema:MediaObject">
-										<meta property="schema:description" content="epub"/>
-										<meta property="schema:encodingFormat" content="application/epub+zip"/>
-										<p>
-											<span><a property="schema:contentUrl" href="<?= $ebook->GetDownloadUrl(Enums\EbookFormatType::Epub) ?>" class="epub">Download epub</a></span>
-										</p>
-									</li>
-								<? } ?>
-
-								<? if($ebook->Azw3Url !== null){ ?>
-									<li property="schema:encoding" typeof="schema:MediaObject">
-										<meta property="schema:encodingFormat" content="application/x-mobipocket-ebook"/>
-										<p>
-											<span><a property="schema:contentUrl" href="<?= $ebook->GetDownloadUrl(Enums\EbookFormatType::Azw3) ?>" class="amazon"><span property="schema:description">azw3</span></a></span> <span>—</span> <span>Kindle devices and apps.<? if($ebook->KindleCoverUrl !== null){ ?> Also download the <a href="<?= $ebook->KindleCoverUrl ?>">Kindle cover thumbnail</a> to see the cover in your Kindle’s library. Despite what you’ve been told, <a href="/help/how-to-use-our-ebooks#kindle-epub">Kindle does not natively support epub.</a> You may also be interested in our <a href="/help/how-to-use-our-ebooks#kindle-faq">Kindle FAQ</a>.<? }else{ ?> Also see our <a href="/how-to-use-our-ebooks#kindle-faq">Kindle FAQ</a>.<? } ?></span>
-										</p>
-									</li>
-								<? } ?>
-
-								<? if($ebook->KepubUrl !== null){ ?>
-									<li property="schema:encoding" typeof="schema:MediaObject">
-										<meta property="schema:encodingFormat" content="application/kepub+zip"/>
-										<p>
-											<span><a property="schema:contentUrl" href="<?= $ebook->GetDownloadUrl(Enums\EbookFormatType::Kepub) ?>" class="kobo"><span property="schema:description">kepub</span></a></span> <span>—</span> <span>Kobo devices and apps. You may also be interested in our <a href="/help/how-to-use-our-ebooks#kobo-faq">Kobo FAQ</a>.</span>
-										</p>
-									</li>
-								<? } ?>
-							</ul>
-							<aside>
-								<p>Read about <a href="/help/how-to-use-our-ebooks#transferring-to-your-ereader">how to transfer it to your ereader</a>.</p>
-							</aside>
+						<meta property="schema:image" content="<?= Formatter::EscapeHtml(SITE_URL . $ebook->DistCoverUrl) ?>"/>
+						<meta property="schema:thumbnailUrl" content="<?= Formatter::EscapeHtml(SITE_URL . $ebook->Url . '/downloads/cover-thumbnail.jpg') ?>"/>
+						<meta property="schema:inLanguage" content="<?= Formatter::EscapeHtml($ebook->Language) ?>"/>
+						<? if($ebook->EbookCreatedAt !== null){ ?>
+							<meta property="schema:datePublished" content="<?= Formatter::EscapeHtml($ebook->EbookCreatedAt->format('Y-m-d')) ?>"/>
+						<? } ?>
+						<? if($ebook->EbookUpdatedAt !== null){ ?>
+							<meta property="schema:dateModified" content="<?= Formatter::EscapeHtml($ebook->EbookUpdatedAt->format('Y-m-d')) ?>"/>
+						<? } ?>
+						<div property="schema:potentialAction" typeof="http://schema.org/ReadAction">
+							<meta property="schema:actionStatus" content="http://schema.org/PotentialActionStatus"/>
+							<div property="schema:target" typeof="schema:EntryPoint">
+								<meta property="schema:urlTemplate" content="<?= Formatter::EscapeHtml(SITE_URL . $ebook->Url) ?>"/>
+								<meta property="schema:actionPlatform" content="http://schema.org/DesktopWebPlatform"/>
+								<meta property="schema:actionPlatform" content="http://schema.org/AndroidPlatform"/>
+								<meta property="schema:actionPlatform" content="http://schema.org/IOSPlatform"/>
+							</div>
+							<div property="schema:expectsAcceptanceOf" typeof="schema:Offer">
+								<meta property="schema:category" content="nologinrequired"/>
+								<div property="schema:eligibleRegion" typeof="schema:Country">
+									<meta property="schema:name" content="US"/>
+								</div>
+							</div>
+						</div>
+						<?= $ebook->GenerateContributorsRdfa() ?>
+							<? /* Leave the @download attribute empty to have the browser use the target filename in the save-as dialog */ ?>
+							<? if($ebook->EpubUrl !== null){ ?>
+								<span property="schema:encoding" typeof="schema:MediaObject">
+									<meta property="schema:description" content="epub"/>
+									<meta property="schema:encodingFormat" content="application/epub+zip"/>
+									<a class="button" property="schema:contentUrl" href="<?= $ebook->GetDownloadUrl(Enums\EbookFormatType::Epub) ?>"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>EPUB</a>
+								</span>
+							<? } ?>
+							<? if($ebook->Azw3Url !== null){ ?>
+								<span property="schema:encoding" typeof="schema:MediaObject">
+									<meta property="schema:encodingFormat" content="application/x-mobipocket-ebook"/>
+									<a class="button amazon" property="schema:contentUrl" href="<?= $ebook->GetDownloadUrl(Enums\EbookFormatType::Azw3) ?>"><span property="schema:description">Kindle</span></a>
+								</span>
+							<? } ?>
+							<? if($ebook->KepubUrl !== null){ ?>
+								<span property="schema:encoding" typeof="schema:MediaObject">
+									<meta property="schema:encodingFormat" content="application/kepub+zip"/>
+									<a class="button kobo" property="schema:contentUrl" href="<?= $ebook->GetDownloadUrl(Enums\EbookFormatType::Kepub) ?>"><span property="schema:description">Kobo</span></a>
+								</span>
+							<? } ?>
 						</section>
-					</div>
-				</div>
-			</section>
-		<? } ?>
-
-		<? if($ebook->GitHubUrl !== null || $ebook->WikipediaUrl !== null){ ?>
-			<section id="details">
-				<h2>More details<a class="heading-permalink" href="#details" aria-label="Permalink"></a></h2>
-				<ul>
+					<? } ?>
 					<? if($ebook->GitHubUrl !== null){ ?>
-						<li>
-							<p>
-								<a href="<?= Formatter::EscapeHtml($ebook->GitHubUrl) ?>" class="github">This ebook’s source code at GitHub</a>
-							</p>
-						</li>
+						<a class="button github" href="<?= Formatter::EscapeHtml($ebook->GitHubUrl) ?>">View Git</a>
+					<? } ?>
+					<? if($wikisourceUrl !== null){ ?>
+						<a class="button wikisource" href="<?= Formatter::EscapeHtml($wikisourceUrl) ?>">View Wikisource</a>
 					<? } ?>
 					<? if($ebook->WikipediaUrl !== null){ ?>
-						<li>
-							<p>
-								<a href="<?= Formatter::EscapeHtml($ebook->WikipediaUrl) ?>" class="wikipedia">This book at Wikipedia</a>
-							</p>
-						</li>
+						<a class="button wikipedia" href="<?= Formatter::EscapeHtml($ebook->WikipediaUrl) ?>">View Wikipedia</a>
 					<? } ?>
-				</ul>
-			</section>
-		<? } ?>
+				</div>
+			</div>
+		</div>
 
 		<? if(sizeof($transcriptionSources) > 0 || sizeof($scanSources) > 0 || sizeof($otherSources) > 0){ ?>
 			<section id="sources">
