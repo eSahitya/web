@@ -5648,3 +5648,39 @@ article.ebook .book-cover a.read-online{
 article.ebook .book-cover > a:first-child{
 	display: block;
 }
+
+/* Modern buttons: solid bright teal, dark text, soft corners, and a gentle lift on hover. Shared by every a.button, pagination arrow, and form button. */
+a.button,
+main nav.pagination > a[href],
+form:not(.header-search) button:not(.close):not(.delete){
+	background: #5cc4a6;
+	border: 0;
+	border-radius: .6rem;
+	color: #0b2b22;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+	font-weight: 600;
+	letter-spacing: .01em;
+	transition: background-color .15s ease, box-shadow .2s ease, transform .15s ease;
+}
+
+a.button:hover,
+main nav.pagination > a[href]:hover,
+form:not(.header-search) button:not(.close):not(.delete):hover,
+a.button:focus-visible,
+form:not(.header-search) button:not(.close):not(.delete):focus-visible{
+	background: #78d6ba;
+	color: #0b2b22;
+	box-shadow: 0 .5rem 1.25rem rgba(92, 196, 166, .28);
+	transform: translateY(-1px);
+	transition: background-color .15s ease, box-shadow .2s ease, transform .15s ease;
+}
+
+a.button:active,
+main nav.pagination > a[href]:active,
+form:not(.header-search) button:not(.close):not(.delete):active{
+	top: 0;
+	left: 0;
+	background: #52b79a;
+	transform: translateY(0);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+}
