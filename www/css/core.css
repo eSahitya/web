@@ -462,8 +462,7 @@ header nav li{
 }
 
 header nav li + li:before{
-	content: "•";
-	content: "•" / "";
+	content: none;
 	font-size: 16px;
 	margin-left: 10px;
 	margin-right: 10px;
@@ -489,8 +488,7 @@ header nav li a:visited{
 
 header nav li a:hover,
 header nav li a[aria-current]:hover{
-	color: #fff;
-	border-bottom: 5px solid var(--button);
+	color: #8fd9c0;
 	transition: none;
 }
 
@@ -5176,7 +5174,7 @@ body > header form.header-search button:focus-visible{
 body > header nav ul{
 	display: flex;
 	flex-wrap: nowrap;
-	gap: .5rem;
+	gap: 1.5rem;
 	margin: 0;
 }
 
