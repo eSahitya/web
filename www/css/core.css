@@ -5528,16 +5528,12 @@ main:has(> article.ebook){
 
 /* The default article column is only 40rem. Widen the whole book page to one shared width so the cover and the sections below line up on the left. */
 main > article.ebook > *{
-	max-width: 64rem;
-}
-
-article.ebook > section > p{
-	max-width: 52rem; /* Keep long lines of running text readable. */
+	max-width: 52rem;
 }
 
 article.ebook .book-summary{
 	display: grid;
-	grid-template-columns: minmax(11rem, 16rem) minmax(0, 1fr);
+	grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr);
 	gap: 2.5rem;
 	align-items: start;
 	margin-top: 2.5rem;
