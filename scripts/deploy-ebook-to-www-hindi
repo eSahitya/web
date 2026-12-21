@@ -223,7 +223,7 @@ do
 		continue
 	fi
 
-	urlSafeIdentifier=$(git show HEAD:src/epub/content.opf | grep --only-matching --extended-regexp "<dc:identifier id=\"uid\">https://standardebooks.org/ebooks/[^<]+<\/dc:identifier>" | sed --regexp-extended "s/<[^>]+?>//g" | sed --regexp-extended "s|https://standardebooks.org/ebooks/||g" | sed --regexp-extended "s|/|_|g")
+	urlSafeIdentifier=$(git show HEAD:src/epub/content.opf | grep --only-matching --extended-regexp "<dc:identifier id=\"uid\">https://esahitya.org/ebooks/[^<]+<\/dc:identifier>" | sed --regexp-extended "s/<[^>]+?>//g" | sed --regexp-extended "s|https://standardebooks.org/ebooks/||g" | sed --regexp-extended "s|/|_|g")
 	coverJpgBlobId=$(git rev-parse HEAD:images/cover.jpg)
 	coverSvgBlobId=$(git rev-parse HEAD:images/cover.svg)
 	coverKey=$(printf "%s%s" "${coverJpgBlobId}" "${coverSvgBlobId}" | sha1sum | cut --delimiter=" " --fields=1)
@@ -243,7 +243,7 @@ do
 		done
 	fi
 
-	webDir=$(git show HEAD:src/epub/content.opf | grep --only-matching --extended-regexp "<dc:identifier id=\"uid\">https://standardebooks.org/ebooks/[^<]+<\/dc:identifier>" | sed --regexp-extended "s/<[^>]+?>//g" | sed --regexp-extended "s/^https:\/\/standardebooks.org\/ebooks\/?//")
+	webDir=$(git show HEAD:src/epub/content.opf | grep --only-matching --extended-regexp "<dc:identifier id=\"uid\">https://esahitya.org/ebooks/[^<]+<\/dc:identifier>" | sed --regexp-extended "s/<[^>]+?>//g" | sed --regexp-extended "s/^https:\/\/standardebooks.org\/ebooks\/?//")
 
 	if [ "${webDir}" = "" ]; then
 		ExitWithError "Invalid S.E. identifier in ebook."
@@ -374,7 +374,7 @@ do
 		fi
 
 		# Get the book URL.
-		bookUrl=$(grep --only-matching --extended-regexp "<dc:identifier id=\"uid\">.+?</dc:identifier>" "${workDir}"/src/epub/content.opf | sed --regexp-extended "s/.*?https:\/\/standardebooks.org(.*?)<.*/\1/g")
+		bookUrl=$(grep --only-matching --extended-regexp "<dc:identifier id=\"uid\">.+?</dc:identifier>" "${workDir}"/src/epub/content.opf | sed --regexp-extended "s/.*?https:\/\/esahitya.org(.*?)<.*/\1/g")
 		bookUrlSedReplacement="$(EscapeSedReplacement "${bookUrl}")"
 
 		# Get the last commit date so that we can update the modified timestamp in deployed `content.opf`. `generate-feeds` uses this timestamp in its output.
@@ -400,7 +400,7 @@ do
 			sed --in-place 's|<p><a href="http|<p><a rel="nofollow" href="http|g' "${workDir}"/single-page.xhtml
 
 			# Add a canonical `<meta>` element.
-			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"canonical\" href=\"https://standardebooks.org${bookUrlSedReplacement}/text/single-page\" />|" "${workDir}"/single-page.xhtml
+			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"canonical\" href=\"https://esahitya.org${bookUrlSedReplacement}/text/single-page\" />|" "${workDir}"/single-page.xhtml
 
 			if ${verbose}; then
 				echo " done."
@@ -429,11 +429,11 @@ do
 			sed --in-place --regexp-extended "s|<body([^>]*)>|<body\1><header><a href=\"/honeypot\" hidden=\"hidden\">Following this link will ban your IP for 24 hours</a><nav><ul><li><a href=\"/\">Standard Ebooks</a></li><li><a href=\"${bookUrlSedReplacement}\">Back to ebook</a></li><li><a href=\"${bookUrlSedReplacement}/text\">Table of contents</a></li></ul></nav></header>|" "${filename}"
 
 			# Add a canonical `<meta>` element.
-			fileUrl=$(echo "${filename}" | sed --regexp-extended "s|^.+/src/epub(/text/.+\.xhtml$)|https://standardebooks.org${bookUrlSedReplacement}\1|")
+			fileUrl=$(echo "${filename}" | sed --regexp-extended "s|^.+/src/epub(/text/.+\.xhtml$)|https://esahitya.org${bookUrlSedReplacement}\1|")
 
 			# Special case for `toc.xhtml`.
 			if [[ "${fileUrl}" =~ /toc\.xhtml$ ]]; then
-				fileUrl="https://standardebooks.org${bookUrl}/text"
+				fileUrl="https://esahitya.org${bookUrl}/text"
 			fi
 
 			fileUrlSedReplacement="$(EscapeSedReplacement "${fileUrl}")"

@@ -409,7 +409,7 @@ final class Ebook{
 
 	public private(set) string $UrlSafeIdentifier{
 		get{
-			return $this->UrlSafeIdentifier ??= str_replace(['https://standardebooks.org/ebooks/', '/'], ['', '_'], $this->Identifier);
+			return $this->UrlSafeIdentifier ??= str_replace([EBOOKS_IDENTIFIER_PREFIX, '/'], ['', '_'], $this->Identifier);
 		}
 	}
 
@@ -647,7 +647,7 @@ final class Ebook{
 	/** A single author URL, even when this ebook has multiple authors. */
 	public private(set) string $AuthorsUrl{
 		get{
-			return $this->AuthorsUrl ??= preg_replace('|https://standardebooks.org/ebooks/([^/]+)/.*|ius', '/ebooks/\1', $this->Identifier);
+			return $this->AuthorsUrl ??= preg_replace('|' . preg_quote(EBOOKS_IDENTIFIER_PREFIX, '|') . '([^/]+)/.*|ius', '/ebooks/\1', $this->Identifier);
 		}
 	}
 
