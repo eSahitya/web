@@ -18,7 +18,11 @@ const SITE_STATUS_DEV =			'dev';
 
 define('SITE_STATUS', get_cfg_var('app.site_status')); // Set in the PHP INI configuration for both CLI and FPM. Have to use `define()` and not `const` so we can use a function.
 
-if(SITE_STATUS == SITE_STATUS_LIVE){
+if(get_cfg_var('app.site_domain')){
+	/** No trailing slash. Set in the PHP INI configuration. */
+	define('SITE_DOMAIN', get_cfg_var('app.site_domain'));
+}
+elseif(SITE_STATUS == SITE_STATUS_LIVE){
 	/** No trailing slash. */
 	define('SITE_DOMAIN', 'standardebooks.org');
 }

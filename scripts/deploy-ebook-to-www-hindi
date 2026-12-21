@@ -1,0 +1,583 @@
+#!/bin/bash
+set -e
+
+# shellcheck source=./web/scripts/lib/common.sh
+source "$(dirname -- "$( readlink -f -- "$0"; )")/lib/common.sh"
+
+# Escape replacement syntax and encode newlines so text cannot introduce sed commands.
+EscapeSedReplacement(){
+	printf "%s" "${1}" | sed --null-data 's/[\\&|]/\\&/g; s/\n/\\n/g'
+}
+
+usage(){
+PrintHelp \
+ "[command]$(basename "${BASH_SOURCE[0]}")[/] [[flag]-g[/],[flag]--group[/] [parameter]<GROUP>[/]] [[flag]--no-build[/]] [[flag]--no-bulk-downloads[/]] [[flag]--no-epubcheck[/]] [[flag]--no-feeds[/]] [[flag]--no-images[/]] [[flag]--no-recompose[/]] [[flag]-v[/],[flag]--verbose[/]] [[flag]--web-root[/] [path][parameter]<WEB_ROOT>[/]] [path][parameter]<SE_EBOOK_REPO_DIRECTORY>[/] [[path][parameter]<SE_EBOOK_REPO_DIRECTORY>[/] [parameter]...[/]]" \
+ "$(cat << EOF
+Deploy Standard Ebook source repositories in [path][parameter]<SE_EBOOK_REPO_DIRECTORY>[/] to the website running on the local machine.
+EOF
+)"\
+ "$(cat << EOF
+[path][parameter]<SE_EBOOK_REPO_DIRECTORY>[/]
+
+	One or more Standard Ebook source repository directories to deploy.
+EOF
+)"\
+ "$(cat << EOF
+[flag]-g[/],[flag]--group[/] [parameter]<GROUP>[/]
+
+	The group who will own the deployed files; defaults to [user]se[/].
+
+
+[flag]--no-build[/]
+
+	Don't run [command]se[/] [subcommand]build[/] or [command]se[/] [subcommand]recompose-epub[/] to create distributable ebook files or web-readable versions.
+
+
+[flag]--no-bulk-downloads[/]
+
+	Don't generate bulk download zip files.
+
+
+[flag]--no-epubcheck[/]
+
+	Run [command]se[/] [subcommand]build[/] instead of [command]se[/] [subcommand]build[/] [flag]--check[/].
+
+
+[flag]--no-feeds[/]
+
+	Don't generate RSS/Atom/OPDS feeds.
+
+
+[flag]--no-images[/]
+
+	Don't create cover thumbnails or hero images for the web.
+
+
+[flag]--no-recompose[/]
+
+	Don't run [command]se[/] [subcommand]recompose-epub[/] to generate single-page output.
+
+
+[flag]-v[/],[flag]--verbose[/]
+
+	Increase output verbosity.
+
+
+[flag]--web-root[/] [path][parameter]<WEB_ROOT>[/]
+
+	The root folder for the S.E. website on the local machine; defaults to [path]/standardebooks.org/web/www[/].
+EOF
+)"
+}
+
+verbose=false
+images=true
+build=true
+group="se"
+webRoot="/standardebooks.org/web/www"
+epubcheck=true
+recompose=true
+feeds=true
+bulkDownloads=true
+workDir=""
+imgWorkDir=""
+
+# Clean up temporary directories on exit, including command failures and interruptions.
+trap 'rm --preserve-root --recursive --force -- "${workDir}" "${imgWorkDir}"' EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+if [ $# -eq 0 ] || { [ $# -eq 1 ] && { [ "$1" = "--help" ] || [ "$1" = "-h" ]; }; }; then
+	usage
+fi
+
+while [ $# -gt 0 ]; do
+	case "$1" in
+		-v|--verbose)
+			verbose=true
+			shift 1
+			;;
+		-g|--group)
+			[ -n "$2" ] || ExitWithError "Group can’t be empty."
+			group="$2"
+			shift 2
+			;;
+		--group=*)
+			group="${1#*=}"
+			[ -n "${group}" ] || ExitWithError "Group can’t be empty."
+			shift 1
+			;;
+		--web-root)
+			[ -n "$2" ] || ExitWithError "Web root can’t be empty."
+			webRoot="$2"
+			shift 2
+			;;
+		--web-root=*)
+			webRoot="${1#*=}"
+			[ -n "${webRoot}" ] || ExitWithError "Web root can’t be empty."
+			shift 1
+			;;
+		--no-images)
+			images=false
+			shift 1
+			;;
+		--no-epubcheck)
+			epubcheck=false
+			shift 1
+			;;
+		--no-recompose)
+			recompose=false
+			shift 1
+			;;
+		--no-build)
+			build=false
+			shift 1
+			;;
+		--no-feeds)
+			feeds=false
+			shift 1
+			;;
+		--no-bulk-downloads)
+			bulkDownloads=false
+			shift 1
+			;;
+		--) # Explicit end of all options.
+			shift 1
+			break
+			;;
+		-?*) # Invalid option.
+			ExitWithError "Invalid option: [flag]$1[/]."
+			;;
+		*) # No more options.
+			break
+			;;
+	esac
+done
+
+if ! [ "$(getent group "${group}")" ]; then
+	ExitWithError "Group [user]${group}[/] doesn't exist. Either use --group or create the group."
+fi
+
+if ! [ -d "${webRoot}" ]; then
+	ExitWithError "[path]${webRoot}[/] does't exist or isn't a directory."
+fi
+
+# Check for dependencies.
+Require "convert" "Try: apt-get install imagemagick"
+Require "git" "Try: apt-get install git"
+Require "php" "Try: apt-get install php-cli"
+Require "rsvg-convert" "Try: apt-get install librsvg2-bin"
+Require "se" "Read: https://standardebooks.org/tools"
+
+# `cavif` is compiled via Cargo, see <https://github.com/kornelski/cavif-rs>.
+
+scriptsDir="$(dirname "$(readlink --canonicalize "$0")")"
+
+if ! [ -x "${scriptsDir}"/reset-php-fpm-opcache ]; then
+	ExitWithError "[path]${scriptsDir}/reset-php-fpm-opcache[/] isn't an executable file."
+fi
+
+if ! [ -f "${scriptsDir}"/generate-feeds ]; then
+	ExitWithError "[path]${scriptsDir}/generate-feeds[/] isn't an executable file."
+fi
+
+if ! [ -f "${scriptsDir}"/generate-bulk-downloads ]; then
+	ExitWithError "[path]${scriptsDir}/generate-bulk-downloads[/] isn't an executable file."
+fi
+
+if ! [ -f "${scriptsDir}/../.venv/bin/activate" ]; then
+	ExitWithError "[path]${scriptsDir}/../.venv/bin/activate[/] isn't an executable file. Make the [command]standardebooks[/] Pip package is installed into a Python virtual environment."
+fi
+
+mkdir --parents "${webRoot}"/images/covers/
+
+for dir in "$@"
+do
+	if [ "${dir}" = "" ]; then
+		continue
+	fi
+
+	repoDir=$(realpath "${dir%/}")
+	baseName=$(basename "${repoDir}")
+
+	if [ "${baseName}" = ".git" ]; then
+		continue
+	fi
+
+	if [ ! -d "${repoDir}" ]; then
+		ExitWithError "Not a directory: [path]${repoDir}[/]."
+	fi
+
+	if ! pushd "${repoDir}" > /dev/null; then
+		ColorizeString "Couldn't enter [path]${repoDir}[/], skipping."
+		continue
+	fi
+
+	if ${verbose}; then
+		printf "Entering %s\n" "${repoDir}"
+	fi
+
+	if git show HEAD:src/epub/content.opf | grep --quiet --extended-regexp "<dc:date>1900-01-01T00:00:00Z</dc:date>"; then
+		printf "Looks like a draft ebook, skipping\n"
+		continue
+	fi
+
+	urlSafeIdentifier=$(git show HEAD:src/epub/content.opf | grep --only-matching --extended-regexp "<dc:identifier id=\"uid\">https://standardebooks.org/ebooks/[^<]+<\/dc:identifier>" | sed --regexp-extended "s/<[^>]+?>//g" | sed --regexp-extended "s|https://standardebooks.org/ebooks/||g" | sed --regexp-extended "s|/|_|g")
+	coverJpgBlobId=$(git rev-parse HEAD:images/cover.jpg)
+	coverSvgBlobId=$(git rev-parse HEAD:images/cover.svg)
+	coverKey=$(printf "%s%s" "${coverJpgBlobId}" "${coverSvgBlobId}" | sha1sum | cut --delimiter=" " --fields=1)
+	coverImageDir="${webRoot}/images/covers/${urlSafeIdentifier}/${coverKey}"
+	expectedCoverImageFilenames=("cover.jpg" "cover@2x.jpg" "cover.avif" "cover@2x.avif" "hero.jpg" "hero@2x.jpg" "hero.avif" "hero@2x.avif")
+	generateImages=${images}
+
+	if ${generateImages}; then
+		# Always build images if they don't exist, or if they've changed.
+		for expectedCoverImageFilename in "${expectedCoverImageFilenames[@]}"; do
+			if ! [ -f "${coverImageDir}/${expectedCoverImageFilename}" ]; then
+				generateImages=true
+				break
+			fi
+
+			generateImages=false
+		done
+	fi
+
+	webDir=$(git show HEAD:src/epub/content.opf | grep --only-matching --extended-regexp "<dc:identifier id=\"uid\">https://standardebooks.org/ebooks/[^<]+<\/dc:identifier>" | sed --regexp-extended "s/<[^>]+?>//g" | sed --regexp-extended "s/^https:\/\/standardebooks.org\/ebooks\/?//")
+
+	if [ "${webDir}" = "" ]; then
+		ExitWithError "Invalid S.E. identifier in ebook."
+	fi
+
+	ebooksRoot=$(realpath --canonicalize-missing "${webRoot}/ebooks")
+	webDir=$(realpath --canonicalize-missing "${ebooksRoot}/${webDir}")
+
+	# Confirm that the ebook identifier resolves to a path inside the ebook root.
+	if [[ "${webDir}" != "${ebooksRoot}/"* ]]; then
+		ExitWithError "Invalid S.E. identifier in ebook."
+	fi
+
+	workDir=$(mktemp --directory)
+	imgWorkDir=$(mktemp --directory)
+
+	if ${generateImages}; then
+		if ${verbose}; then
+			printf "Generating cover image for web ..."
+		fi
+
+		git show HEAD:images/cover.jpg > "${imgWorkDir}/cover-source.jpg"
+		git show HEAD:images/cover.svg > "${imgWorkDir}/cover-source.svg"
+
+		# We have to `cd` into the work dir, otherwise `convert` won't pick up the relative path of the jpg background in `cover.svg`.
+		pushd "${imgWorkDir}" > /dev/null || exit
+
+		# Build the hero image for individual ebook pages.
+		# Resize and crop the image to 2156 width, 720 height, and starting at the coords 0,1078.
+		convert -resize "1318" -crop "1318x439+0+659" -sampling-factor 4:2:0 -strip -quality 80 -colorspace sRGB "${imgWorkDir}/cover-source.jpg" "${imgWorkDir}/hero.jpg"
+		convert -resize "2636" -crop "2636x860+0+1318" -sampling-factor 4:2:0 -strip -quality 80 -colorspace sRGB "${imgWorkDir}/cover-source.jpg" "${imgWorkDir}/hero@2x.jpg"
+
+		"${scriptsDir}"/cavif --quiet --quality 50 "${imgWorkDir}/hero.jpg" --output "${imgWorkDir}/hero.avif"
+		"${scriptsDir}"/cavif --quiet --quality 50 "${imgWorkDir}/hero@2x.jpg" --output "${imgWorkDir}/hero@2x.avif"
+
+		# Build the cover image thumbnail.
+		# We use JPG instead of SVG for several reasons:
+		# 1. A JPG is roughly 1/2 the file size of the same SVG, because the SVG must contain the JPG in base64 encoding.
+		# 2. The "scale up" effect on mouse hover is blurry when used on SVGs.
+
+		sed --in-place "s/cover\.jpg/cover-source\.jpg/g" "${imgWorkDir}/cover-source.svg"
+
+		# Resize and compress the cover image (formula from Google Page Speed Insights).
+		# We can't use `convert` directly to do svg -> jpg, as sometimes it fails to load the linked `cover.jpg` within `cover.svg`.
+		# So, we use `rsvg-convert` to write a png, then `convert` to convert and compress to jpg.
+		rsvg-convert --width 242 --keep-aspect-ratio --output "${imgWorkDir}/cover.png" "${imgWorkDir}/cover-source.svg"
+		rsvg-convert --width 484 --keep-aspect-ratio --output "${imgWorkDir}/cover@2x.png" "${imgWorkDir}/cover-source.svg"
+		convert -sampling-factor 4:2:0 -strip -quality 80 -colorspace sRGB "${imgWorkDir}/cover.png" "${imgWorkDir}/cover.jpg"
+		convert -sampling-factor 4:2:0 -strip -quality 80 -colorspace sRGB "${imgWorkDir}/cover@2x.png" "${imgWorkDir}/cover@2x.jpg"
+
+		"${scriptsDir}"/cavif --quiet --quality 50 "${imgWorkDir}/cover.jpg" --output "${imgWorkDir}/cover.avif"
+		"${scriptsDir}"/cavif --quiet --quality 50 "${imgWorkDir}/cover@2x.jpg" --output "${imgWorkDir}/cover@2x.avif"
+
+		sudo /usr/local/libexec/standardebooks/fix-permissions temp-images "${imgWorkDir}"
+
+		# Remove unused images so we can copy the rest over with a glob.
+		rm "${imgWorkDir}/cover.png" "${imgWorkDir}/cover@2x.png" "${imgWorkDir}/cover-source.jpg" "${imgWorkDir}/cover-source.svg"
+
+		if ${verbose}; then
+			echo " done."
+		fi
+
+		popd > /dev/null || ExitWithError "Couldn't pop directory."
+	fi
+
+	if ${build}; then
+		# Treat recent quarantine directories as possible active pushes and wait up to five minutes.
+		objectDir=$(git rev-parse --git-path objects) || ExitWithError "Couldn't locate the ebook repository's Git objects."
+		deadline=$((SECONDS + 300))
+		waiting=false
+		while (( SECONDS < deadline )); do
+			incomingObjectDir=$(find -H "${objectDir}" -ignore_readdir_race -mindepth 1 -maxdepth 1 -type d -name "tmp_objdir-incoming-*" -mmin -5 -print -quit) || ExitWithError "Couldn't check for incoming Git objects."
+			[[ -n "${incomingObjectDir}" ]] || break
+
+			if ! ${waiting}; then
+				printf "Waiting up to five minutes for incoming Git objects in %s ...\n" "${repoDir}" >&2
+				waiting=true
+			fi
+
+			sleep 2
+		done
+
+		# Ignore quarantine directories, which may be stale or belong to a push still in progress.
+		repoSize=$(du --summarize --block-size=1 --exclude="tmp_objdir-incoming-*" -- "${repoDir}") || ExitWithError "Couldn't determine ebook repository size."
+		read -r repoSize _ <<< "${repoSize}"
+		if [ "$(git rev-parse --is-bare-repository)" = "true" ]; then
+			checkoutSize=$(git ls-tree --long -r HEAD) || ExitWithError "Couldn't determine ebook checkout size."
+			checkoutSize=$(awk '{size += $4} END {printf "%.0f", size}' <<< "${checkoutSize}")
+			repoSize=$((repoSize + checkoutSize))
+		fi
+
+		# Confirm we have enough space in the temporary directory, reserving at least 10% of its total capacity.
+		diskSpace=$(df --block-size=1 --output=size,avail -- "${workDir}") || ExitWithError "Couldn't determine available temporary disk space."
+		read -r totalSpace availableSpace <<< "${diskSpace##*$'\n'}"
+		reservedSpace=$(((totalSpace + 9) / 10))
+		if (( availableSpace < repoSize + reservedSpace )); then
+			ExitWithError "Insufficient space to clone [path]${repoDir}[/] into [path]${workDir}[/]: ${availableSpace} bytes available, ${repoSize} bytes estimated for the clone, and ${reservedSpace} bytes required to keep 10% free." 1
+		fi
+
+		if ${verbose}; then
+			printf "Building ebook ..."
+		fi
+
+		# Use Git's transport to avoid traversing quarantine directories during cloning.
+		git clone --quiet --no-local "${repoDir}" "${workDir}"
+
+		mkdir --parents "${workDir}/downloads"
+
+		# Build the ebook.
+		if ${epubcheck}; then
+			if ! se build --output-dir="${workDir}"/downloads/ --check "${workDir}"; then
+				ExitWithError "Failed building ebook, stopping deployment."
+			fi
+		else
+			if ! se build --output-dir="${workDir}"/downloads/ "${workDir}"; then
+				ExitWithError "Failed building ebook, stopping deployment."
+			fi
+		fi
+
+		# Build distributable covers.
+		rsvg-convert --width 1400 --keep-aspect-ratio --output "${workDir}/downloads/cover.png" "${workDir}/src/epub/images/cover.svg"
+		convert -sampling-factor 4:2:0 -strip -quality 80 -colorspace sRGB "${workDir}/downloads/cover.png" "${workDir}/downloads/cover.jpg"
+		convert -resize "350" -sampling-factor 4:2:0 -strip -quality 80 -colorspace sRGB "${workDir}/downloads/cover.png" "${workDir}/downloads/cover-thumbnail.jpg"
+		rm "${workDir}/downloads/cover.png"
+
+		if ${verbose}; then
+			echo " done."
+		fi
+
+		# Get the book URL.
+		bookUrl=$(grep --only-matching --extended-regexp "<dc:identifier id=\"uid\">.+?</dc:identifier>" "${workDir}"/src/epub/content.opf | sed --regexp-extended "s/.*?https:\/\/standardebooks.org(.*?)<.*/\1/g")
+		bookUrlSedReplacement="$(EscapeSedReplacement "${bookUrl}")"
+
+		# Get the last commit date so that we can update the modified timestamp in deployed `content.opf`. `generate-feeds` uses this timestamp in its output.
+		modifiedDate=$(TZ=UTC git log --date=iso-strict-local --max-count=1 --pretty=tformat:"%cd" --abbrev-commit | sed "s/+00:00/Z/")
+		sed --in-place --regexp-extended "s/<meta property=\"dcterms:modified\">.+?<\/meta>/<meta property=\"dcterms:modified\">${modifiedDate}<\/meta>/" "${workDir}/src/epub/content.opf"
+
+		if ${recompose}; then
+			if ${verbose}; then
+				printf "Recomposing ebook ..."
+			fi
+
+			# Recompose the epub into a single file, but put it outside of the epub source for now so we don't stomp on it with the following sections.
+			# We do this first because the tweaks below shouldn't apply to the single-page file.
+			se recompose-epub --xhtml --output "${workDir}"/single-page.xhtml --extra-css-file="${webRoot}/css/web.css" "${workDir}"
+
+			# Wrap book contents in a `<main>` element.
+			sed --in-place --regexp-extended "s|<body([^>]*)>|<body><main\1>|; s|</body>|</main></body>|" "${workDir}"/single-page.xhtml
+
+			# Add a navbar with a link back to the homepage.
+			sed --in-place --regexp-extended "s|<body([^>]*)>|<body\1><header><nav><ul><li><a href=\"/\">Standard Ebooks</a></li><li><a href=\"${bookUrlSedReplacement}\">Back to ebook</a></li></ul></nav></header>|" "${workDir}"/single-page.xhtml
+
+			# Adjust sponsored links in the colophon.
+			sed --in-place 's|<p><a href="http|<p><a rel="nofollow" href="http|g' "${workDir}"/single-page.xhtml
+
+			# Add a canonical `<meta>` element.
+			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"canonical\" href=\"https://standardebooks.org${bookUrlSedReplacement}/text/single-page\" />|" "${workDir}"/single-page.xhtml
+
+			if ${verbose}; then
+				echo " done."
+			fi
+		fi
+
+		# Make some compatibility adjustments for the individual XHTML files.
+		workTitle=$(grep --only-matching --extended-regexp "<dc:title id=\"title\">(.+?)</dc:title>" "${workDir}"/src/epub/content.opf | sed --regexp-extended "s/<[^>]+?>//g")
+		workTitleSedReplacement="$(EscapeSedReplacement "${workTitle}")"
+
+		while IFS= read -r -d '' filename; do
+
+			# Add our web stylesheet to XHTML files.
+			sed --in-place --regexp-extended 's|</title>|</title>\n\t\t<link href="/css/web.css" media="screen" rel="stylesheet" type="text/css"/>|' "${filename}"
+
+			# Add `@lang` attributes.
+			sed --in-place --regexp-extended 's/xml:lang="([^"]+?)"/xml:lang="\1" lang="\1"/g' "${filename}"
+
+			# Add the work title to `<title>` elements in the source text.
+			sed --in-place --regexp-extended "s|<title>|<title>${workTitleSedReplacement} - |g" "${filename}"
+
+			# Wrap book contents in a `<main>` element.
+			sed --in-place --regexp-extended "s|<body([^>]*)>|<body><main\1>|; s|</body>|</main></body>|" "${filename}"
+
+			# Add the header nav to each page.
+			sed --in-place --regexp-extended "s|<body([^>]*)>|<body\1><header><a href=\"/honeypot\" hidden=\"hidden\">Following this link will ban your IP for 24 hours</a><nav><ul><li><a href=\"/\">Standard Ebooks</a></li><li><a href=\"${bookUrlSedReplacement}\">Back to ebook</a></li><li><a href=\"${bookUrlSedReplacement}/text\">Table of contents</a></li></ul></nav></header>|" "${filename}"
+
+			# Add a canonical `<meta>` element.
+			fileUrl=$(echo "${filename}" | sed --regexp-extended "s|^.+/src/epub(/text/.+\.xhtml$)|https://standardebooks.org${bookUrlSedReplacement}\1|")
+
+			# Special case for `toc.xhtml`.
+			if [[ "${fileUrl}" =~ /toc\.xhtml$ ]]; then
+				fileUrl="https://standardebooks.org${bookUrl}/text"
+			fi
+
+			fileUrlSedReplacement="$(EscapeSedReplacement "${fileUrl}")"
+			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"canonical\" href=\"${fileUrlSedReplacement}\" />|" "${filename}"
+
+			# Remove instances of the `.xhtml` filename extension in the source text.
+			sed --in-place 's/\.xhtml//g' "${filename}"
+		done < <(find "${workDir}"/src/epub \( -type d -name .git -prune \) -o -type f -name "*.xhtml" -print0)
+
+		# Remove `-epub-*` CSS properties from CSS files as they're invalid in a web context.
+		sed --in-place --regexp-extended "s|\s*\-epub\-[^;]+?;||g" "${workDir}"/src/epub/css/*.css
+
+		# Add a chapter navigation footer to each page.
+
+		if ${verbose}; then
+			printf "Injecting chapter navigation footer ..."
+		fi
+
+		# shellcheck source=/dev/null
+		source "${scriptsDir}/../.venv/bin/activate"
+		"${scriptsDir}"/inject-chapter-navigation-footer "${workDir}" "${bookUrl}"
+		deactivate
+
+		if ${verbose}; then
+			echo " done."
+		fi
+
+		# Adjust sponsored links in the colophon.
+		sed --in-place 's|<p><a href="http|<p><a rel="nofollow" href="http|g' "${workDir}"/src/epub/text/colophon.xhtml
+
+		# Done adding compatibility!
+
+		if ${recompose}; then
+			# Move the single-page file back into the `/src/epub/text/` folder.
+			mv "${workDir}"/single-page.xhtml "${workDir}"/src/epub/text/single-page.xhtml
+		fi
+
+		# Add viewport meta elements to all output.
+		find "${workDir}" \( -type d -name .git -prune \) -o -type f -name "*.xhtml" -print0 | xargs --null sed --in-place "s|</title>|</title>\n\t\t<meta content=\"width=device-width, initial-scale=1\" name=\"viewport\"/>|"
+
+		# Delete the contents of the old webdir.
+		rm --preserve-root --recursive --force "${webDir}"
+
+		# Re-create the webdir.
+		mkdir --parents "${webDir}"
+
+		# Move contents of the work dir over.
+		mv "${workDir}"/downloads "${webDir}/"
+		mv "${workDir}"/src/epub/* "${webDir}/"
+	fi
+
+	if ${generateImages}; then
+		# Move the cover images over.
+		mkdir --parents "${coverImageDir}"
+		mv "${imgWorkDir}"/*.{jpg,avif} "${coverImageDir}/"
+	fi
+
+	if ${verbose}; then
+		printf "Updating ebook in database ..."
+	fi
+
+	updateEbookDatabaseArgs=(--repo-filesystem-path "${repoDir}")
+	if [ -d "${coverImageDir}" ]; then
+		updateEbookDatabaseArgs+=(--cover-image-key "${coverKey}")
+	fi
+
+	"${scriptsDir}"/update-ebook-database "${updateEbookDatabaseArgs[@]}" "${webDir}"
+
+	if ${verbose}; then
+		echo " done."
+	fi
+
+	# Delete old cover image directories.
+	if [ -d "${coverImageDir}" ]; then
+		while IFS= read -r -d "" oldCoverImageDir; do
+			rm --preserve-root --recursive --force "${oldCoverImageDir}"
+		done < <(find "${webRoot}/images/covers/${urlSafeIdentifier}" -mindepth 1 -maxdepth 1 -type d ! -name "${coverKey}" -print0)
+	fi
+
+	# Delete the now-empty work dir (empty except for `.git`).
+	rm --preserve-root --recursive --force "${workDir}" "${imgWorkDir}"
+	workDir=""
+	imgWorkDir=""
+
+	sudo /usr/local/libexec/standardebooks/fix-permissions web-ebook "${webDir}"
+
+	sudo /usr/local/libexec/standardebooks/fix-permissions web-covers "${webRoot}/images/covers/"
+
+	popd > /dev/null || ExitWithError "Couldn't pop directory."
+done
+
+queuedTasks=false
+if [[ "${PUEUE_GROUP:-}" == "ebook-deploy" ]] && { ${feeds} || ${bulkDownloads}; }; then
+	# Ask Pueue for at most one queued job ID and check that the group exists.
+	queueStatus=$(pueue --color never status --group ebook-deploy "columns=id status=queued first 1") || ExitWithError "Couldn't read the ebook deployment queue."
+	if [[ "${queueStatus}" != 'Group "ebook-deploy" '* ]]; then
+		ExitWithError "Couldn't read the ebook deployment queue."
+	fi
+	if grep --quiet --extended-regexp "^[[:blank:]]*[0-9]+[[:blank:]]*$" <<< "${queueStatus}"; then
+		queuedTasks=true
+	fi
+fi
+
+if ${feeds}; then
+	# Build feeds after the last deployment in the queue.
+	if ! ${queuedTasks}; then
+		if ${verbose}; then
+			printf "Building feeds ..."
+		fi
+
+		"${scriptsDir}/generate-feeds" --web-root "${webRoot}"
+
+		if ${verbose}; then
+			echo " done."
+		fi
+	else
+		if ${verbose}; then
+			echo "Tasks queued after this one, not building feeds."
+		fi
+	fi
+fi
+
+if ${bulkDownloads}; then
+	# Build bulk downloads after the last deployment in the queue.
+	if ! ${queuedTasks}; then
+		if ${verbose}; then
+			printf "Building bulk downloads ..."
+		fi
+
+		output=$("${scriptsDir}/generate-bulk-downloads" --web-root "${webRoot}")
+		if ${verbose}; then
+			echo "${output}"
+		fi
+
+		if ${verbose}; then
+			echo " done."
+		fi
+	else
+		if ${verbose}; then
+			echo "Tasks queued after this one, not building bulk downloads."
+		fi
+	fi
+fi
+
+if ${verbose}; then
+	printf "Finished processing ebook.\n"
+fi
