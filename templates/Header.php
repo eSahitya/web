@@ -28,7 +28,7 @@ $isErrorPage ??= false;
 $ogType ??= 'website';
 
 $colorScheme = Enums\ColorSchemeType::tryFrom(Http::$Request->Cookies->Get('color-scheme') ?? Enums\ColorSchemeType::Auto->value);
-$showPublicDomainDayBanner = PD_NOW > new DateTimeImmutable('January 1, 9:00 AM', SITE_TZ) && PD_NOW < new DateTimeImmutable('January 14', LATEST_CONTINENTAL_US_TZ) && !(Http::$Request->Cookies->Get('hide-public-domain-day-banner', 'bool') ?? false);
+$showPublicDomainDayBanner = false && PD_NOW > new DateTimeImmutable('January 1, 9:00 AM', SITE_TZ) && PD_NOW < new DateTimeImmutable('January 14', LATEST_CONTINENTAL_US_TZ) && !(Http::$Request->Cookies->Get('hide-public-domain-day-banner', 'bool') ?? false);
 
 // As of Sep. 2022, all versions of Safari have a bug where if the page is served as XHTML, then `<picture>` elements download all `<source>`s instead of the first supported match.
 // So, we try to detect Safari here, and don't use multiple `<source>` if we find Safari.
@@ -87,7 +87,6 @@ if(!$isXslt){
 	<? } ?>
 	<link rel="alternate" type="application/atom+xml" title="Standard Ebooks - New Releases" href="<?= SITE_URL ?>/feeds/atom/new-releases"/>
 	<link rel="alternate" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Standard Ebooks - New Releases" href="<?= SITE_URL ?>/feeds/opds/new-releases"/>
-	<link rel="alternate" type="application/atom+xml" title="Standard Ebooks - Blog" href="<?= SITE_URL ?>/feeds/atom/blog"/>
 	<link rel="search" href="<?= SITE_URL ?>/opensearch" type="application/opensearchdescription+xml" title="Standard Ebooks"/><? // Firefox will show this as `Search with Standard Ebooks`. Can't include `charset` in the MIME type because Chrome will refuse it. ?>
 	<? if(!$isErrorPage){ ?>
 		<meta content="#394451" name="theme-color"/>
@@ -137,12 +136,6 @@ if(!$isXslt){
 				</li>
 				<li>
 					<a<? if($highlight == 'about'){ ?> aria-current="page"<? } ?> href="/about">About</a>
-				</li>
-				<li>
-					<a<? if($highlight == 'newsletter'){ ?> aria-current="page"<? } ?> href="/newsletter">Newsletter</a>
-				</li>
-				<li>
-					<a<? if($highlight == 'blog'){ ?> aria-current="page"<? } ?> href="/blog">Blog</a>
 				</li>
 				<li>
 					<a<? if($highlight == 'contribute'){ ?> aria-current="page"<? } ?> href="/contribute">Get Involved</a>

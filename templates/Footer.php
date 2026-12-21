@@ -36,16 +36,12 @@
 				</p>
 			</li>
 		</ul>
-		<p class="newsletter"><a href="/newsletter">Subscribe to our free newsletter</a></p>
 		<ul class="nav-links">
 			<li>
 				<a href="/ebooks">Ebooks</a>
 			</li>
 			<li>
 				<a href="/about">About</a>
-			</li>
-			<li>
-				<a href="/blog">Blog</a>
 			</li>
 			<li>
 				<a href="/contribute">Get Involved</a>

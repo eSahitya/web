@@ -133,17 +133,6 @@ catch(Exceptions\PermissionsInvalidException){
 				<dt>Patrons Circle membership:</dt>
 			<dd><? if($hasActivePatron){ ?>Active<? }else{ ?>Inactive<? } ?><? if($patronEndDate !== null){ ?> (canceled, ends <?= $patronEndDate ?>)<? } ?></dd>
 			</dl>
-			<h2>Newsletter subscriptions</h2>
-			<? if(sizeof($user->NewsletterSubscriptions) === 0){ ?>
-				<p class="empty-notice">None.</p>
-			<? }else{ ?>
-				<ul>
-					<? foreach($user->NewsletterSubscriptions as $newsletterSubscription){ ?>
-						<li><?= Formatter::EscapeHtml($newsletterSubscription->Newsletter->Name) ?> — <a href="<?= $newsletterSubscription->DeleteUrl ?>">Unsubscribe</a></li>
-					<? } ?>
-				</ul>
-			<? } ?>
-
 			<h2>Recurring donations</h2>
 			<? if(sizeof($subscriptions) === 0){ ?>
 				<p class="empty-notice">None.</p>
@@ -266,19 +255,6 @@ catch(Exceptions\PermissionsInvalidException){
 					<? } ?>
 				<? } ?>
 			</dl>
-
-			<h2>Newsletter subscriptions</h2>
-			<? if(sizeof($user->NewsletterSubscriptions) == 0){ ?>
-				<p class="empty-notice">None.</p>
-			<? }else{ ?>
-				<ul>
-					<? foreach($user->NewsletterSubscriptions as $newsletterSubscription){ ?>
-						<li>
-							<p><?= Formatter::EscapeHtml($newsletterSubscription->Newsletter->Name) ?> — <a href="<?= $newsletterSubscription->DeleteUrl ?>">Unsubscribe</a></p>
-						</li>
-					<? } ?>
-				</ul>
-			<? } ?>
 
 			<h2>Benefits</h2>
 			<? if(!$user->Benefits->HasAnyBenefits){ ?>
