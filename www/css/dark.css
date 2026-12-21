@@ -109,3 +109,18 @@ label.email::before{
 hr.fleuron::before{
 	filter: invert(100%);
 }
+
+/* Darker chrome: header, footer, and the home page hero. */
+body > header,
+body > footer{
+	background: #12151a;
+}
+
+main.home .home-hero{
+	background: #232830;
+	border-bottom-color: #000;
+}
+
+main.home .home-hero h1{
+	color: #f2f2f2;
+}

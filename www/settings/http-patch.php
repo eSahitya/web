@@ -14,8 +14,8 @@ if($hidePublicDomainDayBanner !== null){
 }
 
 if($colorScheme !== null){
-	if($colorScheme == Enums\ColorSchemeType::Auto){
-		// Delete the cookie; auto is the default.
+	if($colorScheme == Enums\ColorSchemeType::Dark){
+		// Delete the cookie; dark is the default.
 		setcookie('color-scheme', '', ['expires' => 0, 'path' => '/', 'domain' => SITE_DOMAIN, 'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);
 	}
 	else{

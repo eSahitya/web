@@ -1,5 +1,5 @@
 <?
-$colorScheme = Enums\ColorSchemeType::tryFrom(Http::$Request->Cookies->Get('color-scheme') ?? '') ?? Enums\ColorSchemeType::Auto->value;
+$colorScheme = Enums\ColorSchemeType::tryFrom(Http::$Request->Cookies->Get('color-scheme') ?? '') ?? Enums\ColorSchemeType::Dark;
 ?><?= Template::Header(title: 'Website Settings', description: 'Adjust your settings for viewing the eSahitya website.', canonicalUrl: '/settings') ?>
 <main>
 	<h1>Website Settings</h1>

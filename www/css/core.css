@@ -130,17 +130,17 @@
 	--light-input-icon-shadow: rgba(255, 255, 255, .5);
 	--light-admin-background: rgba(0, 0, 0, .05);
 
-	--dark-body-bg: #2c3035;
-	--dark-body-text: #fff;
+	--dark-body-bg: #1d2126;
+	--dark-body-text: #ececec;
 	--dark-header: #fff;
 	--dark-button: #4f9d85;
 	--dark-button-highlight: #62bfa3;
 	--dark-border: #000;
-	--dark-sub-text: #aaa;
+	--dark-sub-text: #a9b0b8;
 	--dark-input-border: #aaa;
 	--dark-input-hover: #118460;
 	--dark-input-outline: #fff;
-	--dark-table-row-hover: #373b3f;
+	--dark-table-row-hover: #2a2f35;
 	--dark-warning: #ec6161;
 	--dark-input-icon-shadow: rgba(0, 0, 0, .5);
 	--dark-admin-background: rgba(255, 255, 255, .05);

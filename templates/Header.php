@@ -27,7 +27,7 @@ $isXslt ??= false;
 $isErrorPage ??= false;
 $ogType ??= 'website';
 
-$colorScheme = Enums\ColorSchemeType::tryFrom(Http::$Request->Cookies->Get('color-scheme') ?? Enums\ColorSchemeType::Auto->value);
+$colorScheme = Enums\ColorSchemeType::tryFrom(Http::$Request->Cookies->Get('color-scheme') ?? Enums\ColorSchemeType::Dark->value) ?? Enums\ColorSchemeType::Dark;
 $showPublicDomainDayBanner = false && PD_NOW > new DateTimeImmutable('January 1, 9:00 AM', SITE_TZ) && PD_NOW < new DateTimeImmutable('January 14', LATEST_CONTINENTAL_US_TZ) && !(Http::$Request->Cookies->Get('hide-public-domain-day-banner', 'bool') ?? false);
 
 // As of Sep. 2022, all versions of Safari have a bug where if the page is served as XHTML, then `<picture>` elements download all `<source>`s instead of the first supported match.
