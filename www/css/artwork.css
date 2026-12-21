@@ -65,7 +65,6 @@ ol.artwork-list > li.declined a::before{
 	padding: .5rem 1rem .5rem .5rem;
 	line-height: 1;
 	color: #ffffff;
-	text-shadow: 1px 1px 0 rgba(0, 0, 0, .75);
 	text-transform: uppercase;
 	font-size: .5rem;
 	white-space: nowrap;
@@ -306,7 +305,6 @@ main section.narrow h1 ~ picture{
 	line-height: 1;
 	margin-right: .5rem;
 	color: #CF4647;
-	text-shadow: 1px 1px 0 rgba(0, 0, 0, .1);
 	display: inline-block;
 	flex-shrink: 0;
 }
@@ -320,7 +318,6 @@ main section.narrow h1 ~ picture{
 	line-height: 1;
 	width: 1.5rem;
 	color: #79BD9A;
-	text-shadow: 1px 1px 0 rgba(0, 0, 0, .1);
 	flex-shrink: 0;
 }
 

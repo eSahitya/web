@@ -88,15 +88,6 @@ article.ebook #more-ebooks img:hover{
 	box-shadow: 3px 3px 1px rgba(0, 0, 0, .5);
 }
 
-label:has(select) > span + span::after,
-label.search::before{
-	text-shadow: 1px 1px 0 #000;
-}
-
-h1,h2,h3,h4,h5,h6{
-	text-shadow: 2px 2px 0 rgba(0, 0, 0, .75);
-}
-
 button.close{
 	/* Can't use `filter: invert()` because that also inverts the focus outline. */
 	background-image: url("/images/close-dark.svg");

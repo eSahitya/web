@@ -415,7 +415,6 @@ figure.wrong::before{
 	line-height: 1;
 	margin-right: .5rem;
 	color: #CF4647;
-	text-shadow: 1px 1px 0 rgba(0, 0, 0, .1);
 	display: inline-block;
 	flex-shrink: 0;
 }
@@ -430,7 +429,6 @@ figure.corrected::before{
 	margin-right: .5rem;
 	width: 1.5rem;
 	color: #79BD9A;
-	text-shadow: 1px 1px 0 rgba(0, 0, 0, .1);
 	display: inline-block;
 	flex-shrink: 0;
 }

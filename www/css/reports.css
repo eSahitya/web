@@ -23,7 +23,6 @@ svg [fill="css-legend-color"]{
 
 svg [fill="css-data-label-color"]{
 	fill: #fff;
-	text-shadow: 1px 1px #222;
 }
 
 svg [stroke="css-grid-color"]{

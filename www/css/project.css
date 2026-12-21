@@ -39,31 +39,26 @@ table.data-table td.status{
 table.data-table td.status.awaiting-review{
 	background-color: #745a93 !important; /* `!important` to override row hover background color. */
 	color: #ffffff;
-	text-shadow: 1px 1px 0 rgba(0, 0, 0, .5);
 }
 
 table.data-table td.status.reviewed{
 	background: #2b7a46 !important; /* `!important` to override row hover background color. */
 	color: #ffffff;
-	text-shadow: 1px 1px 0 rgba(0, 0, 0, .5);
 }
 
 table.data-table td.status.stalled{
 	background: #9a3030 !important; /* `!important` to override row hover background color. */
 	color: #ffffff;
-	text-shadow: 1px 1px 0 rgba(0, 0, 0, .5);
 }
 
 table.data-table td.status.abandoned{
 	background: #222 !important; /* `!important` to override row hover background color. */
 	color: #ffffff;
-	text-shadow: 1px 1px 0 rgba(0, 0, 0, .5);
 }
 
 table.data-table td.status.completed{
 	background: #7b9a85 !important; /* `!important` to override row hover background color. */
 	color: #ffffff;
-	text-shadow: 1px 1px 0 rgba(0, 0, 0, .5);
 }
 
 @media(max-width: 700px){
