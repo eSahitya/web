@@ -5172,6 +5172,18 @@ body > header nav li{
 	white-space: nowrap;
 }
 
+/* Keep the search bar, About, and Advanced Search evenly spaced: push them together to the right of the logo, with the same gap between each. */
+@media(min-width: 1051px){
+	body > header{
+		justify-content: flex-start;
+		gap: 1.5rem;
+	}
+
+	body > header form.header-search{
+		margin-left: auto;
+	}
+}
+
 /* Compact header on small screens: logo and menu on one row, search below. */
 @media(max-width: 900px){
 	body > header{
