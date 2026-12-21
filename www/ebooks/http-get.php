@@ -281,11 +281,8 @@ catch(Exceptions\EbookNotFoundException){
 
 		<section id="improve-this-ebook">
 			<h2>Improve this ebook<a class="heading-permalink" href="#improve-this-ebook" aria-label="Permalink"></a></h2>
-			<p>Anyone can contribute to make a Standard Ebook better for everyone!</p>
-			<p>To report typos or other corrections, see <a href="/contribute">how to get involved</a>.</p>
-			<? if($ebook->GitHubUrl !== null){ ?>
-				<p>If you’re comfortable with technology and want to contribute directly, check out <a href="<?= Formatter::EscapeHtml($ebook->GitHubUrl) ?>">this ebook’s GitHub repository</a> and our <a href="/contribute">contributors section</a>.</p>
-			<? } ?>
+			<p>Anyone can contribute to make eSahitya better for everyone!</p>
+			<p>To report typos, or other corrections, see <a href="/contribute">how to get involved</a>.</p>
 		</section>
 
 		<? if(Session::$User?->Benefits->CanEditEbooks){ ?>
