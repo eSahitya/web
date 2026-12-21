@@ -20,7 +20,7 @@ main.front-page > section > section figure img{
 	box-shadow: 3px 3px 1px rgba(0, 0, 0, .5);
 }
 
-body > header > a:focus{
+body > header > a:focus-visible{
 	/* Since we use invert() to change the color of the SE logo,
 	we must specify the light outline (which is dark)
 	so that it inverts to white */

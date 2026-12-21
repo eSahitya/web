@@ -264,7 +264,7 @@ a:hover{
 	text-decoration: none;
 }
 
-a:focus{
+a:focus-visible{
 	outline: 1px dashed var(--input-outline);
 }
 
@@ -443,7 +443,7 @@ body > header > a:visited{
 	color: #fff; /* Contrast for accessibility */
 }
 
-body > header a:focus{
+body > header a:focus-visible{
 	outline: 1px dashed #fff;
 }
 
@@ -716,7 +716,7 @@ a.heading-permalink::before{
 }
 
 :is(h1, h2, h3, h4, h5, h6, summary):hover a.heading-permalink,
-a.heading-permalink:focus{
+a.heading-permalink:focus-visible{
 	opacity: 1;
 }
 
@@ -771,8 +771,8 @@ form button{
 	margin-left: 1rem;
 }
 
-input[type="radio"]:focus,
-input[type="checkbox"]:focus{
+input[type="radio"]:focus-visible,
+input[type="checkbox"]:focus-visible{
 	outline: none;
 }
 
@@ -806,7 +806,7 @@ h1 + .message{
 	background: #bfa172;
 }
 
-.message *:focus{
+.message *:focus-visible{
 	outline: 1px dashed #fff;
 }
 
@@ -959,26 +959,26 @@ h2 + .data-table tr.year-header:first-child th{
 	text-align: center;
 }
 
-main nav.pagination li a[aria-current]:focus,
-a.button:focus,
-input[type="email"]:focus,
-input[type="password"]:focus,
-input[type="text"]:focus,
-input[type="month"]:focus,
-input[type="number"]:focus,
-input[type="url"]:focus,
-input[type="search"]:focus,
-input[type="file"]:focus,
-input[type="date"]:focus,
-input[type="datetime-local"]:focus,
+main nav.pagination li a[aria-current]:focus-visible,
+a.button:focus-visible,
+input[type="email"]:focus-visible,
+input[type="password"]:focus-visible,
+input[type="text"]:focus-visible,
+input[type="month"]:focus-visible,
+input[type="number"]:focus-visible,
+input[type="url"]:focus-visible,
+input[type="search"]:focus-visible,
+input[type="file"]:focus-visible,
+input[type="date"]:focus-visible,
+input[type="datetime-local"]:focus-visible,
 input:is([type="radio"], [type="checkbox"])[aria-controls]:has(+ fieldset):focus-visible,
 label:has(input[type="radio"]):focus-within,
 label:has(input[type="checkbox"]):focus-within,
-select:focus,
-button:focus,
-nav a[rel]:focus,
-textarea:focus,
-summary:focus{
+select:focus-visible,
+button:focus-visible,
+nav a[rel]:focus-visible,
+textarea:focus-visible,
+summary:focus-visible{
 	outline: 1px dashed var(--input-outline);
 }
 
@@ -1154,7 +1154,7 @@ article.ebook > header > hgroup{
 	border-radius: .25rem;
 }
 
-article.ebook > header > hgroup a:focus{
+article.ebook > header > hgroup a:focus-visible{
 	outline-color: #fff;
 }
 
@@ -1552,7 +1552,7 @@ footer ul.nav-links li form button:hover{
 	color: var(--link-highlight);
 }
 
-footer ul.nav-links li form button:focus{
+footer ul.nav-links li form button:focus-visible{
 	outline: 1px dashed var(--input-outline);
 }
 
@@ -1878,8 +1878,8 @@ aside.alert a:hover{
 	color: var(--light-highlight);
 }
 
-aside.warning a:focus
-aside.alert a:focus{
+aside.warning a:focus-visible
+aside.alert a:focus-visible{
 	outline: 1px dashed var(--light-highlight);
 }
 
@@ -2335,23 +2335,23 @@ button:hover{
 	transition: none;
 }
 
-input[type="text"]:focus,
+input[type="text"]:focus-visible,
 input[type="text"]:hover,
-input[type="month"]:focus,
+input[type="month"]:focus-visible,
 input[type="month"]:hover,
-input[type="number"]:focus,
+input[type="number"]:focus-visible,
 input[type="number"]:hover,
-input[type="url"]:focus,
+input[type="url"]:focus-visible,
 input[type="url"]:hover,
-input[type="email"]:focus,
+input[type="email"]:focus-visible,
 input[type="email"]:hover,
-input[type="password"]:focus,
+input[type="password"]:focus-visible,
 input[type="password"]:hover,
-input[type="search"]:focus,
+input[type="search"]:focus-visible,
 input[type="search"]:hover,
-textarea:focus,
+textarea:focus-visible,
 textarea:hover,
-select:focus,
+select:focus-visible,
 select:hover{
 	border-color: var(--input-outline);
 	background: rgba(0, 0, 0, .1);
@@ -2635,11 +2635,11 @@ h1 + ul.message,
 	box-sizing: content-box;
 }
 
-.masthead ol.corporate a:focus{
+.masthead ol.corporate a:focus-visible{
 	outline: none;
 }
 
-.masthead ol.corporate a:focus p{
+.masthead ol.corporate a:focus-visible p{
 	outline: 1px dashed var(--input-outline);
 }
 
@@ -3496,13 +3496,13 @@ button.close:active{
 	padding-left: 1rem;
 }
 
-a:has(figure.realistic-ebook):focus{
+a:has(figure.realistic-ebook):focus-visible{
 	outline: none;
 }
 
-a:focus figure.realistic-ebook img,
-a:focus figure.realistic-ebook picture::after,
-a:focus figure.realistic-ebook::after{
+a:focus-visible figure.realistic-ebook img,
+a:focus-visible figure.realistic-ebook picture::after,
+a:focus-visible figure.realistic-ebook::after{
 	outline: 1px dashed var(--input-outline);
 }
 
@@ -3788,7 +3788,7 @@ hr + p{
 	right: 2px;
 }
 
-.public-domain-day-banner button.close:focus{
+.public-domain-day-banner button.close:focus-visible{
 	outline-color: var(--dark-input-outline);
 }
 
@@ -4958,21 +4958,21 @@ main p.please-wait + svg{
 	nav li a[aria-current]:hover,
 	nav a[rel]:hover,
 	button:hover,
-	input[type="text"]:focus,
+	input[type="text"]:focus-visible,
 	input[type="text"]:hover,
-	input[type="month"]:focus,
+	input[type="month"]:focus-visible,
 	input[type="month"]:hover,
-	input[type="number"]:focus,
+	input[type="number"]:focus-visible,
 	input[type="number"]:hover,
-	input[type="url"]:focus,
+	input[type="url"]:focus-visible,
 	input[type="url"]:hover,
-	input[type="email"]:focus,
+	input[type="email"]:focus-visible,
 	input[type="email"]:hover,
-	input[type="password"]:focus,
+	input[type="password"]:focus-visible,
 	input[type="password"]:hover,
-	input[type="search"]:focus,
+	input[type="search"]:focus-visible,
 	input[type="search"]:hover,
-	select:focus,
+	select:focus-visible,
 	select:hover{
 		transition: none;
 	}
