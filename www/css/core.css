@@ -5764,8 +5764,18 @@ article.ebook .book-links a.button:is(.github, .wikisource, .wikipedia, .amazon,
 	filter: invert() grayscale(100%) brightness(120%); /* The icons are dark, and these buttons are dark in every colour scheme. */
 }
 
+/* The view buttons (Git, Wikisource, Wikipedia) get their own row below the read and download buttons. */
+article.ebook .book-links .book-view-links{
+	display: flex;
+	flex-basis: 100%;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .75rem;
+}
+
 @media(max-width: 700px){
-	article.ebook .book-links{
+	article.ebook .book-links,
+	article.ebook .book-links .book-view-links{
 		justify-content: center;
 	}
 }
