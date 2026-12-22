@@ -1,4 +1,4 @@
-/* The language switcher in the header sits on the same row as the other nav links. */
+/* The language dropdown in the header: a native <details> menu, so it works without JavaScript. */
 
 body > header nav{
 	display: flex;
@@ -6,17 +6,82 @@ body > header nav{
 	gap: 1.5rem;
 }
 
-header nav ul.language-switcher{
-	display: flex;
-	gap: 1rem;
-	list-style: none;
-	margin: 0;
-	padding: 0;
+header nav details.language-menu{
+	position: relative;
+	font-size: .85rem;
+	text-transform: none;
 }
 
-/* Language names are shown as written ("English", "हिन्दी"), not in the nav's capitals. */
-header nav ul.language-switcher a{
-	text-transform: none;
-	font-size: .85rem;
+header nav details.language-menu summary{
+	align-items: center;
+	color: #fff;
+	cursor: pointer;
+	display: inline-flex;
+	gap: .4rem;
+	list-style: none;
+	padding: .35rem .5rem;
+	border-radius: .35rem;
+	white-space: nowrap;
+}
+
+header nav details.language-menu summary::-webkit-details-marker{
+	display: none;
+}
+
+header nav details.language-menu summary:hover,
+header nav details.language-menu[open] summary{
+	color: #8fd9c0;
+}
+
+header nav details.language-menu summary:focus-visible{
+	outline: 2px solid #8fd9c0;
+	outline-offset: 2px;
+}
+
+header nav details.language-menu summary .chevron{
+	transition: transform 150ms ease;
+}
+
+header nav details.language-menu[open] summary .chevron{
+	transform: rotate(180deg);
+}
+
+header nav details.language-menu ul{
+	background: var(--chrome);
+	border: 1px solid rgba(255, 255, 255, .2);
+	border-radius: .4rem;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
+	display: block;
+	gap: 0;
+	list-style: none;
+	margin: .35rem 0 0;
+	min-width: 9rem;
+	padding: .25rem 0;
+	position: absolute;
+	right: 0;
+	top: 100%;
+	z-index: 200;
+}
+
+header nav details.language-menu li{
+	display: block;
+	padding: 0;
+	white-space: nowrap;
+}
+
+header nav details.language-menu li a{
+	border-bottom: 0;
+	display: block;
+	font-size: .9rem;
 	letter-spacing: 0;
+	padding: .5rem 1rem;
+	text-transform: none;
+}
+
+header nav details.language-menu li a:hover{
+	background: rgba(255, 255, 255, .08);
+}
+
+header nav details.language-menu li a[aria-current]::after{
+	content: " ✓";
 }
