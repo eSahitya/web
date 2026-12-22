@@ -1318,7 +1318,7 @@ ul.ebook-carousel a{
 }
 
 .ebook-carousel a:active{
-	transform: scale(1.025);
+	transform: scale(1.04);
 	transition: none;
 	box-shadow: none;
 }
@@ -4995,7 +4995,7 @@ main p.please-wait + svg{
 	}
 
 	ol.ebooks-list > li a[tabindex]:active{
-		transform: scale(1.025);
+		transform: scale(1.04);
 		transition: none;
 		box-shadow: none;
 	}
@@ -5409,8 +5409,8 @@ main.home .ebook-row-track{
 
 .ebook-row-track li:hover a.cover,
 .ebook-row-track li:focus-within a.cover{
-	transform: scale(1.04);
-	box-shadow: 0 .4rem .8rem rgba(0, 0, 0, .3);
+	transform: scale(1.025);
+	box-shadow: 0 .3rem .6rem rgba(0, 0, 0, .25);
 }
 
 .ebook-row-track img{
@@ -5637,7 +5637,7 @@ article.ebook .book-cover > a:first-child{
 
 /* Hovering the cover zooms it, like the covers on the home page, and lights up the Read Online button, since clicking the cover does the same thing. */
 article.ebook .book-cover > a:first-child:hover{
-	transform: scale(1.025);
+	transform: scale(1.015);
 }
 
 article.ebook .book-cover > a:first-child:hover img{
