@@ -1,28 +1,31 @@
 	<footer>
 		<ul class="nav-links">
 			<li>
-				<a href="/ebooks">Ebooks</a>
+				<a href="/ebooks"><?= t('nav.ebooks') ?></a>
 			</li>
 			<li>
-				<a href="/about">About</a>
+				<a href="/about"><?= t('nav.about') ?></a>
 			</li>
 		</ul>
 		<ul class="nav-links">
 			<li>
-				<a href="https://github.com/eSahitya">GitHub</a>
+				<a href="https://github.com/eSahitya"><?= t('nav.github') ?></a>
 			</li>
 			<li>
-				<a href="/feeds">Ebook Feeds</a>
+				<a href="/feeds"><?= t('nav.feeds') ?></a>
 			</li>
 			<li>
-				<a href="/about/accessibility">Accessibility</a>
+				<a href="/about/accessibility"><?= t('nav.accessibility') ?></a>
 			</li>
 			<li>
-				<a href="/settings">Settings</a>
+				<a href="/settings"><?= t('nav.settings') ?></a>
 			</li>
 		</ul>
-		<p>Content produced by or for eSahitya is dedicated to the <a href="https://en.wikipedia.org/wiki/Public_domain">public domain</a> via the <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">CC0 1.0 Universal Public Domain Dedication</a>.</p>
-		<p>Content not produced by or for eSahitya but displayed on this website may be subject to copyright.</p>
+		<p><?= I18n::Html('footer.public_domain', [
+			'public_domain' => '<a href="https://en.wikipedia.org/wiki/Public_domain">' . t('footer.public_domain_link') . '</a>',
+			'cc0' => '<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">' . t('footer.cc0_link') . '</a>',
+		]) ?></p>
+		<p><?= t('footer.third_party') ?></p>
 	</footer>
 </body>
 </html>

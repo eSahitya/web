@@ -67,5 +67,9 @@ if(SITE_STATUS == SITE_STATUS_LIVE){
 	});
 }
 
+// Loaded explicitly because it also defines the `t()` helper function, which the class autoloader can't provide.
+require_once(__DIR__ . '/I18n.php');
+
 Http::Initialize();
+I18n::Initialize();
 Session::InitializeFromCookie();

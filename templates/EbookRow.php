@@ -14,11 +14,11 @@ $seeAllUrl ??= null;
 		<header>
 			<h2 id="<?= $id ?>"><?= Formatter::EscapeHtml($title) ?></h2>
 			<? if($seeAllUrl !== null){ ?>
-				<a href="<?= $seeAllUrl ?>">See all</a>
+				<a href="<?= $seeAllUrl ?>"><?= t('row.see_all') ?></a>
 			<? } ?>
 		</header>
 		<div class="ebook-row-viewport">
-			<button type="button" class="scroll prev" aria-label="Scroll <?= Formatter::EscapeHtml($title) ?> left" hidden="hidden">‹</button>
+			<button type="button" class="scroll prev" aria-label="<?= t('row.scroll_left', ['title' => $title]) ?>" hidden="hidden">‹</button>
 			<ul class="ebook-row-track">
 				<? foreach($ebooks as $ebook){ ?>
 					<li>
@@ -36,7 +36,7 @@ $seeAllUrl ??= null;
 					</li>
 				<? } ?>
 			</ul>
-			<button type="button" class="scroll next" aria-label="Scroll <?= Formatter::EscapeHtml($title) ?> right" hidden="hidden">›</button>
+			<button type="button" class="scroll next" aria-label="<?= t('row.scroll_right', ['title' => $title]) ?>" hidden="hidden">›</button>
 		</div>
 	</section>
 <? } ?>

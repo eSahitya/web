@@ -43,10 +43,10 @@ if(!$isXslt){
 	print("<!DOCTYPE html>\n");
 }
 ?>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="<?= I18n::HtmlLang() ?>"<? if(I18n::Direction() == 'rtl'){ ?> dir="rtl"<? } ?>>
 <head prefix="twitter: https://twitter.com/ schema: http://schema.org/"><? /* The `og` RDFa prefix is part of the RDFa spec */ ?>
 	<meta charset="utf-8"/>
-	<title><? if($title !== null){ ?><?= Formatter::EscapeHtml($title) ?> - <? } ?>eSahitya: Free Hindi public-domain ebooks</title>
+	<title><? if($title !== null){ ?><?= Formatter::EscapeHtml($title) ?> - <? } ?><?= t('site.tagline') ?></title>
 	<? if($description !== null){ ?>
 		<meta content="<?= Formatter::EscapeHtml($description) ?>" name="description"/>
 	<? } ?>
@@ -60,6 +60,7 @@ if(!$isXslt){
 		<link href="/css/ereader.css?version=<?= filemtime(WEB_ROOT . '/css/ereader.css') ?>" media="screen" rel="stylesheet" type="text/css"/>
 	<? }else{ ?>
 		<link href="/css/core.css?version=<?= filemtime(WEB_ROOT . '/css/core.css') ?>" media="screen" rel="stylesheet" type="text/css"/>
+		<link href="/css/language.css?version=<?= filemtime(WEB_ROOT . '/css/language.css') ?>" media="screen" rel="stylesheet" type="text/css"/>
 		<? if($colorScheme == Enums\ColorSchemeType::Auto || $colorScheme == Enums\ColorSchemeType::Dark){ ?>
 			<link href="/css/dark.css?version=<?= filemtime(WEB_ROOT . '/css/dark.css') ?>" media="screen<? if($colorScheme == Enums\ColorSchemeType::Auto){ ?> and (prefers-color-scheme: dark)<? } ?>" rel="stylesheet" type="text/css"/>
 		<? } ?>
@@ -74,7 +75,13 @@ if(!$isXslt){
 		<link href="<?= Formatter::EscapeHtml($url) ?>?version=<?= filemtime(WEB_ROOT . $url) ?>" media="screen" rel="stylesheet" type="text/css"/>
 	<? } ?>
 	<? if($canonicalUrl !== null){ ?>
-		<link rel="canonical" href="<?= Formatter::EscapeHtml($canonicalUrl) ?>" />
+		<link rel="canonical" href="<?= Formatter::EscapeHtml(I18n::AbsoluteUrl($canonicalUrl)) ?>" />
+	<? } ?>
+	<? if(!$isErrorPage){ ?>
+		<? foreach(array_keys(I18n::LANGUAGES) as $languageCode){ ?>
+			<link rel="alternate" hreflang="<?= $languageCode ?>" href="<?= Formatter::EscapeHtml(SITE_URL . I18n::SwitchUrl($languageCode)) ?>"/>
+		<? } ?>
+		<link rel="alternate" hreflang="x-default" href="<?= Formatter::EscapeHtml(SITE_URL . I18n::SwitchUrl(I18n::DEFAULT_LANGUAGE)) ?>"/>
 	<? } ?>
 	<link href="/images/favicons/apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
 	<link href="/images/favicons/favicon-64x64.png?v=2" rel="icon" sizes="64x64" type="image/png"/>
@@ -125,19 +132,26 @@ if(!$isXslt){
 		<? } ?>
 		<a href="/">eSahitya</a>
 		<form class="header-search" action="/ebooks" method="get" role="search">
-			<input type="search" name="query" placeholder="Search ebooks" aria-label="Search ebooks"/>
-			<button type="submit" aria-label="Search" title="Search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+			<input type="search" name="query" placeholder="<?= t('search.placeholder') ?>" aria-label="<?= t('search.placeholder') ?>"/>
+			<button type="submit" aria-label="<?= t('search.submit') ?>" title="<?= t('search.submit') ?>"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
 		</form>
 		<? /* This link is hidden to regular users, and also disallowed by `robots.txt`. If a rude bot crawls this URL, `fail2ban` bans the IP for 24 hours. See `./config/fail2ban/filter.d/se.conf`. */ ?>
 		<a href="/honeypot" hidden="hidden" class="honeypot" rel="nofollow">Following this link will ban your IP for 24 hours</a>
 		<nav>
 			<ul>
 				<li>
-					<a<? if($highlight == 'about'){ ?> aria-current="page"<? } ?> href="/about">About</a>
+					<a<? if($highlight == 'about'){ ?> aria-current="page"<? } ?> href="/about"><?= t('nav.about') ?></a>
 				</li>
 				<li>
-					<a<? if($highlight == 'advanced-search'){ ?> aria-current="page"<? } ?> href="/ebooks">Advanced Search</a>
+					<a<? if($highlight == 'advanced-search'){ ?> aria-current="page"<? } ?> href="/ebooks"><?= t('nav.advanced_search') ?></a>
 				</li>
+			</ul>
+			<ul class="language-switcher" aria-label="<?= t('language.switcher') ?>">
+				<? foreach(I18n::LANGUAGES as $languageCode => $language){ ?>
+					<li>
+						<a lang="<?= $language['htmlLang'] ?>" hreflang="<?= $languageCode ?>" href="<?= Formatter::EscapeHtml(I18n::SwitchUrl($languageCode)) ?>"<? if($languageCode == I18n::$Lang){ ?> aria-current="true"<? } ?>><?= Formatter::EscapeHtml($language['name']) ?></a>
+					</li>
+				<? } ?>
 			</ul>
 		</nav>
 	</header>

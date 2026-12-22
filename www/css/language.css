@@ -1,0 +1,22 @@
+/* The language switcher in the header sits on the same row as the other nav links. */
+
+body > header nav{
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+}
+
+header nav ul.language-switcher{
+	display: flex;
+	gap: 1rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/* Language names are shown as written ("English", "हिन्दी"), not in the nav's capitals. */
+header nav ul.language-switcher a{
+	text-transform: none;
+	font-size: .85rem;
+	letter-spacing: 0;
+}
