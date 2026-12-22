@@ -246,8 +246,12 @@
 	opener.addEventListener('click', () => { bar.dataset.open = '1'; play(); });
 
 	// While the player is open, clicking a sentence starts reading from there.
+	// The start is delayed slightly so a double-click (a dictionary lookup) can cancel it.
+	let clickTimer = 0;
+	document.addEventListener('dblclick', () => clearTimeout(clickTimer));
 	document.addEventListener('click', (e) => {
-		if(!bar.dataset.open || bar.contains(e.target) || e.target.closest('a, button, select')){ return; }
+		clearTimeout(clickTimer);
+		if(e.detail > 1 || !bar.dataset.open || bar.contains(e.target) || e.target.closest('a, button, select')){ return; }
 		if(!window.getSelection().isCollapsed){ return; }
 		const pos = document.caretPositionFromPoint?.(e.clientX, e.clientY);
 		const node = pos?.offsetNode ?? document.caretRangeFromPoint?.(e.clientX, e.clientY)?.startContainer;
@@ -257,7 +261,7 @@
 		const hit = chunks.findIndex(c => {
 			try{ return c.range.comparePoint(node, offset) === 0; }catch{ return false; }
 		});
-		if(hit >= 0){ play(hit); }
+		if(hit >= 0){ clickTimer = setTimeout(() => play(hit), 300); }
 	});
 
 	window.addEventListener('pagehide', () => synth.cancel());

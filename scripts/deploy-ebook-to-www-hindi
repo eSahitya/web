@@ -378,6 +378,8 @@ do
 		# modification time to make updates reach readers.
 		readAloudCssVersion=$(stat --format=%Y "${webRoot}"/css/read-aloud.css 2>/dev/null || echo 0)
 		readAloudJsVersion=$(stat --format=%Y "${webRoot}"/scripts/read-aloud.js 2>/dev/null || echo 0)
+		dictionaryCssVersion=$(stat --format=%Y "${webRoot}"/css/dictionary.css 2>/dev/null || echo 0)
+		dictionaryJsVersion=$(stat --format=%Y "${webRoot}"/scripts/dictionary.js 2>/dev/null || echo 0)
 
 		if ${recompose}; then
 			if ${verbose}; then
@@ -402,6 +404,8 @@ do
 
 			# Add the read-aloud player (Web Speech API).
 			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"stylesheet\" href=\"/css/read-aloud.css?v=${readAloudCssVersion}\" />\n\t\t<script src=\"/scripts/read-aloud.js?v=${readAloudJsVersion}\" defer=\"defer\"></script>|" "${workDir}"/single-page.xhtml
+			# Add the dictionary lookup (double-click a word).
+			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"stylesheet\" href=\"/css/dictionary.css?v=${dictionaryCssVersion}\" />\n\t\t<script src=\"/scripts/dictionary.js?v=${dictionaryJsVersion}\" defer=\"defer\"></script>|" "${workDir}"/single-page.xhtml
 
 			if ${verbose}; then
 				echo " done."
@@ -419,6 +423,8 @@ do
 
 			# Add the read-aloud player. It hides itself on pages with nothing to read, such as the table of contents.
 			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"stylesheet\" href=\"/css/read-aloud.css?v=${readAloudCssVersion}\" />\n\t\t<script src=\"/scripts/read-aloud.js?v=${readAloudJsVersion}\" defer=\"defer\"></script>|" "${filename}"
+			# Add the dictionary lookup (double-click a word).
+			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"stylesheet\" href=\"/css/dictionary.css?v=${dictionaryCssVersion}\" />\n\t\t<script src=\"/scripts/dictionary.js?v=${dictionaryJsVersion}\" defer=\"defer\"></script>|" "${filename}"
 
 			# Add `@lang` attributes.
 			sed --in-place --regexp-extended 's/xml:lang="([^"]+?)"/xml:lang="\1" lang="\1"/g' "${filename}"

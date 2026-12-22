@@ -1,0 +1,81 @@
+#dict-popup{
+	background: #fff;
+	border: 1px solid #bbb;
+	border-radius: .5rem;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, .3);
+	box-sizing: border-box;
+	color: #222;
+	font: 1rem/1.4 sans-serif;
+	max-width: min(24rem, calc(100vw - 1rem));
+	padding: .75rem 1rem;
+	position: absolute;
+	text-indent: 0;
+	width: max-content;
+	z-index: 1001;
+}
+
+#dict-popup .dict-head{
+	align-items: baseline;
+	display: flex;
+	font-size: 1.15rem;
+	gap: .25rem;
+	margin-bottom: .4rem;
+	padding-right: 1.5rem;
+}
+
+#dict-popup .dict-from{
+	font-size: .85rem;
+	opacity: .7;
+}
+
+#dict-popup .dict-close{
+	background: none;
+	border: 0;
+	color: inherit;
+	cursor: pointer;
+	font: inherit;
+	line-height: 1;
+	padding: .25rem;
+	position: absolute;
+	right: .5rem;
+	top: .5rem;
+}
+
+#dict-popup .dict-pos{
+	font-size: .8rem;
+	font-style: italic;
+	opacity: .75;
+}
+
+#dict-popup ol{
+	margin: .15rem 0 .5rem;
+	padding-left: 1.3rem;
+}
+
+#dict-popup li{
+	margin: 0;
+	text-indent: 0;
+}
+
+#dict-popup .dict-status{
+	margin: 0;
+	text-indent: 0;
+}
+
+#dict-popup .dict-credit{
+	font-size: .75rem;
+	opacity: .7;
+}
+
+#dict-popup a{
+	color: inherit;
+	text-decoration: underline;
+}
+
+@media (prefers-color-scheme: dark){
+	#dict-popup{
+		background: #222;
+		border-color: #555;
+		color: #eee;
+	}
+}
