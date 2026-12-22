@@ -380,6 +380,7 @@ do
 		readAloudJsVersion=$(stat --format=%Y "${webRoot}"/scripts/read-aloud.js 2>/dev/null || echo 0)
 		dictionaryCssVersion=$(stat --format=%Y "${webRoot}"/css/dictionary.css 2>/dev/null || echo 0)
 		dictionaryJsVersion=$(stat --format=%Y "${webRoot}"/scripts/dictionary.js 2>/dev/null || echo 0)
+		readingProgressJsVersion=$(stat --format=%Y "${webRoot}"/scripts/reading-progress.js 2>/dev/null || echo 0)
 
 		if ${recompose}; then
 			if ${verbose}; then
@@ -406,6 +407,8 @@ do
 			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"stylesheet\" href=\"/css/read-aloud.css?v=${readAloudCssVersion}\" />\n\t\t<script src=\"/scripts/read-aloud.js?v=${readAloudJsVersion}\" defer=\"defer\"></script>|" "${workDir}"/single-page.xhtml
 			# Add the dictionary lookup (double-click a word).
 			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"stylesheet\" href=\"/css/dictionary.css?v=${dictionaryCssVersion}\" />\n\t\t<script src=\"/scripts/dictionary.js?v=${dictionaryJsVersion}\" defer=\"defer\"></script>|" "${workDir}"/single-page.xhtml
+			# Remember the reader's position.
+			sed --in-place "s|</title>|</title>\n\t\t<script src=\"/scripts/reading-progress.js?v=${readingProgressJsVersion}\" defer=\"defer\"></script>|" "${workDir}"/single-page.xhtml
 
 			if ${verbose}; then
 				echo " done."
@@ -425,6 +428,8 @@ do
 			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"stylesheet\" href=\"/css/read-aloud.css?v=${readAloudCssVersion}\" />\n\t\t<script src=\"/scripts/read-aloud.js?v=${readAloudJsVersion}\" defer=\"defer\"></script>|" "${filename}"
 			# Add the dictionary lookup (double-click a word).
 			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"stylesheet\" href=\"/css/dictionary.css?v=${dictionaryCssVersion}\" />\n\t\t<script src=\"/scripts/dictionary.js?v=${dictionaryJsVersion}\" defer=\"defer\"></script>|" "${filename}"
+			# Remember the reader's position.
+			sed --in-place "s|</title>|</title>\n\t\t<script src=\"/scripts/reading-progress.js?v=${readingProgressJsVersion}\" defer=\"defer\"></script>|" "${filename}"
 
 			# Add `@lang` attributes.
 			sed --in-place --regexp-extended 's/xml:lang="([^"]+?)"/xml:lang="\1" lang="\1"/g' "${filename}"
