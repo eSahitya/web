@@ -8,6 +8,22 @@
 
 $seeAllUrl ??= null;
 
+// The covers are in Hindi, so the caption under each one gives the English title and author. The English title is the
+// ebook's alternate title, and the English author name is the contributor's sort name, "Family, Given" flipped to "Given Family".
+$englishAuthor = function(Ebook $ebook): string{
+	$names = [];
+	foreach($ebook->Authors as $author){
+		$name = $author->SortName ?? '';
+		if(str_contains($name, ', ')){
+			[$family, $given] = explode(', ', $name, 2);
+			$name = $given . ' ' . $family;
+		}
+		$names[] = $name !== '' ? $name : $author->Name;
+	}
+
+	return implode(' and ', $names);
+};
+
 ?>
 <? if(sizeof($ebooks) > 0){ ?>
 	<section class="ebook-row" aria-labelledby="<?= $id ?>">
@@ -22,16 +38,17 @@ $seeAllUrl ??= null;
 			<ul class="ebook-row-track">
 				<? foreach($ebooks as $ebook){ ?>
 					<li>
-						<a href="<?= $ebook->Url ?>">
+						<a class="cover" href="<?= $ebook->Url ?>" tabindex="-1" aria-hidden="true">
 							<picture>
 								<? if($ebook->CoverImage2xAvifUrl !== null){ ?><source srcset="<?= $ebook->CoverImage2xAvifUrl ?> 2x, <?= $ebook->CoverImageAvifUrl ?> 1x" type="image/avif"/><? } ?>
 								<? if($ebook->CoverImage2xUrl !== null){ ?><source srcset="<?= $ebook->CoverImage2xUrl ?> 2x, <?= $ebook->CoverImageUrl ?> 1x" type="image/jpeg"/><? } ?>
 								<img src="<?= $ebook->CoverImageUrl ?>" alt="" height="335" width="224" loading="lazy"/>
 							</picture>
-							<span class="info">
-								<span class="title"><?= Formatter::EscapeHtml($ebook->Title) ?></span>
-								<? if((string)$ebook->AuthorsHtml != ''){ ?><span class="author"><?= Formatter::EscapeHtml(strip_tags((string)$ebook->AuthorsHtml)) ?></span><? } ?>
-							</span>
+						</a>
+						<? $author = $englishAuthor($ebook); ?>
+						<a class="caption" href="<?= $ebook->Url ?>">
+							<span class="title"><?= Formatter::EscapeHtml($ebook->AlternateTitle ?? $ebook->Title) ?></span>
+							<? if($author != ''){ ?><span class="author">by <?= Formatter::EscapeHtml($author) ?></span><? } ?>
 						</a>
 					</li>
 				<? } ?>
