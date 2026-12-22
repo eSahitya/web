@@ -140,10 +140,6 @@
 		return out + w.slice(a).join('');
 	};
 
-	if(typeof document === 'undefined'){
-		module.exports = { romanize, applyNuktas };
-		return;
-	}
 
 	const cache = new Map();
 	let popup = null;
@@ -183,9 +179,34 @@
 		return [...new Set(out)];
 	};
 
-	const textOf = (html) => new DOMParser().parseFromString(html, 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+	const textOf = (html) => {
+		const body = new DOMParser().parseFromString(html, 'text/html').body;
+		body.querySelectorAll('style, script').forEach(n => n.remove());
+		return body.textContent.replace(/\s+/g, ' ').trim();
+	};
 
-	const isFormOf = (entry) => entry.every(group => group.definitions.every(d => /\bform of\b/i.test(d)));
+	// A definition like "inflection of उसका (uskā): oblique ..." or "genitive singular of वह (vah); his, her, its"
+	// only points at another word. Returns the pointer and any meaning given after a semicolon.
+	const GRAMMAR = /\b(form|inflection|singular|plural|oblique|genitive|dative|ablative|accusative|vocative|nominative|participle|infinitive|perfective|imperfective|subjunctive|imperative|future|past|present|causative|passive|honorific|indirect)\b/i;
+	const formInfo = (definition) => {
+		const m = definition.match(/^([^;:]*?) of ([\u0900-\u097F]+)([^;:]*)(?:[;:](.*))?$/s);
+		if(!m || !GRAMMAR.test(m[1])){ return null; }
+		const gloss = (m[4] ?? '').replace(/\s+/g, ' ').trim();
+		return {
+			label: (m[1] + ' of ' + m[2]).replace(/\s+/g, ' ').trim(),
+			target: m[2],
+			// After a colon the text is just grammar tags; after a semicolon it's a real meaning.
+			gloss: /;/.test(definition.slice(m[1].length)) && gloss && !GRAMMAR.test(gloss.split(/[,;]/)[0]) ? gloss : '',
+		};
+	};
+
+	// Extra lines after the first are just grammar tags (e.g. "masculine plural"), so only the first definition counts.
+	const isFormOf = (entry) => entry.every(group => formInfo(group.definitions[0]) !== null || /\bform of\b/i.test(group.definitions[0]));
+
+	if(typeof document === 'undefined'){
+		module.exports = { romanize, applyNuktas, formInfo };
+		return;
+	}
 
 	// Returns the Hindi entry for a single spelling as [{pos, definitions: [text]}], or null.
 	const fetchEntry = async (word, signal) => {
@@ -199,6 +220,9 @@
 				definitions: group.definitions.map(d => textOf(d.definition)).filter(Boolean),
 			})).filter(group => group.definitions.length > 0);
 			if(entry.length === 0){ entry = null; }
+		}
+		else if(response.status === 429){
+			throw new Error('rate-limited');
 		}
 		else if(response.status !== 404){
 			throw new Error('HTTP ' + response.status);
@@ -227,6 +251,29 @@
 		return fallback;
 	};
 
+	// Follow "inflection of X" / "genitive of Y" entries back to a word with an actual meaning.
+	const followForms = async (result, signal) => {
+		const notes = [];
+		let current = result;
+		for(let hop = 0; hop < 3; hop++){
+			const info = formInfo(current.entry[0].definitions[0]);
+			if(!info || !isFormOf(current.entry)){ break; }
+			notes.push(info.label);
+			if(info.gloss){
+				current = { word: current.word, entry: [{ pos: current.entry[0].pos, definitions: [info.gloss] }] };
+				break;
+			}
+			let next = null;
+			for(const candidate of [info.target, ...nuktaVariants(info.target)]){
+				next = await fetchEntry(candidate, signal);
+				if(next){ next = { word: candidate, entry: next }; break; }
+			}
+			if(!next){ break; }
+			current = next;
+		}
+		return { word: result.word, entry: current.entry, notes };
+	};
+
 	// ---- Finding the word under the pointer --------------------------------------------------
 
 	const wordAt = (x, y) => {
@@ -243,7 +290,8 @@
 		if(typeof Intl !== 'undefined' && Intl.Segmenter){
 			for(const seg of new Intl.Segmenter('hi', { granularity: 'word' }).segment(text)){
 				const s = seg.index, e = s + seg.segment.length;
-				if(seg.isWordLike && offset >= s && offset <= e){ start = s; end = e; break; }
+				// Not `seg.isWordLike`: Firefox wrongly reports Devanagari words ending in a vowel sign (उसके, मेरे) as non-words.
+				if(/[\p{L}\p{M}]/u.test(seg.segment) && offset >= s && offset <= e){ start = s; end = e; break; }
 			}
 		}
 		else{
@@ -316,7 +364,8 @@
 		show(range, heading(word), phonetic(word), el('p', { class: 'dict-status' }, 'Looking up…'));
 
 		try{
-			const result = await lookup(word, signal);
+			let result = await lookup(word, signal);
+			if(result){ result = await followForms(result, signal); }
 			if(signal.aborted){ return; }
 
 			if(!result){
@@ -328,11 +377,11 @@
 			const groups = result.entry.slice(0, 3).map(group => el('div', { class: 'dict-group' },
 				el('div', { class: 'dict-pos' }, group.pos),
 				el('ol', {}, ...group.definitions.slice(0, 4).map(d => el('li', {}, d)))));
-			show(range, heading(result.word, result.word === word.normalize('NFC') ? null : word), phonetic(applyNuktas(word, result.word)), ...groups, credit(result.word));
+			show(range, heading(result.word, result.word === word.normalize('NFC') ? null : word), phonetic(applyNuktas(word, result.word)), ...(result.notes.length ? [el('div', { class: 'dict-note' }, result.notes.join(' → '))] : []), ...groups, credit(result.word));
 		}
 		catch(error){
 			if(signal.aborted){ return; }
-			show(range, heading(word), phonetic(word), el('p', { class: 'dict-status' }, 'Couldn’t reach the dictionary. Check your connection and try again.'));
+			show(range, heading(word), phonetic(word), el('p', { class: 'dict-status' }, error.message === 'rate-limited' ? 'The dictionary is busy right now. Try again in a minute.' : 'Couldn’t reach the dictionary. Check your connection and try again.'));
 		}
 		popup?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 	};

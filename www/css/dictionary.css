@@ -47,6 +47,12 @@
 	margin-bottom: .5rem;
 }
 
+#dict-popup .dict-note{
+	font-size: .8rem;
+	margin-bottom: .5rem;
+	opacity: .75;
+}
+
 #dict-popup .dict-pos{
 	font-size: .8rem;
 	font-style: italic;
