@@ -2885,7 +2885,10 @@ final class Ebook{
 				throw new Exceptions\PageOutOfBoundsException(realPageNumber: max(1, $totalPages));
 			}
 
-			$result = SearchDb::QueryMatch('select id from ebooks where ' . $searchWhereCondition . ' order by ' . $searchOrderBy . ' limit ? offset ? option max_matches=' . $maxMatches . ', field_weights=(Title=' . EBOOK_SEARCH_WEIGHT_TITLE . ',FullTitle=' . EBOOK_SEARCH_WEIGHT_TITLE . ',AlternateTitle=' . EBOOK_SEARCH_WEIGHT_TITLE . ',Authors=' . EBOOK_SEARCH_WEIGHT_AUTHORS . ',Collections=' . EBOOK_SEARCH_WEIGHT_COLLECTIONS . ',TocEntries=' . EBOOK_SEARCH_WEIGHT_TOC_ENTRIES . ')', $searchParams, $matchParamIndex);
+			$searchSql = 'select id from ebooks where ' . $searchWhereCondition . ' order by ' . $searchOrderBy . ' limit ? offset ? option max_matches=' . $maxMatches . ', field_weights=(Title=' . EBOOK_SEARCH_WEIGHT_TITLE . ',FullTitle=' . EBOOK_SEARCH_WEIGHT_TITLE . ',AlternateTitle=' . EBOOK_SEARCH_WEIGHT_TITLE . ',Authors=' . EBOOK_SEARCH_WEIGHT_AUTHORS . ',Collections=' . EBOOK_SEARCH_WEIGHT_COLLECTIONS . ',TocEntries=' . EBOOK_SEARCH_WEIGHT_TOC_ENTRIES . ')';
+			$fuzzySearchParams = $searchParams;
+
+			$result = SearchDb::QueryMatch($searchSql, $searchParams, $matchParamIndex);
 
 			// Try to get the total matches from built-in metadata instead of running a second resource-intensive query.
 			$ebooksCount = SearchDb::GetLastQueryTotalResultCount();
@@ -2895,6 +2898,18 @@ final class Ebook{
 				array_pop($searchParams);
 				array_pop($searchParams);
 				$ebooksCount = SearchDb::QueryMatch('select count(*) as Count from ebooks where ' . $searchWhereCondition, $searchParams, $matchParamIndex)[0]->count ?? 0;
+			}
+
+			// Nothing matched exactly, so try again allowing for typos, like `godan` for `Godaan`. Manticore's fuzzy search doesn't support the field operator that the tag filter uses.
+			if($ebooksCount == 0 && (sizeof($tags) == 0 || in_array('all', $tags))){
+				try{
+					$result = SearchDb::QueryMatch($searchSql . ', fuzzy=1', $fuzzySearchParams, $matchParamIndex);
+					$ebooksCount = SearchDb::GetLastQueryTotalResultCount() ?? sizeof($result);
+				}
+				catch(Exceptions\DatabaseQueryException | Exceptions\SearchSyntaxInvalidException){
+					// Fuzzy search needs Manticore Buddy. Without it, show no results instead of an error.
+					$result = [];
+				}
 			}
 
 			$totalPages = (int)ceil($ebooksCount / $perPage);
