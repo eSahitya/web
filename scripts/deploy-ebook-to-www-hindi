@@ -374,6 +374,11 @@ do
 		modifiedDate=$(TZ=UTC git log --date=iso-strict-local --max-count=1 --pretty=tformat:"%cd" --abbrev-commit | sed "s/+00:00/Z/")
 		sed --in-place --regexp-extended "s/<meta property=\"dcterms:modified\">.+?<\/meta>/<meta property=\"dcterms:modified\">${modifiedDate}<\/meta>/" "${workDir}/src/epub/content.opf"
 
+		# The read-aloud assets are served with a long cache lifetime, so version their URLs by
+		# modification time to make updates reach readers.
+		readAloudCssVersion=$(stat --format=%Y "${webRoot}"/css/read-aloud.css 2>/dev/null || echo 0)
+		readAloudJsVersion=$(stat --format=%Y "${webRoot}"/scripts/read-aloud.js 2>/dev/null || echo 0)
+
 		if ${recompose}; then
 			if ${verbose}; then
 				printf "Recomposing ebook ..."
@@ -395,6 +400,9 @@ do
 			# Add a canonical `<meta>` element.
 			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"canonical\" href=\"https://esahitya.org${bookUrlSedReplacement}/text/single-page\" />|" "${workDir}"/single-page.xhtml
 
+			# Add the read-aloud player (Web Speech API).
+			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"stylesheet\" href=\"/css/read-aloud.css?v=${readAloudCssVersion}\" />\n\t\t<script src=\"/scripts/read-aloud.js?v=${readAloudJsVersion}\" defer=\"defer\"></script>|" "${workDir}"/single-page.xhtml
+
 			if ${verbose}; then
 				echo " done."
 			fi
@@ -408,6 +416,9 @@ do
 
 			# Add our web stylesheet to XHTML files.
 			sed --in-place --regexp-extended 's|</title>|</title>\n\t\t<link href="/css/web.css" media="screen" rel="stylesheet" type="text/css"/>|' "${filename}"
+
+			# Add the read-aloud player. It hides itself on pages with nothing to read, such as the table of contents.
+			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"stylesheet\" href=\"/css/read-aloud.css?v=${readAloudCssVersion}\" />\n\t\t<script src=\"/scripts/read-aloud.js?v=${readAloudJsVersion}\" defer=\"defer\"></script>|" "${filename}"
 
 			# Add `@lang` attributes.
 			sed --in-place --regexp-extended 's/xml:lang="([^"]+?)"/xml:lang="\1" lang="\1"/g' "${filename}"
