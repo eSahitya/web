@@ -1159,7 +1159,8 @@ final class Ebook{
 		}
 		$ebook->WordCount = $wordCount;
 
-		$readingEase = 0;
+		// Flesch reading ease is an English-language score, so books in other languages leave it out.
+		$readingEase = null;
 		$readingEaseElement = $xml->xpath('/package/metadata/meta[@property="schema:educationalLevel"]') ?: [];
 		if(sizeof($readingEaseElement) > 0){
 			$readingEase = (float)$readingEaseElement[0];

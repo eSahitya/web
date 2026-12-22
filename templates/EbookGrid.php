@@ -61,7 +61,7 @@ $usedCollectionMemberships = [[[]]];
 					<? } ?>
 					<? if(!$ebook->IsPlaceholder()){ ?>
 						<? if($ebook->WordCount !== null){ ?>
-							<p><?= number_format($ebook->WordCount) ?> words • <?= $ebook->ReadingEase ?> reading ease</p>
+							<p><?= number_format($ebook->WordCount) ?> words<? if($ebook->ReadingEase > 0){ ?> • <?= $ebook->ReadingEase ?> reading ease<? } ?></p>
 						<? } ?>
 						<ul class="tags">
 							<? foreach($ebook->Tags as $tag){ ?>
