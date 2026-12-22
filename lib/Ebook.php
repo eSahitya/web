@@ -2424,6 +2424,11 @@ final class Ebook{
 				$searchAuthors .= $author->EbookAlternateName . ' ';
 			}
 
+			// The sort name is the romanized form of a name in another script, like `Premchand` for `प्रेमचंद`, so readers can search for it.
+			if($author->SortName !== null){
+				$searchAuthors .= $author->SortName . ' ';
+			}
+
 			$searchAuthorSortNames .= $author->SortName ?? $author->Name . ' ';
 		}
 
