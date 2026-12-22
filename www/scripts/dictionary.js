@@ -18,6 +18,133 @@
 		['े', ['ा', 'ना']], ['ी', ['ा', '', 'ना']], ['ा', ['ना']],
 	];
 
+
+	// ---- Phonetic Latin spelling -------------------------------------------------------------
+	// A readable spelling of how the word sounds (aa, ee, oo, ...), not a scholarly scheme.
+	// Hindi drops many inherent "a" vowels when spoken (कमल is "kamal"), so schwa deletion is applied.
+
+	const CONSONANTS = {
+		'क': 'k', 'ख': 'kh', 'ग': 'g', 'घ': 'gh', 'ङ': 'ng', 'च': 'ch', 'छ': 'chh', 'ज': 'j', 'झ': 'jh', 'ञ': 'ny',
+		'ट': 't', 'ठ': 'th', 'ड': 'd', 'ढ': 'dh', 'ण': 'n', 'त': 't', 'थ': 'th', 'द': 'd', 'ध': 'dh', 'न': 'n',
+		'प': 'p', 'फ': 'ph', 'ब': 'b', 'भ': 'bh', 'म': 'm', 'य': 'y', 'र': 'r', 'ल': 'l', 'ळ': 'l', 'व': 'v',
+		'श': 'sh', 'ष': 'sh', 'स': 's', 'ह': 'h',
+	};
+	const WITH_NUKTA = { 'क': 'q', 'ख': 'kh', 'ग': 'g', 'ज': 'z', 'ड': 'r', 'ढ': 'rh', 'फ': 'f' };
+	const INDEPENDENT_VOWELS = {
+		'अ': 'a', 'आ': 'aa', 'इ': 'i', 'ई': 'ee', 'उ': 'u', 'ऊ': 'oo', 'ऋ': 'ri', 'ए': 'e', 'ऐ': 'ai', 'ओ': 'o', 'औ': 'au',
+		'ऑ': 'o', 'ऍ': 'e',
+	};
+	const MATRAS = {
+		'ा': 'aa', 'ि': 'i', 'ी': 'ee', 'ु': 'u', 'ू': 'oo', 'ृ': 'ri', 'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au',
+		'ॉ': 'o', 'ॅ': 'e',
+	};
+	const VIRAMA = '\u094D';
+
+	const romanize = (input) => {
+		const chars = [...input.normalize('NFC')];
+		const n = chars.length;
+		const units = [];  // {onset, vowel, inherent, nasal}
+		let i = 0;
+
+		while(i < n){
+			const c = chars[i];
+
+			if(INDEPENDENT_VOWELS[c] !== undefined){
+				units.push({ onset: '', vowel: INDEPENDENT_VOWELS[c], inherent: false, nasal: '' });
+				i++;
+			}
+			else if(CONSONANTS[c] !== undefined){
+				let onset = '';
+				let j = i;
+				let endsWithVirama = false;
+				for(;;){
+					const ch = chars[j++];
+					let r = CONSONANTS[ch];
+					if(chars[j] === NUKTA){
+						r = WITH_NUKTA[ch] ?? r;
+						j++;
+					}
+					onset += r;
+					endsWithVirama = false;
+					if(chars[j] === VIRAMA){
+						j++;
+						endsWithVirama = true;
+						if(CONSONANTS[chars[j]] !== undefined){ continue; }
+					}
+					break;
+				}
+				onset = onset.replace(/jny$/, 'gy');
+
+				let vowel = 'a', inherent = true;
+				if(endsWithVirama){
+					vowel = ''; inherent = false;
+				}
+				else if(MATRAS[chars[j]] !== undefined){
+					vowel = MATRAS[chars[j]]; inherent = false; j++;
+				}
+				units.push({ onset, vowel, inherent, nasal: '' });
+				i = j;
+			}
+			else if(c === 'ं' || c === 'ँ' || c === 'ः'){
+				const last = units[units.length - 1];
+				if(last){ last.nasal = c === 'ः' ? 'h' : (c === 'ँ' ? 'n' : 'anusvara'); }
+				i++;
+			}
+			else if(c === NUKTA || c === VIRAMA || c === 'ऽ'){
+				i++;
+			}
+			else{
+				units.push({ onset: c, vowel: '', inherent: false, nasal: '', literal: true });
+				i++;
+			}
+		}
+
+		// Schwa deletion: drop the final inherent "a" (except after a cluster ending in y, as in सत्य),
+		// then medial ones between two vowels, working right to left (कमल, रमज़ान, समझना).
+		const count = units.length;
+		const hasVowel = (u) => u !== undefined && (u.vowel !== '' || u.literal);
+		if(count > 1){
+			const last = units[count - 1];
+			if(last.inherent && !(last.onset.length > 1 && last.onset.endsWith('y'))){
+				last.vowel = '';
+			}
+			for(let k = count - 2; k >= 1; k--){
+				const u = units[k];
+				if(u.inherent && u.vowel === 'a' && u.onset !== '' && hasVowel(units[k - 1]) && hasVowel(units[k + 1])){
+					u.vowel = '';
+				}
+			}
+		}
+
+		let out = '';
+		units.forEach((u, k) => {
+			out += u.onset + u.vowel;
+			if(u.nasal === 'h'){ out += 'h'; }
+			else if(u.nasal === 'n'){ out += 'n'; }
+			else if(u.nasal === 'anusvara'){
+				out += /^(p|b|m)/.test(units[k + 1]?.onset ?? '') ? 'm' : 'n';
+			}
+		});
+		return out;
+	};
+
+	// Carry nuktas found on a dictionary headword over to the word as written, so रमजान sounds like रमज़ान.
+	const applyNuktas = (written, found) => {
+		const w = [...written.normalize('NFC')], f = [...found.normalize('NFC')];
+		let out = '', a = 0, b = 0;
+		while(a < w.length && b < f.length){
+			if(f[b] === w[a]){ out += w[a]; a++; b++; }
+			else if(f[b] === NUKTA){ out += NUKTA; b++; }
+			else{ break; }
+		}
+		return out + w.slice(a).join('');
+	};
+
+	if(typeof document === 'undefined'){
+		module.exports = { romanize, applyNuktas };
+		return;
+	}
+
 	const cache = new Map();
 	let popup = null;
 	let controller = null;
@@ -172,6 +299,8 @@
 			close);
 	};
 
+	const phonetic = (word) => el('div', { class: 'dict-phonetic' }, romanize(word));
+
 	const credit = (word) => {
 		const link = el('a', { href: WIKI + encodeURIComponent(word) + '#Hindi', target: '_blank', rel: 'noopener' }, 'Wiktionary');
 		return el('div', { class: 'dict-credit' }, 'From ', link, ' (CC BY-SA)');
@@ -184,7 +313,7 @@
 
 		popup = el('div', { id: 'dict-popup', role: 'dialog', 'aria-label': 'Dictionary' });
 		document.body.append(popup);
-		show(range, heading(word), el('p', { class: 'dict-status' }, 'Looking up…'));
+		show(range, heading(word), phonetic(word), el('p', { class: 'dict-status' }, 'Looking up…'));
 
 		try{
 			const result = await lookup(word, signal);
@@ -192,18 +321,18 @@
 
 			if(!result){
 				const search = el('a', { href: 'https://en.wiktionary.org/w/index.php?search=' + encodeURIComponent(word), target: '_blank', rel: 'noopener' }, 'Search Wiktionary');
-				show(range, heading(word), el('p', { class: 'dict-status' }, 'No entry found. ', search));
+				show(range, heading(word), phonetic(word), el('p', { class: 'dict-status' }, 'No entry found. ', search));
 				return;
 			}
 
 			const groups = result.entry.slice(0, 3).map(group => el('div', { class: 'dict-group' },
 				el('div', { class: 'dict-pos' }, group.pos),
 				el('ol', {}, ...group.definitions.slice(0, 4).map(d => el('li', {}, d)))));
-			show(range, heading(result.word, result.word === word.normalize('NFC') ? null : word), ...groups, credit(result.word));
+			show(range, heading(result.word, result.word === word.normalize('NFC') ? null : word), phonetic(applyNuktas(word, result.word)), ...groups, credit(result.word));
 		}
 		catch(error){
 			if(signal.aborted){ return; }
-			show(range, heading(word), el('p', { class: 'dict-status' }, 'Couldn’t reach the dictionary. Check your connection and try again.'));
+			show(range, heading(word), phonetic(word), el('p', { class: 'dict-status' }, 'Couldn’t reach the dictionary. Check your connection and try again.'));
 		}
 		popup?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 	};

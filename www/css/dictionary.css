@@ -41,6 +41,12 @@
 	top: .5rem;
 }
 
+#dict-popup .dict-phonetic{
+	font-size: 1.05rem;
+	font-style: italic;
+	margin-bottom: .5rem;
+}
+
 #dict-popup .dict-pos{
 	font-size: .8rem;
 	font-style: italic;
