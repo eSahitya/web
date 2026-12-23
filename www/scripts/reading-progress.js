@@ -14,7 +14,11 @@
 		try{ return JSON.parse(localStorage.getItem(STORE)) ?? {}; }catch{ return {}; }
 	};
 
-	const pathMatch = location.pathname.match(/^(\/ebooks\/.+?)\/text\//);
+	// Pages may be served under a language prefix, like `/hi/ebooks/...`. Positions are stored without it, so they carry across languages.
+	const LANG_PREFIX = /^\/(en|hi)(?=\/)/;
+	const langPrefix = location.pathname.match(LANG_PREFIX)?.[0] ?? '';
+	const path = location.pathname.replace(LANG_PREFIX, '');
+	const pathMatch = path.match(/^(\/ebooks\/.+?)\/text\//);
 
 	// ---- Book page ---------------------------------------------------------------------------
 
@@ -22,13 +26,13 @@
 		const link = document.querySelector('a.read-online');
 		if(!link){ return; }
 		const textUrl = link.getAttribute('href');
-		const bookUrl = textUrl.replace(/\/text$/, '');
+		const bookUrl = textUrl.replace(LANG_PREFIX, '').replace(/\/text$/, '');
 
 		const update = () => {
 			const url = load()[bookUrl]?.url;
 			// Only ever link within this book, whatever is in storage.
 			const isValid = typeof url === 'string' && url.startsWith(bookUrl + '/text/');
-			link.setAttribute('href', isValid ? url + RESUME : textUrl);
+			link.setAttribute('href', isValid ? langPrefix + url + RESUME : textUrl);
 		};
 
 		update();
@@ -116,7 +120,7 @@
 		const position = currentPosition();
 		if(position === null){ return; }
 		const all = load();
-		all[bookUrl] = { url: location.pathname, ...position, updatedAt: new Date().toISOString() };
+		all[bookUrl] = { url: path, ...position, updatedAt: new Date().toISOString() };
 		try{ localStorage.setItem(STORE, JSON.stringify(all)); }catch{}
 	};
 
