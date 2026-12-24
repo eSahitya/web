@@ -382,6 +382,7 @@ do
 		# modification time to make updates reach readers.
 		readAloudCssVersion=$(stat --format=%Y "${webRoot}"/css/read-aloud.css 2>/dev/null || echo 0)
 		readAloudJsVersion=$(stat --format=%Y "${webRoot}"/scripts/read-aloud.js 2>/dev/null || echo 0)
+		narrationJsVersion=$(stat --format=%Y "${webRoot}"/scripts/narration.js 2>/dev/null || echo 0)
 		dictionaryCssVersion=$(stat --format=%Y "${webRoot}"/css/dictionary.css 2>/dev/null || echo 0)
 		dictionaryJsVersion=$(stat --format=%Y "${webRoot}"/scripts/dictionary.js 2>/dev/null || echo 0)
 		readingProgressJsVersion=$(stat --format=%Y "${webRoot}"/scripts/reading-progress.js 2>/dev/null || echo 0)
@@ -407,8 +408,8 @@ do
 			# Add a canonical `<meta>` element.
 			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"canonical\" href=\"https://esahitya.org${bookUrlSedReplacement}/text/single-page\" />|" "${workDir}"/single-page.xhtml
 
-			# Add the read-aloud player (Web Speech API).
-			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"stylesheet\" href=\"/css/read-aloud.css?v=${readAloudCssVersion}\" />\n\t\t<script src=\"/scripts/read-aloud.js?v=${readAloudJsVersion}\" defer=\"defer\"></script>|" "${workDir}"/single-page.xhtml
+			# Add the read-aloud player: the narration engine, then the reading bar.
+			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"stylesheet\" href=\"/css/read-aloud.css?v=${readAloudCssVersion}\" />\n\t\t<script src=\"/scripts/narration.js?v=${narrationJsVersion}\" defer=\"defer\"></script>\n\t\t<script src=\"/scripts/read-aloud.js?v=${readAloudJsVersion}\" defer=\"defer\"></script>|" "${workDir}"/single-page.xhtml
 			# Add the dictionary lookup (double-click a word).
 			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"stylesheet\" href=\"/css/dictionary.css?v=${dictionaryCssVersion}\" />\n\t\t<script src=\"/scripts/dictionary.js?v=${dictionaryJsVersion}\" defer=\"defer\"></script>|" "${workDir}"/single-page.xhtml
 			# Remember the reader's position.
@@ -429,7 +430,7 @@ do
 			sed --in-place --regexp-extended 's|</title>|</title>\n\t\t<link href="/css/web.css" media="screen" rel="stylesheet" type="text/css"/>|' "${filename}"
 
 			# Add the read-aloud player. It hides itself on pages with nothing to read, such as the table of contents.
-			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"stylesheet\" href=\"/css/read-aloud.css?v=${readAloudCssVersion}\" />\n\t\t<script src=\"/scripts/read-aloud.js?v=${readAloudJsVersion}\" defer=\"defer\"></script>|" "${filename}"
+			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"stylesheet\" href=\"/css/read-aloud.css?v=${readAloudCssVersion}\" />\n\t\t<script src=\"/scripts/narration.js?v=${narrationJsVersion}\" defer=\"defer\"></script>\n\t\t<script src=\"/scripts/read-aloud.js?v=${readAloudJsVersion}\" defer=\"defer\"></script>|" "${filename}"
 			# Add the dictionary lookup (double-click a word).
 			sed --in-place "s|</title>|</title>\n\t\t<link rel=\"stylesheet\" href=\"/css/dictionary.css?v=${dictionaryCssVersion}\" />\n\t\t<script src=\"/scripts/dictionary.js?v=${dictionaryJsVersion}\" defer=\"defer\"></script>|" "${filename}"
 			# Remember the reader's position.
