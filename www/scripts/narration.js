@@ -134,7 +134,8 @@ window.EsahityaNarration = (() => {
 	// ---- The engine ----------------------------------------------------------------------------
 
 	class Narrator extends EventTarget{
-		constructor({ root, browserVoice = true, title = document.title, artwork = [] }){
+		// `metadata`: what phones show on the lock screen ({ title, artist, album, artwork }); a player may change it later.
+		constructor({ root, browserVoice = true, metadata = {} }){
 			super();
 			this.units = buildUnits(root);
 			this.index = 0;          // unit currently being (or next to be) read
@@ -144,7 +145,7 @@ window.EsahityaNarration = (() => {
 			this.prefs = prefs;
 			this.browserVoice = browserVoice && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 			this.voices = [];
-			this.metadata = { title, artist: 'eSahitya', artwork };
+			this.metadata = { title: document.title, artist: 'eSahitya', ...metadata };
 
 			this._token = 0;         // invalidates callbacks from cancelled playback
 			this._utterance = null;  // keep a reference so Chrome doesn't garbage-collect it
@@ -165,6 +166,10 @@ window.EsahityaNarration = (() => {
 				navigator.mediaSession.setActionHandler('pause', () => this.pause());
 				navigator.mediaSession.setActionHandler('nexttrack', () => this.skip(1));
 				navigator.mediaSession.setActionHandler('previoustrack', () => this.skip(-1));
+				try{
+					navigator.mediaSession.setActionHandler('seekbackward', (e) => this.seekBy(-(e.seekOffset || 15)));
+					navigator.mediaSession.setActionHandler('seekforward', (e) => this.seekBy(e.seekOffset || 15));
+				}catch{} // older browsers don't know these actions
 			}
 		}
 
@@ -213,6 +218,47 @@ window.EsahityaNarration = (() => {
 				this.mode = 'speech';
 				this._emit('position', { index: this.index });
 			}
+		}
+
+		// Move to unit `i`: keep playing if playing, otherwise just move there.
+		goTo(i){
+			i = Math.min(Math.max(i, 0), this.units.length - 1);
+			if(this.state === 'playing'){
+				this.play(i);
+				return;
+			}
+			this._token++;
+			this._silence();
+			this.index = i;
+			this.mode = 'speech'; // so the next play starts at this unit instead of resuming the old clip
+			this._emit('position', { index: i });
+		}
+
+		// Seek within the current clip by `seconds`. Past either end of the clip, move to the neighbouring paragraph.
+		seekBy(seconds){
+			const audio = this._audio;
+			const unit = this.units[this.index];
+			if(!unit){ return; }
+			if(this.mode !== 'clip' || !Number.isFinite(audio.duration)){
+				this.skip(Math.sign(seconds));
+				return;
+			}
+			const t = audio.currentTime + seconds;
+			if(t < 0){
+				this.goTo(unit.first > 0 ? this.units[unit.first - 1].first : 0);
+			}
+			else if(t >= audio.duration){
+				if(unit.last + 1 < this.units.length){ this.goTo(unit.last + 1); }
+			}
+			else{
+				audio.currentTime = t;
+			}
+		}
+
+		// How far through the current paragraph's clip playback is, from 0 to 1 (0 when no clip is loaded).
+		clipFraction(){
+			const audio = this._audio;
+			return this.mode === 'clip' && Number.isFinite(audio.duration) && audio.duration > 0 ? audio.currentTime / audio.duration : 0;
 		}
 
 		setRate(rate){

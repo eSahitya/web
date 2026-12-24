@@ -61,7 +61,7 @@ try{
 catch(Exceptions\EbookNotFoundException){
 	Template::ExitWithCode(Enums\HttpCode::NotFound);
 }
-?><?= Template::Header(title: strip_tags($ebook->TitleWithCreditsHtml) . ' - Free ebook download', ogType: 'book', coverUrl: $ebook->DistCoverUrl, highlight: 'ebooks', description: 'Free epub ebook download of the eSahitya edition of ' . $ebook->Title . ': ' . $ebook->Abstract, canonicalUrl: SITE_URL . $ebook->Url) ?>
+?><?= Template::Header(title: strip_tags($ebook->TitleWithCreditsHtml) . ' - Free ebook download', ogType: 'book', coverUrl: $ebook->DistCoverUrl, highlight: 'ebooks', description: 'Free epub ebook download of the eSahitya edition of ' . $ebook->Title . ': ' . $ebook->Abstract, canonicalUrl: SITE_URL . $ebook->Url, css: ['/css/player.css']) ?>
 <main>
 	<article class="ebook" typeof="schema:Book" about="<?= $ebook->Url ?>">
 		<meta property="schema:abstract" content="<?= Formatter::EscapeHtml($ebook->Abstract) ?>"/>
@@ -141,6 +141,10 @@ catch(Exceptions\EbookNotFoundException){
 						<a class="button read-online" href="<?= $ebook->TextUrl ?>"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>Read/Listen Online</a>
 						<? /* Points the link above at the reader's last position, if this browser has one. */ ?>
 						<script src="/scripts/reading-progress.js?v=<?= filemtime(WEB_ROOT . '/scripts/reading-progress.js') ?>" defer="defer"></script>
+						<? /* The listen player. The button stays hidden unless the player finds narration for this book. */ ?>
+						<a class="button listen-online" href="#listen" role="button" hidden="hidden" data-book="<?= Formatter::EscapeHtml($ebook->Url) ?>" data-transcript="<?= Formatter::EscapeHtml(I18n::Url($ebook->TextUrl . '/single-page')) ?>" data-title="<?= Formatter::EscapeHtml($ebook->Title) ?>" data-author="<?= Formatter::EscapeHtml($ebook->AuthorsString) ?>"<? if($ebook->DistCoverUrl !== null){ ?> data-cover="<?= Formatter::EscapeHtml($ebook->DistCoverUrl) ?>"<? } ?>><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>Listen</a>
+						<script src="/scripts/narration.js?v=<?= filemtime(WEB_ROOT . '/scripts/narration.js') ?>" defer="defer"></script>
+						<script src="/scripts/player.js?v=<?= filemtime(WEB_ROOT . '/scripts/player.js') ?>" defer="defer"></script>
 					<? } ?>
 					<? if($ebook->HasDownloads){ ?>
 						<? /* The download buttons carry the schema.org work-example metadata, so they share one element. */ ?>

@@ -1,0 +1,367 @@
+/* The listen player (scripts/player.js): full screen on phones, a panel on the right on wider screens. */
+
+/* `.book-links a.button` sets `display`, which would otherwise override `hidden`. */
+article.ebook .book-links a.listen-online[hidden]{
+	display: none;
+}
+
+/* The sentence being read, in the transcript: bright against the dimmed text around it, like song lyrics. */
+::highlight(listen){
+	background-color: rgba(255, 255, 255, .14);
+	color: #fff;
+}
+
+#player{
+	background: var(--chrome);
+	box-sizing: border-box;
+	color: #fff;
+	display: flex;
+	flex-direction: column;
+	gap: .75rem;
+	inset: 0;
+	padding: max(.75rem, env(safe-area-inset-top)) 1.25rem max(1rem, env(safe-area-inset-bottom));
+	position: fixed;
+	text-align: start;
+	z-index: 1000;
+}
+
+#player[hidden],
+#player.is-minimized,
+#player-mini[hidden]{
+	display: none;
+}
+
+#player button,
+#player-mini button{
+	align-items: center;
+	background: none;
+	border: 0;
+	border-radius: 50%;
+	box-shadow: none;
+	color: inherit;
+	cursor: pointer;
+	display: inline-flex;
+	justify-content: center;
+	margin: 0;
+	min-height: 0;
+	padding: .45rem;
+	width: auto;
+}
+
+#player button:hover,
+#player button:focus-visible,
+#player-mini button:hover,
+#player-mini button:focus-visible{
+	background: rgba(255, 255, 255, .12);
+}
+
+#player button:disabled{
+	cursor: default;
+	opacity: .35;
+}
+
+.player-icon,
+.player-icon svg{
+	display: block;
+}
+
+.player-top{
+	align-items: center;
+	display: flex;
+	justify-content: space-between;
+}
+
+.player-label{
+	font-size: .75rem;
+	font-weight: 600;
+	letter-spacing: .08em;
+	opacity: .7;
+	text-transform: uppercase;
+}
+
+.player-art{
+	align-items: center;
+	display: flex;
+	flex: 1 1 auto;
+	justify-content: center;
+	min-height: 0;
+}
+
+.player-art img{
+	border-radius: .5rem;
+	box-shadow: 0 .75rem 2rem rgba(0, 0, 0, .45);
+	max-height: 100%;
+	max-width: 100%;
+	object-fit: contain;
+}
+
+.player-transcript{
+	display: none;
+	flex: 1 1 auto;
+	-webkit-mask-image: linear-gradient(transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+	mask-image: linear-gradient(transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 1.5rem .25rem;
+}
+
+#player[data-view="text"] .player-art{
+	display: none;
+}
+
+#player[data-view="text"] .player-transcript{
+	display: block;
+}
+
+.player-text{
+	color: rgba(255, 255, 255, .6);
+	cursor: pointer;
+	font-size: 1.15rem;
+	font-weight: 600;
+	line-height: 1.75;
+}
+
+.player-text section,
+.player-text article{
+	margin: 0;
+	padding: 0;
+}
+
+.player-text h1,
+.player-text h2,
+.player-text h3,
+.player-text h4,
+.player-text h5,
+.player-text h6{
+	color: inherit;
+	font-size: 1.35rem;
+	margin: 0 0 1rem;
+	text-align: start;
+}
+
+.player-text p{
+	margin: 0 0 1rem;
+	text-align: start;
+	text-indent: 0;
+}
+
+.player-text img,
+.player-text figure{
+	display: none;
+}
+
+.player-meta p{
+	margin: 0;
+}
+
+.player-title{
+	font-size: 1.35rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.player-sub{
+	opacity: .75;
+}
+
+.player-progress input[type="range"]{
+	accent-color: #fff;
+	margin: 0;
+	width: 100%;
+}
+
+.player-times{
+	display: flex;
+	font-size: .8rem;
+	font-variant-numeric: tabular-nums;
+	justify-content: space-between;
+	opacity: .75;
+}
+
+.player-controls{
+	align-items: center;
+	display: flex;
+	justify-content: space-between;
+}
+
+.player-controls .player-icon svg{
+	height: 28px;
+	width: 28px;
+}
+
+#player .player-controls .player-play{
+	background: #fff;
+	color: var(--chrome);
+	height: 3.75rem;
+	width: 3.75rem;
+}
+
+#player .player-controls .player-play:hover,
+#player .player-controls .player-play:focus-visible{
+	background: rgba(255, 255, 255, .85);
+}
+
+.player-extras{
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5rem;
+}
+
+#player select{
+	appearance: auto;
+	background: rgba(255, 255, 255, .1);
+	border: 1px solid rgba(255, 255, 255, .2);
+	border-radius: .4rem;
+	color: #fff;
+	font: inherit;
+	font-size: .85rem;
+	height: auto;
+	margin: 0;
+	max-width: 12rem;
+	min-height: 0;
+	padding: .3rem .4rem;
+	width: auto;
+}
+
+#player select option{
+	background: var(--chrome);
+	color: #fff;
+}
+
+#player .player-text-toggle{
+	border: 1px solid rgba(255, 255, 255, .2);
+	border-radius: .4rem;
+	font: inherit;
+	font-size: .85rem;
+	gap: .35rem;
+	margin-inline-start: auto;
+	padding: .3rem .6rem;
+}
+
+#player .player-text-toggle .player-icon svg{
+	height: 18px;
+	width: 18px;
+}
+
+#player .player-text-toggle[aria-pressed="true"]{
+	background: #fff;
+	color: var(--chrome);
+}
+
+.player-note{
+	background: rgba(255, 255, 255, .1);
+	border-radius: .4rem;
+	font-size: .85rem;
+	margin: 0;
+	padding: .5rem .75rem;
+}
+
+.player-note:empty{
+	display: none;
+}
+
+/* Minimized: a bar at the bottom of the screen. */
+#player-mini{
+	align-items: center;
+	background: var(--chrome);
+	border-radius: .6rem;
+	bottom: max(.5rem, env(safe-area-inset-bottom));
+	box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .4);
+	color: #fff;
+	cursor: pointer;
+	display: flex;
+	gap: .75rem;
+	left: .5rem;
+	padding: .4rem .5rem;
+	position: fixed;
+	right: .5rem;
+	text-align: start;
+	z-index: 1000;
+}
+
+#player-mini img{
+	border-radius: .3rem;
+	height: 2.75rem;
+	object-fit: cover;
+	width: 2.75rem;
+}
+
+.player-mini-text{
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.player-mini-title,
+.player-mini-sub{
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.player-mini-title{
+	font-weight: 700;
+}
+
+.player-mini-sub{
+	font-size: .8rem;
+	opacity: .75;
+}
+
+/* Leave room at the bottom of the page for the minimized bar. */
+body.player-mini-open{
+	padding-bottom: 5rem;
+}
+
+/* Phones: the player covers the page, so the page shouldn't scroll behind it. */
+body.player-open{
+	overflow: hidden;
+}
+
+/* Wider screens: a panel on the right, beside the page, with the transcript always showing below the controls. */
+@media (min-width: 64rem){
+	#player{
+		border-inline-start: 1px solid rgba(255, 255, 255, .12);
+		box-shadow: -.5rem 0 2rem rgba(0, 0, 0, .25);
+		inset: 0 0 0 auto;
+		padding: 1rem 1.25rem;
+		width: 24rem;
+	}
+
+	#player .player-art,
+	#player[data-view="text"] .player-art{
+		display: flex;
+		flex: none;
+		height: 22vh;
+	}
+
+	#player .player-transcript,
+	#player[data-view="text"] .player-transcript{
+		display: block;
+		order: 10;
+		padding-top: .5rem;
+	}
+
+	#player .player-text-toggle{
+		display: none;
+	}
+
+	.player-text{
+		font-size: 1.05rem;
+	}
+
+	body.player-open{
+		overflow: visible;
+		padding-inline-end: 24rem;
+	}
+
+	#player-mini{
+		bottom: 1rem;
+		left: auto;
+		right: 1rem;
+		width: 22rem;
+	}
+}
