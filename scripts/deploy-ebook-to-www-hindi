@@ -356,6 +356,10 @@ do
 			mv "${builtFile}" "${workDir}/downloads/$(basename "${builtFile}" | sed --regexp-extended 's/^https__esahitya-org_ebooks_//')"
 		done
 
+		# Stamp each heading and paragraph with the hash of its text (`data-tts`), so the read-aloud player can find its narrated clip.
+		# This comes after the build so the epub downloads stay clean, and before the single-page file is put together from these pages.
+		find "${workDir}"/src/epub/text -type f -name "*.xhtml" -exec python3 "${scriptsDir}"/lib/tts.py stamp {} + || true
+
 		# Build distributable covers.
 		rsvg-convert --width 1400 --keep-aspect-ratio --output "${workDir}/downloads/cover.png" "${workDir}/src/epub/images/cover.svg"
 		convert -sampling-factor 4:2:0 -strip -quality 80 -colorspace sRGB "${workDir}/downloads/cover.png" "${workDir}/downloads/cover.jpg"

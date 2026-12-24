@@ -1,5 +1,8 @@
-// Read-aloud for esahitya single-page books, using the browser's Web Speech API.
-// Sentences are highlighted via the CSS Custom Highlight API, so the book DOM is never modified.
+// Read-aloud for esahitya book pages.
+// A paragraph with a narrated clip (`/audio/<narrator>/<data-tts hash>.mp3`) plays that clip; anything without one is
+// read sentence by sentence with the browser's Web Speech API. A missing clip is just a 404, so clips can be added on the
+// server at any time without touching the pages.
+// Highlighting uses the CSS Custom Highlight API, so the book DOM is never modified.
 (() => {
 	'use strict';
 
@@ -7,21 +10,26 @@
 		return;
 	}
 
+	const NARRATOR_URL = '/audio/v1/';
+	const NARRATOR = 'narrator'; // the voice menu's value for the narrated clips
 	const SKIP_SECTIONS = 'colophon, imprint, copyright-page, titlepage, halftitlepage, endnotes';
 	const MAX_CHUNK = 220;
 	const STORE = 'esahitya-read-aloud';
 	const synth = window.speechSynthesis;
 	const hasHighlights = typeof Highlight !== 'undefined' && 'highlights' in CSS;
 
-	let chunks = [];     // [{text, range}]
+	let chunks = [];     // [{text, range, hash, first, last}]: a sentence, and the first and last chunk of its paragraph
 	let index = 0;       // chunk currently being (or next to be) read
 	let state = 'idle';  // idle | playing | paused
 	let token = 0;       // invalidates callbacks from cancelled utterances
 	let current = null;  // keep a reference so Chrome doesn't garbage-collect the utterance
 	let voices = [];
+	let mode = 'speech'; // speech | clip: how the current chunk is being read
+	let narratorFound = false;
 
 	const saved = (() => { try{ return JSON.parse(localStorage.getItem(STORE)) ?? {}; }catch{ return {}; } })();
-	const prefs = { rate: saved.rate ?? 1, voice: saved.voice ?? '' };
+	// `narrator`: prefer narrated clips where they exist. `voice`: the browser voice for everything else.
+	const prefs = { rate: saved.rate ?? 1, voice: saved.voice ?? '', narrator: saved.narrator ?? true };
 	const savePrefs = () => { try{ localStorage.setItem(STORE, JSON.stringify(prefs)); }catch{} };
 
 	// ---- Text extraction -------------------------------------------------------------------
@@ -91,6 +99,8 @@
 				return null;
 			};
 
+			const hash = block.getAttribute('data-tts');
+			const first = result.length;
 			for(const [s, e] of splitOffsets(text)){
 				const spoken = text.slice(s, e).replace(/\s+/g, ' ').trim();
 				if(!/[\p{L}\p{N}]/u.test(spoken)){
@@ -103,10 +113,67 @@
 				const range = document.createRange();
 				range.setStart(...a);
 				range.setEnd(...b);
-				result.push({ text: spoken, range });
+				result.push({ text: spoken, range, hash, first });
+			}
+			for(let i = first; i < result.length; i++){
+				result[i].last = result.length - 1;
 			}
 		}
 		return result;
+	};
+
+	// ---- Playback --------------------------------------------------------------------------
+
+	// ---- Narrated clips --------------------------------------------------------------------
+
+	const audio = new Audio();
+	const preloader = new Audio();
+	preloader.preload = 'auto';
+	const clips = new Map(); // hash -> Promise<boolean>: does the server have a clip for it?
+
+	const clipUrl = (hash) => NARRATOR_URL + hash + '.mp3';
+
+	// A clip has no timing data, so estimate where each sentence starts from its share of the paragraph's
+	// characters, plus a short pause for each sentence end. Narration speed is even enough that this
+	// keeps the highlight on the right sentence most of the time.
+	const PAUSE_CHARS = 5;
+	const sentenceTimes = (chunk, duration) => {
+		const weights = [];
+		for(let i = chunk.first; i <= chunk.last; i++){ weights.push(chunks[i].text.length + PAUSE_CHARS); }
+		const total = weights.reduce((a, b) => a + b, 0);
+		const starts = [];
+		let acc = 0;
+		for(const w of weights){ starts.push(acc / total * duration); acc += w; }
+		return starts; // starts[k]: when sentence chunk.first + k begins, in seconds
+	};
+
+	const hasClip = (hash) => {
+		if(!hash){ return Promise.resolve(false); }
+		if(!clips.has(hash)){
+			clips.set(hash, fetch(clipUrl(hash), { method: 'HEAD' }).then(r => r.ok, () => false));
+		}
+		return clips.get(hash);
+	};
+
+	// While one paragraph plays, find out about the next two, and start loading the next clip.
+	const lookAhead = (from) => {
+		if(!prefs.narrator){ return; }
+		let i = from;
+		for(let n = 0; n < 2 && i < chunks.length; n++, i = chunks[i].last + 1){
+			const hash = chunks[i].hash;
+			const next = n === 0;
+			hasClip(hash).then(ok => {
+				if(ok && next && !preloader.src.endsWith(clipUrl(hash))){
+					preloader.src = clipUrl(hash);
+				}
+			});
+		}
+	};
+
+	const setMediaSession = () => {
+		if(!('mediaSession' in navigator)){ return; }
+		navigator.mediaSession.metadata = new MediaMetadata({ title: document.title, artist: 'eSahitya' });
+		navigator.mediaSession.playbackState = state === 'playing' ? 'playing' : 'paused';
 	};
 
 	// ---- Playback --------------------------------------------------------------------------
@@ -130,15 +197,64 @@
 		}
 	};
 
-	const speakCurrent = () => {
-		const my = ++token;
+	const silence = () => {
 		synth.cancel();
+		audio.pause();
+	};
 
-		if(index >= chunks.length){
-			stop();
-			return;
+	// Play the current paragraph's clip, from the current sentence. `resume` continues a paused clip instead.
+	const playClip = (my, resume) => {
+		const chunk = chunks[index];
+		const from = index;
+		index = chunk.first;
+		mode = 'clip';
+		const url = clipUrl(chunk.hash);
+		if(!resume || !audio.src.endsWith(url)){
+			audio.src = url;
+			if(from > chunk.first){
+				audio.addEventListener('loadedmetadata', () => {
+					if(my === token){ audio.currentTime = sentenceTimes(chunk, audio.duration)[from - chunk.first]; }
+				}, { once: true });
+			}
 		}
+		audio.playbackRate = prefs.rate;
+		let lit = -1;
+		const follow = () => {
+			if(my !== token || !Number.isFinite(audio.duration)){ return; }
+			const starts = sentenceTimes(chunk, audio.duration);
+			let k = 0;
+			while(k + 1 < starts.length && starts[k + 1] <= audio.currentTime){ k++; }
+			if(chunk.first + k !== lit){
+				lit = chunk.first + k;
+				highlight(lit);
+				scrollInto(lit);
+			}
+		};
+		audio.ontimeupdate = follow;
+		audio.onended = () => {
+			if(my !== token || state !== 'playing'){ return; }
+			index = chunk.last + 1;
+			speakCurrent();
+		};
+		audio.onerror = () => {
+			if(my !== token){ return; }
+			// The clip went missing or won't decode: read this paragraph with the browser voice instead.
+			clips.set(chunk.hash, Promise.resolve(false));
+			speakCurrent();
+		};
+		note.textContent = '';
+		if(resume){ follow(); }
+		else{ highlight(from); scrollInto(from); }
+		setMediaSession();
+		audio.play().catch(e => {
+			if(my !== token){ return; }
+			if(e.name === 'NotAllowedError'){ pause(); } // autoplay blocked, e.g. a media key on a cold page
+		});
+		lookAhead(chunk.last + 1);
+	};
 
+	const speakSentence = (my) => {
+		mode = 'speech';
 		const u = new SpeechSynthesisUtterance(chunks[index].text);
 		const voice = pickVoice();
 		u.lang = voice?.lang ?? 'hi-IN';
@@ -158,38 +274,77 @@
 		highlight(index);
 		scrollInto(index);
 		synth.speak(u);
+		if(index === chunks[index].first){ lookAhead(chunks[index].last + 1); }
+	};
+
+	const speakCurrent = async (resume = false) => {
+		const my = ++token;
+		silence();
+
+		if(index >= chunks.length){
+			stop();
+			return;
+		}
+
+		const chunk = chunks[index];
+		const narrated = prefs.narrator && await hasClip(chunk.hash);
+		if(my !== token){ return; }
+		if(narrated){
+			playClip(my, resume);
+			return;
+		}
+		if(prefs.narrator && chunk.hash && narratorFound){
+			note.textContent = 'No narration for this part yet, so your device\'s voice is reading it.';
+		}
+		speakSentence(my);
 	};
 
 	const play = (from) => {
 		if(chunks.length === 0){ chunks = buildChunks(); }
+		const resume = typeof from !== 'number' && mode === 'clip';
 		if(typeof from === 'number'){ index = from; }
 		state = 'playing';
 		render();
-		speakCurrent();
+		speakCurrent(resume);
 	};
 
 	// Pause is implemented as cancel-and-resume-from-sentence: synth.pause() is unreliable on Android.
+	// A clip simply pauses, and carries on from the same spot.
 	const pause = () => {
 		state = 'paused';
 		token++;
-		synth.cancel();
+		silence();
 		render();
+		setMediaSession();
 	};
 
 	const stop = () => {
 		state = 'idle';
 		token++;
-		synth.cancel();
+		silence();
 		index = 0;
+		mode = 'speech';
 		if(hasHighlights){ CSS.highlights.delete('read-aloud'); }
 		render();
+		setMediaSession();
 	};
 
+	// Sentence by sentence for the browser voice; paragraph by paragraph for clips.
+	// Going back early in a clip goes to the previous paragraph; later on, it restarts this one.
 	const skip = (delta) => {
 		if(chunks.length === 0){ chunks = buildChunks(); }
-		index = Math.min(Math.max(index + delta, 0), chunks.length - 1);
+		const chunk = chunks[index];
+		if(mode === 'clip' && chunk){
+			if(delta > 0){ index = chunk.last + 1; }
+			else if(audio.currentTime > 3){ index = chunk.first; }
+			else{ index = chunk.first > 0 ? chunks[chunk.first - 1].first : 0; }
+			index = Math.min(index, chunks.length - 1);
+		}
+		else{
+			index = Math.min(Math.max(index + delta, 0), chunks.length - 1);
+		}
 		if(state === 'playing'){ speakCurrent(); }
-		else{ highlight(index); scrollInto(index); }
+		else{ mode = 'speech'; highlight(index); scrollInto(index); }
 	};
 
 	// ---- UI --------------------------------------------------------------------------------
@@ -203,8 +358,8 @@
 
 	const bar = el('div', { id: 'read-aloud', role: 'region', 'aria-label': 'Read aloud', hidden: 'hidden' });
 	const btnPlay = el('button', { type: 'button', 'aria-label': 'Play' }, '▶');
-	const btnPrev = el('button', { type: 'button', 'aria-label': 'Previous sentence' }, '⏮');
-	const btnNext = el('button', { type: 'button', 'aria-label': 'Next sentence' }, '⏭');
+	const btnPrev = el('button', { type: 'button', 'aria-label': 'Back' }, '⏮');
+	const btnNext = el('button', { type: 'button', 'aria-label': 'Forward' }, '⏭');
 	const btnStop = el('button', { type: 'button', 'aria-label': 'Stop and close' }, '✕');
 	const rateSel = el('select', { 'aria-label': 'Speed' },
 		...[0.7, 0.85, 1, 1.15, 1.3, 1.5].map(r => el('option', { value: String(r) }, r + '×')));
@@ -225,10 +380,15 @@
 		voices = synth.getVoices();
 		const hindi = voices.filter(v => v.lang.toLowerCase().replace('_', '-').startsWith('hi'));
 		const list = hindi.length ? hindi : voices;
-		voiceSel.replaceChildren(...list.map(v => el('option', { value: v.voiceURI }, v.name + ' (' + v.lang + ')')));
+		const options = list.map(v => el('option', { value: v.voiceURI }, v.name + ' (' + v.lang + ')'));
+		if(narratorFound){
+			options.unshift(el('option', { value: NARRATOR }, 'eSahitya narrator'));
+		}
+		voiceSel.replaceChildren(...options);
 		const chosen = pickVoice();
-		if(chosen && list.includes(chosen)){ voiceSel.value = chosen.voiceURI; }
-		note.textContent = hindi.length || voices.length === 0 ? '' : 'No Hindi voice installed on this device; install one in your system settings for best results.';
+		if(narratorFound && prefs.narrator){ voiceSel.value = NARRATOR; }
+		else if(chosen && list.includes(chosen)){ voiceSel.value = chosen.voiceURI; }
+		note.textContent = hindi.length || voices.length === 0 || narratorFound ? '' : 'No Hindi voice installed on this device; install one in your system settings for best results.';
 	};
 
 	btnPlay.addEventListener('click', () => state === 'playing' ? pause() : play());
@@ -237,10 +397,14 @@
 	btnStop.addEventListener('click', () => { delete bar.dataset.open; stop(); });
 	rateSel.addEventListener('change', () => {
 		prefs.rate = Number(rateSel.value); savePrefs();
-		if(state === 'playing'){ speakCurrent(); }
+		if(mode === 'clip'){ audio.playbackRate = prefs.rate; }
+		else if(state === 'playing'){ speakCurrent(); }
 	});
 	voiceSel.addEventListener('change', () => {
-		prefs.voice = voiceSel.value; savePrefs();
+		prefs.narrator = voiceSel.value === NARRATOR;
+		if(!prefs.narrator){ prefs.voice = voiceSel.value; }
+		savePrefs();
+		note.textContent = '';
 		if(state === 'playing'){ speakCurrent(); }
 	});
 	opener.addEventListener('click', () => { bar.dataset.open = '1'; play(); });
@@ -264,7 +428,15 @@
 		if(hit >= 0){ clickTimer = setTimeout(() => play(hit), 300); }
 	});
 
-	window.addEventListener('pagehide', () => synth.cancel());
+	window.addEventListener('pagehide', silence);
+
+	// Lock-screen and headset controls. Phones show these while a clip plays.
+	if('mediaSession' in navigator){
+		navigator.mediaSession.setActionHandler('play', () => play());
+		navigator.mediaSession.setActionHandler('pause', pause);
+		navigator.mediaSession.setActionHandler('nexttrack', () => skip(1));
+		navigator.mediaSession.setActionHandler('previoustrack', () => skip(-1));
+	}
 
 	rateSel.value = String(prefs.rate);
 	loadVoices();
@@ -276,6 +448,18 @@
 		if(chunks.length === 0){ return; }
 		document.body.append(opener, bar);
 		render();
+
+		// Offer the narrator if any of the first few paragraphs has a clip.
+		const firstParagraphs = [];
+		for(let i = 0; i < chunks.length && firstParagraphs.length < 3; i = chunks[i].last + 1){
+			firstParagraphs.push(hasClip(chunks[i].hash));
+		}
+		Promise.all(firstParagraphs).then(found => {
+			if(found.some(Boolean)){
+				narratorFound = true;
+				loadVoices();
+			}
+		});
 	};
 	if(document.readyState === 'loading'){
 		document.addEventListener('DOMContentLoaded', mount);

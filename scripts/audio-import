@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Store narrated clips under the names the read-aloud player looks for.
+
+Each clip is one block (heading or paragraph) of a book page. Give the page and the clips in reading order;
+the first clip is matched with the block at --start (0 by default), the next with the block after it, and so on.
+Each clip is copied to `<audio dir>/<narrator>/<hash of the block's text>.mp3`.
+
+Example:
+	scripts/audio-import ../books/premchand-idgah/src/epub/text/chapter-1.xhtml ~/Downloads/eidgah-{title,1,2,3}.mp3
+
+Then send the new files to the server; rsync skips the ones already there:
+	rsync -av ../audio/ server:esahitya/audio/
+"""
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+import tts  # noqa: E402
+
+DEFAULT_AUDIO_DIR = os.environ.get("ESAHITYA_AUDIO_DIR", str(Path(__file__).resolve().parent.parent.parent / "audio"))
+
+# Normal Hindi narration runs at about 13 characters a second. Far outside this range, a clip probably
+# doesn't belong to the block it was matched with.
+CHARS_PER_SECOND = (8, 20)
+
+
+def duration(path: Path) -> float | None:
+	try:
+		out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(path)], capture_output=True, text=True, check=True).stdout
+		return float(json.loads(out)["format"]["duration"])
+	except (OSError, subprocess.CalledProcessError, KeyError, ValueError):
+		return None
+
+
+def main() -> int:
+	parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+	parser.add_argument("page", type=Path, help="the book page (XHTML) the clips read")
+	parser.add_argument("clips", type=Path, nargs="+", help="MP3 files, one per block, in reading order")
+	parser.add_argument("--start", type=int, default=0, help="the block the first clip reads, counting from 0 (see `scripts/lib/tts.py list PAGE`)")
+	parser.add_argument("--narrator", default="v1", help="the narrator's folder (default: v1)")
+	parser.add_argument("--audio-dir", type=Path, default=Path(DEFAULT_AUDIO_DIR), help=f"where clips are stored (default: {DEFAULT_AUDIO_DIR})")
+	parser.add_argument("--yes", action="store_true", help="don't ask before copying")
+	args = parser.parse_args()
+
+	readable = [b for b in tts.blocks(args.page.read_text(encoding="utf-8")) if b["hash"]]
+	if args.start < 0 or args.start + len(args.clips) > len(readable):
+		print(f"The page has {len(readable)} blocks; {len(args.clips)} clips starting at block {args.start} don't fit.", file=sys.stderr)
+		return 1
+
+	for clip in args.clips:
+		if not clip.is_file():
+			print(f"No such file: {clip}", file=sys.stderr)
+			return 1
+
+	target_dir = args.audio_dir / args.narrator
+	plan = []
+	suspicious = False
+	for i, (clip, block) in enumerate(zip(args.clips, readable[args.start:]), start=args.start):
+		seconds = duration(clip)
+		note = ""
+		# Very short blocks (a title) don't say much about speaking rate, so check only longer ones.
+		if seconds and len(block["text"]) >= 100:
+			rate = len(block["text"]) / seconds
+			note = f"{rate:.0f} chars/s"
+			if not CHARS_PER_SECOND[0] <= rate <= CHARS_PER_SECOND[1]:
+				note += "  <-- check: unusual speed for this text"
+				suspicious = True
+		length = f"{seconds:.0f}s" if seconds else "?"
+		print(f"block {i:>3}  {clip.name:<24} {length:>6}  {len(block['text']):>5} chars  {note}")
+		print(f"           {block['text'][:70]}")
+		plan.append((clip, target_dir / f"{block['hash']}.mp3"))
+
+	if suspicious:
+		print("\nSome clips may not match their blocks. Check --start and the order of the files.")
+
+	if not args.yes and input(f"\nCopy {len(plan)} clips to {target_dir}? [y/N] ").strip().lower() != "y":
+		print("Nothing copied.")
+		return 1
+
+	target_dir.mkdir(parents=True, exist_ok=True)
+	for clip, target in plan:
+		shutil.copyfile(clip, target)
+		print(f"{clip.name} -> {target}")
+	return 0
+
+
+if __name__ == "__main__":
+	sys.exit(main())
