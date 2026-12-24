@@ -35,6 +35,7 @@ return [
 
 	'offline.title' => 'You’re offline',
 	'offline.message' => 'This page isn’t saved on your device. Pages you have already read still open. Connect to the internet to see others.',
+	'offline.saved_books' => 'Saved on this device',
 	'offline.home' => 'Go to the home page',
 
 	'row.see_all' => 'See all',

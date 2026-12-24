@@ -12,13 +12,13 @@
 const VERSION = 'v1';
 const PAGES = `pages-${VERSION}`;
 const ASSETS = `assets-${VERSION}`;
-const OFFLINE = `offline-${VERSION}`;
+const OFFLINE = `offline-${VERSION}-2`; // Raise the number when the offline page changes.
 const META = `meta-${VERSION}`;
 
 const LANGUAGES = ['en', 'hi']; // Keep in sync with `I18n::LANGUAGES`.
 const MAX_PAGES = 200;
 const MAX_ASSETS = 300;
-const SLOW_NETWORK_MS = 5000;
+const SLOW_NETWORK_MS = 10000;
 
 // Only public reading pages are kept. Settings, accounts, and forms are never saved.
 const SAVED_PAGE = new RegExp(`^/(${LANGUAGES.join('|')})/($|ebooks(/|$)|authors/|collections(/|$)|about(/|$))`);
@@ -97,7 +97,7 @@ async function saveAssets(cacheName, assets){
 	const cache = await caches.open(cacheName);
 
 	await Promise.allSettled(assets.map(async (asset) => {
-		if(!await caches.match(asset)){
+		if(!await cache.match(asset)){
 			await cache.add(asset);
 		}
 	}));
@@ -109,9 +109,10 @@ async function page(event, request, url){
 		event.waitUntil(caches.open(META).then((cache) => cache.put('/last-language', new Response(language))));
 	}
 
-	const network = fetch(request).then(async (response) => {
+	const network = fetch(request).then((response) => {
+		// Save in the background: a failure to save, such as full storage, must not look like being offline.
 		if(SAVED_PAGE.test(url.pathname)){
-			await savePage(url, response.clone());
+			event.waitUntil(savePage(url, response.clone()).catch((error) => console.warn('Could not save page:', error)));
 		}
 		return response;
 	});
