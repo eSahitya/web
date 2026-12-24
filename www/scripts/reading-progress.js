@@ -1,6 +1,6 @@
 // Remember where the reader got to in each book, in this browser only.
 // On book text pages the position is saved as the reader scrolls. On the book page, the
-// "Read/Listen Online" button is pointed at that position.
+// "Read" button is pointed at that position.
 (() => {
 	'use strict';
 
