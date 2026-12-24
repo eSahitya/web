@@ -12,7 +12,7 @@
 const VERSION = 'v1';
 const PAGES = `pages-${VERSION}`;
 const ASSETS = `assets-${VERSION}`;
-const OFFLINE = `offline-${VERSION}-2`; // Raise the number when the offline page changes.
+const OFFLINE = `offline-${VERSION}-3`; // Raise the number when the offline page changes.
 const META = `meta-${VERSION}`;
 
 const LANGUAGES = ['en', 'hi']; // Keep in sync with `I18n::LANGUAGES`.
