@@ -113,7 +113,7 @@
 				const range = document.createRange();
 				range.setStart(...a);
 				range.setEnd(...b);
-				result.push({ text: spoken, range, hash, first });
+				result.push({ text: spoken, range, hash, first, heading: /^h[1-6]$/.test(block.localName) });
 			}
 			for(let i = first; i < result.length; i++){
 				result[i].last = result.length - 1;
@@ -137,6 +137,11 @@
 	// characters, plus a short pause for each sentence end. Narration speed is even enough that this
 	// keeps the highlight on the right sentence most of the time.
 	const PAUSE_CHARS = 5;
+
+	// Silence after a clip, before the next paragraph: clips end almost at once, and a paragraph break should be
+	// clearly longer than the pause between sentences. Longer after a heading. Shorter at faster speeds.
+	const GAP_MS = 800;
+	const GAP_AFTER_HEADING_MS = 1200;
 	const sentenceTimes = (chunk, duration) => {
 		const weights = [];
 		for(let i = chunk.first; i <= chunk.last; i++){ weights.push(chunks[i].text.length + PAUSE_CHARS); }
@@ -233,8 +238,14 @@
 		audio.ontimeupdate = follow;
 		audio.onended = () => {
 			if(my !== token || state !== 'playing'){ return; }
-			index = chunk.last + 1;
-			speakCurrent();
+			// Pausing or skipping during the gap changes `token`, which cancels it. Until the gap ends, the
+			// finished paragraph stays current, so skip buttons behave as they would at its end.
+			setTimeout(() => {
+				if(my === token && state === 'playing'){
+					index = chunk.last + 1;
+					speakCurrent();
+				}
+			}, (chunk.heading ? GAP_AFTER_HEADING_MS : GAP_MS) / prefs.rate);
 		};
 		audio.onerror = () => {
 			if(my !== token){ return; }
