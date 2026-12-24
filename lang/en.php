@@ -32,6 +32,10 @@ return [
 	'home.new' => 'New',
 	'home.popular' => 'Popular',
 
+	'offline.title' => 'You’re offline',
+	'offline.message' => 'This page isn’t saved on your device. Pages you have already read still open. Connect to the internet to see others.',
+	'offline.home' => 'Go to the home page',
+
 	'row.see_all' => 'See all',
 	'row.scroll_left' => 'Scroll {title} left',
 	'row.scroll_right' => 'Scroll {title} right',

@@ -89,6 +89,7 @@ if(!$isXslt){
 	<link href="/images/favicons/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/>
 	<link href="/images/favicons/favicon-16x16.svg?v=2" rel="icon" sizes="16x16" type="image/svg+xml"/>
 	<link href="/manifest.json" rel="manifest"/>
+	<script src="/scripts/register-service-worker.js?version=<?= filemtime(WEB_ROOT . '/scripts/register-service-worker.js') ?>" defer="defer"></script>
 	<? if($feedUrl !== null){ ?>
 		<link rel="alternate" type="application/atom+xml" title="<?= Formatter::EscapeHtml($feedTitle) ?>" href="<?= SITE_URL ?>/feeds/atom<?= Formatter::EscapeHtml($feedUrl) ?>"/>
 		<link rel="alternate" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="<?= Formatter::EscapeHtml($feedTitle) ?>" href="<?= SITE_URL ?>/feeds/opds<?= Formatter::EscapeHtml($feedUrl) ?>"/>
