@@ -9,6 +9,7 @@ return [
 
 	'language.switcher' => 'भाषा',
 
+	'nav.menu' => 'मेनू',
 	'nav.about' => 'परिचय',
 	'nav.advanced_search' => 'विस्तृत खोज',
 	'nav.ebooks' => 'ई-पुस्तकें',

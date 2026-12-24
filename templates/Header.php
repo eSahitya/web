@@ -139,11 +139,20 @@ if(!$isXslt){
 		</form>
 		<? /* This link is hidden to regular users, and also disallowed by `robots.txt`. If a rude bot crawls this URL, `fail2ban` bans the IP for 24 hours. See `./config/fail2ban/filter.d/se.conf`. */ ?>
 		<a href="/honeypot" hidden="hidden" class="honeypot" rel="nofollow">Following this link will ban your IP for 24 hours</a>
-		<nav>
+		<button type="button" class="menu-toggle" popovertarget="site-menu" aria-label="<?= t('nav.menu') ?>" title="<?= t('nav.menu') ?>"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+		<nav id="site-menu" popover="auto">
 			<ul>
 				<li>
 					<a<? if($highlight == 'about'){ ?> aria-current="page"<? } ?> href="/about"><?= t('nav.about') ?></a>
 				</li>
+			</ul>
+			<? /* Flat list shown in the small-screen menu, in place of the dropdown below. */ ?>
+			<ul class="menu-languages" aria-label="<?= t('language.switcher') ?>">
+				<? foreach(I18n::LANGUAGES as $languageCode => $language){ ?>
+					<li>
+						<a lang="<?= $language['htmlLang'] ?>" hreflang="<?= $languageCode ?>" href="<?= Formatter::EscapeHtml(I18n::SwitchUrl($languageCode)) ?>"<? if($languageCode == I18n::$Lang){ ?> aria-current="true"<? } ?>><?= Formatter::EscapeHtml($language['name']) ?></a>
+					</li>
+				<? } ?>
 			</ul>
 			<details class="language-menu">
 				<summary aria-label="<?= t('language.switcher') ?>" title="<?= t('language.switcher') ?>">

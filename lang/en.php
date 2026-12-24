@@ -10,6 +10,7 @@ return [
 
 	'language.switcher' => 'Language',
 
+	'nav.menu' => 'Menu',
 	'nav.about' => 'About',
 	'nav.advanced_search' => 'Advanced Search',
 	'nav.ebooks' => 'Ebooks',
