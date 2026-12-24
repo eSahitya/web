@@ -10,6 +10,7 @@ return [
 
 	'language.switcher' => 'Language',
 
+	'nav.menu' => 'Menu',
 	'nav.about' => 'About',
 	'nav.advanced_search' => 'Advanced Search',
 	'nav.ebooks' => 'Ebooks',
@@ -31,6 +32,11 @@ return [
 	'home.no_ebooks' => 'There are no ebooks yet.',
 	'home.new' => 'New',
 	'home.popular' => 'Popular',
+
+	'offline.title' => 'You’re offline',
+	'offline.message' => 'This page isn’t saved on your device. Pages you have already read still open. Connect to the internet to see others.',
+	'offline.saved_books' => 'Saved on this device',
+	'offline.home' => 'Go to the home page',
 
 	'row.see_all' => 'See all',
 	'row.scroll_left' => 'Scroll {title} left',

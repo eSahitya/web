@@ -4294,19 +4294,6 @@ main p.please-wait + svg{
 	}
 }
 
-@media(max-width: 1050px){
-	body > header{
-		flex-direction: column;
-		align-items: center;
-		padding-bottom: .5rem;
-	}
-
-	header nav li{
-		margin-top: 1rem;
-		padding-top: 0;
-	}
-}
-
 @media(max-width: 1000px){
 
 	main.front-page h1{
@@ -4532,45 +4519,6 @@ main p.please-wait + svg{
 
 	form[action="/newsletter-subscriptions"] label:has(input[type="email"]){
 		width: 100%;
-	}
-}
-
-@media(max-width: 720px){
-	body > header{
-		padding-top: 1rem;
-	}
-
-	body > header > a{
-		max-width: calc(100% - 2rem);
-	}
-
-	body > header ul{
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		margin: 1rem;
-		margin-bottom: 0;
-	}
-
-	body > header ul li:nth-child(3){
-		display: contents;
-	}
-
-	body > header ul li:nth-child(3)::after{
-		content: "";
-		width: 100%;
-	}
-
-	body > header ul li{
-		margin: 0;
-	}
-
-	body > header ul li:nth-child(4)::before{
-		display: none;
-	}
-
-	body > header ul li:nth-child(3) ~ li{
-		margin-top: .5rem;
 	}
 }
 
@@ -4857,31 +4805,6 @@ main p.please-wait + svg{
 
 	form[action="/ebooks"] button{
 		grid-row: 6;
-	}
-
-	body > header ul{
-		flex-direction: column;
-	}
-
-	body > header ul li::before{
-		display: none;
-	}
-
-	body > header ul li:nth-child(3){
-		display: block;
-	}
-
-	body > header ul li:nth-child(2) ~ li,
-	body > header ul li + li{
-		margin-top: 1rem;
-		padding-top: 0;
-	}
-
-	body > header ul li,
-	body > header ul li:nth-child(2n){
-		height: 1rem;
-		text-align: center;
-		display: block;
 	}
 
 	article nav a[rel],
@@ -5199,19 +5122,32 @@ body > header nav li{
 	}
 }
 
-/* Compact header on small screens: logo and menu on one row, search below. */
-@media(max-width: 900px){
+/* The hamburger button and the flat language list are only for the small-screen menu. */
+.menu-toggle,
+body > header nav ul.menu-languages{
+	display: none;
+}
+
+/* On wide screens the menu is simply part of the header, so undo the browser's popover styling. */
+body > header nav[popover]{
+	position: static;
+	inset: auto;
+	width: auto;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	overflow: visible;
+	background: none;
+	color: inherit;
+}
+
+/* Small and vertical screens: logo and hamburger on one row, search below. */
+@media(max-width: 1050px){
 	body > header{
-		flex-direction: row;
 		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: center;
 		gap: .5rem 1rem;
 		padding: .5rem 1rem;
-	}
-
-	body > header > a{
-		max-width: none;
 	}
 
 	body > header form.header-search{
@@ -5220,24 +5156,83 @@ body > header nav li{
 		order: 3;
 	}
 
-	body > header nav ul{
-		flex-direction: row;
-		flex-wrap: nowrap;
-		justify-content: flex-end;
-		margin: 0;
-	}
+	/* Browsers without popover support keep the plain links in the header instead. */
+	@supports selector(:popover-open){
+		body > header .menu-toggle{
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 2.75rem;
+			height: 2.75rem;
+			margin: 0 -.5rem 0 0;
+			padding: 0;
+			border: 0;
+			border-radius: .35rem;
+			background: none;
+			color: #fff;
+			cursor: pointer;
+		}
 
-	body > header nav ul li,
-	body > header nav ul li:nth-child(n){
-		display: block;
-		height: auto;
-		margin: 0;
-		padding: 0;
-		text-align: left;
-	}
+		body > header .menu-toggle:hover{
+			color: #8fd9c0;
+		}
 
-	body > header nav ul li:nth-child(n)::after{
-		content: none;
+		body > header .menu-toggle:focus-visible{
+			outline: 2px solid #8fd9c0;
+		}
+
+		body > header nav:not(:popover-open){
+			display: none;
+		}
+
+		body > header nav:popover-open{
+			position: absolute;
+			top: 4rem;
+			right: 1rem;
+			left: auto;
+			display: block;
+			min-width: 11rem;
+			padding: .25rem 0;
+			border: 1px solid rgba(255, 255, 255, .2);
+			border-radius: .4rem;
+			box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
+			background: var(--chrome);
+			text-align: start;
+		}
+
+		body > header nav:popover-open ul{
+			display: block;
+			margin: 0;
+			padding: 0;
+		}
+
+		body > header nav:popover-open ul.menu-languages{
+			border-top: 1px solid rgba(255, 255, 255, .2);
+			margin-top: .25rem;
+			padding-top: .25rem;
+		}
+
+		body > header nav:popover-open li{
+			display: block;
+			margin: 0;
+			padding: 0;
+		}
+
+		body > header nav:popover-open li a{
+			display: block;
+			padding: .75rem 1.25rem;
+			border: 0;
+			font-size: .9rem;
+		}
+
+		body > header nav:popover-open ul.menu-languages a{
+			letter-spacing: 0;
+			text-transform: none;
+		}
+
+		body > header nav:popover-open details.language-menu{
+			display: none;
+		}
 	}
 }
 
@@ -5261,7 +5256,7 @@ body > header form.header-search input[type="search"]{
 }
 
 /* Search bar on the right of the header: logo, menu, then search. */
-@media(min-width: 901px){
+@media(min-width: 1051px){
 	body > header > a:first-of-type{
 		margin-right: auto;
 	}

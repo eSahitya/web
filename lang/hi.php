@@ -9,6 +9,7 @@ return [
 
 	'language.switcher' => 'भाषा',
 
+	'nav.menu' => 'मेनू',
 	'nav.about' => 'परिचय',
 	'nav.advanced_search' => 'विस्तृत खोज',
 	'nav.ebooks' => 'ई-पुस्तकें',
@@ -30,6 +31,11 @@ return [
 	'home.no_ebooks' => 'अभी कोई ई-पुस्तक नहीं है।',
 	'home.new' => 'नई',
 	'home.popular' => 'लोकप्रिय',
+
+	'offline.title' => 'आप ऑफ़लाइन हैं',
+	'offline.message' => 'यह पृष्ठ आपके डिवाइस पर सहेजा नहीं गया है। जो पृष्ठ आप पहले पढ़ चुके हैं, वे अब भी खुलेंगे। बाकी पृष्ठ देखने के लिए इंटरनेट से जुड़ें।',
+	'offline.saved_books' => 'इस डिवाइस पर सहेजा गया',
+	'offline.home' => 'मुखपृष्ठ पर जाएँ',
 
 	'row.see_all' => 'सभी देखें',
 	'row.scroll_left' => '{title} बाईं ओर खिसकाएँ',

@@ -21,6 +21,22 @@ body > header > a{
 	width: 300px;
 }
 
+/* E-readers show the plain links, without the small-screen menu. */
+header .menu-toggle,
+header nav ul.menu-languages{
+	display: none;
+}
+
+header nav[popover]{
+	display: block;
+	position: static;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	background: none;
+	color: inherit;
+}
+
 header nav{
 	font-family: "Calibri", "Carlito", "Noto Sans Devanagari", "Segoe UI", system-ui, -apple-system, sans-serif;
 	text-transform: uppercase;
