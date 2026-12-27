@@ -1,4 +1,4 @@
-Sitemap: https://standardebooks.org/sitemap
+Sitemap: https://esahitya.org/sitemap
 
 # Badly-behaved bots
 User-agent: *
