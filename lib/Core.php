@@ -76,11 +76,14 @@ Http::Initialize();
 I18n::Initialize();
 Session::InitializeFromCookie();
 
+// Every PHP response is `no-store` unless the page says otherwise. This is set here rather than in Apache, because Apache's
+// `Header` directives can't see headers that PHP-FPM sends, so they could only add a second, conflicting `cache-control`.
+header('cache-control: no-store');
+
 // Let browsers and crawlers revalidate a page instead of downloading it again. A successful GET page gets an `ETag` hashed from
 // its body, and a request whose `If-None-Match` matches gets an empty HTTP 304. Pages can differ per visitor (colour scheme,
 // banners), but the hash covers the whole body, so a visitor only ever gets a 304 for the exact page they already hold.
-// Skipped for logged-in users (their pages stay `no-store`, set in the Apache config), file downloads, and responses that
-// handle their own `ETag`, such as feeds.
+// Skipped for logged-in users, file downloads, and responses that set their own `ETag` or `cache-control`, such as feeds.
 if(in_array(Http::$Request->RawMethod, [Enums\HttpMethod::Get, Enums\HttpMethod::Head], true) && Session::$User === null){
 	ob_start(function(string $body, int $phase): string{
 		$isWholeBody = ($phase & PHP_OUTPUT_HANDLER_START) && ($phase & PHP_OUTPUT_HANDLER_FINAL);
@@ -89,7 +92,7 @@ if(in_array(Http::$Request->RawMethod, [Enums\HttpMethod::Get, Enums\HttpMethod:
 		}
 
 		foreach(headers_list() as $header){
-			if(preg_match('/^(etag|x-sendfile|cache-control):/i', $header)){
+			if(preg_match('/^(etag|x-sendfile):/i', $header) || (preg_match('/^cache-control:/i', $header) && !preg_match('/^cache-control:\s*no-store\s*$/i', $header))){
 				return $body;
 			}
 		}

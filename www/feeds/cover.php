@@ -35,6 +35,8 @@ try{
 	}
 
 	header('content-type: image/jpeg');
+	// The same lifetime as other JPEGs (`jpeg_cache_max_age` in the Apache config).
+	header('cache-control: max-age=15552000');
 	header('x-sendfile: ' . $file);
 	exit();
 }
