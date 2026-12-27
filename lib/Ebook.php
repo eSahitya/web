@@ -995,7 +995,7 @@ final class Ebook{
 
 		// Figure out authors and contributors.
 		$authors = [];
-		foreach($xml->xpath('/package/metadata/dc:creator') ?: [] as $author){
+		foreach($xml->xpath('/package/metadata/dc:creator') ?: [] as $authorIndex => $author){
 			$id = '';
 
 			if($author->attributes() !== null){
@@ -1013,7 +1013,7 @@ final class Ebook{
 
 			$contributor = new Contributor();
 			$contributor->Name = (string)$author;
-			$contributor->UrlName = Ebook::MatchContributorUrlNameToIdentifier(Formatter::MakeUrlSafe($contributor->Name), $ebook->Identifier);
+			$contributor->UrlName = Ebook::MatchContributorUrlNameToIdentifier(Formatter::MakeUrlSafe($contributor->Name), $ebook->Identifier, 0, $authorIndex);
 			$contributor->SortName = $fileAs;
 			$contributor->AlternateNames = Ebook::GetContributorAlternateNames($xml, $id);
 			$contributor->MetadataXmlFragment = Ebook::GetContributorMetadataXmlFragment($author);
@@ -1070,6 +1070,7 @@ final class Ebook{
 				}
 
 				if($marcRole == Enums\MarcRole::Translator){
+					$c->UrlName = Ebook::MatchContributorUrlNameToIdentifier(Formatter::MakeUrlSafe($c->Name), $ebook->Identifier, 2, sizeof($translators));
 					$c->IsDisplayed = true;
 					$translators[] = $c;
 				}
@@ -1321,14 +1322,40 @@ final class Ebook{
 	 * 	$identifier = 'https://standardebooks.org/ebooks/ovid/metamorphoses/john-dryden_joseph-addison_laurence-eusden_arthur-maynwaring_samuel-croxall_nahum-tate_william-stonestreet_thomas-vernon_john-gay_alexander-pope_stephen-harvey_william-congreve_et-al'
 	 * 	returns: 'leonard-welsted' // Returns original input when there is no match.
 	 *
+	 * When the name isn't found, e.g. a Devanagari name like `प्रेमचंद`, whose transliteration (`premacanda`) differs from the
+	 * romanization chosen for the identifier (`premchand`), the slug at the contributor's position in the identifier is used:
+	 * `$segment` is the identifier's path segment (0 for authors, 2 for translators), and `$position` the contributor's index
+	 * among those in that segment. This keeps author links (built from the identifier) and author pages (looked up by `UrlName`) in
+	 * step whatever script the name is in.
+	 *
+	 * 	$urlName = 'premacanda'
+	 * 	$identifier = 'https://esahitya.org/ebooks/premchand/idgah'
+	 * 	$segment = 0, $position = 0
+	 * 	returns: 'premchand'
 	 */
-	protected static function MatchContributorUrlNameToIdentifier(string $urlName, string $identifier): string{
-		if(preg_match('/' . preg_quote($urlName, '/') . '[^\/_]*/ius', $identifier, $matches)){
-			return $matches[0];
-		}
-		else{
+	protected static function MatchContributorUrlNameToIdentifier(string $urlName, string $identifier, ?int $segment = null, ?int $position = null): string{
+		if($segment === null || $position === null){
+			if($urlName != '' && preg_match('/' . preg_quote($urlName, '/') . '[^\/_]*/ius', $identifier, $matches)){
+				return $matches[0];
+			}
+
 			return $urlName;
 		}
+
+		// Match only within the contributor's own segment, at the start of a slug, so a short name can't match inside a title.
+		$segments = explode('/', str_replace(EBOOKS_IDENTIFIER_PREFIX, '', $identifier));
+		$segmentString = $segments[$segment] ?? '';
+		if($urlName != '' && preg_match('/(?:^|_)(' . preg_quote($urlName, '/') . '[^_]*)/ius', $segmentString, $matches)){
+			return $matches[1];
+		}
+
+		$slugs = explode('_', $segmentString);
+		$slug = $slugs[$position] ?? '';
+		if($slug != '' && $slug != 'et-al'){
+			return $slug;
+		}
+
+		return $urlName;
 	}
 
 	/**
